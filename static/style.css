@@ -22,3 +22,9 @@ th { background: var(--code); }
 footer { margin-top: 3rem; padding: 1rem 1.25rem 2rem; border-top: 1px solid var(--rule); color: var(--muted);
   font-size: 0.85rem; }
 td:first-child { white-space: nowrap; }
+.meta { color: var(--muted); font-size: 0.9rem; margin-top: -0.4rem; }
+.post { margin: 1.6rem 0; }
+.post h2 { margin-bottom: 0.4rem; }
+.post h2 a { color: var(--fg); text-decoration: none; }
+.post h2 a:hover { color: var(--link); }
+blockquote { margin: 1rem 0; padding: 0.2rem 1rem; border-left: 3px solid var(--rule); color: var(--muted); }

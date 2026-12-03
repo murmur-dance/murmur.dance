@@ -1,7 +1,11 @@
 # Served at murmur.dance (Pages custom domain, set in the repo's Pages settings; DNS at Porkbun, see README).
 base_url = "https://murmur.dance"
 title = "murmur"
+author = "Scott Friedman"
 description = "An indoor micro-drone ecosystem built from scratch, in public, warts included."
 default_language = "en"
 compile_sass = false
 build_search_index = false
+generate_feeds = true
+feed_filenames = ["atom.xml"]
+taxonomies = [{ name = "categories", feed = true }]
