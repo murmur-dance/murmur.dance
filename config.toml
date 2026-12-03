@@ -1,6 +1,5 @@
-# Staged at the default GitHub Pages URL. The murmur.dance custom domain waits on Scott (DNS); when it is wired,
-# base_url becomes "https://murmur.dance" and static/CNAME is added.
-base_url = "https://murmur-dance.github.io/murmur.dance"
+# Served at murmur.dance (Pages custom domain, set in the repo's Pages settings; DNS at Porkbun, see README).
+base_url = "https://murmur.dance"
 title = "murmur"
 description = "An indoor micro-drone ecosystem built from scratch, in public, warts included."
 default_language = "en"
