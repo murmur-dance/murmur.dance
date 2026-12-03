@@ -1,0 +1,3 @@
+# Blog posts from murmur/blog/ that the site publishes, one file name per line (e.g. 02-throwing-a-drone-in-a-simulator.md).
+# Scott adds a line when a post is ready. Nothing listed means no posts on the site. A listed file that does not
+# exist in murmur main fails the build.
