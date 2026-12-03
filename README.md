@@ -1,7 +1,9 @@
 # murmur.dance
 
 Website for [murmur](https://github.com/murmur-dance/murmur), an indoor micro-drone ecosystem built in public.
-Staged at <https://murmur-dance.github.io/murmur.dance/>; the `murmur.dance` domain is not wired yet.
+Served at <https://murmur.dance/> by GitHub Pages (custom domain on this repo's Pages settings; the domain is
+verified for the murmur-dance org; DNS at Porkbun: apex A/AAAA to the GitHub Pages addresses, `www` CNAME to
+`murmur-dance.github.io`).
 
 The content of record lives in the murmur repo. This repo holds only the landing copy, templates and styling;
 `scripts/sync-content.sh` generates the experiments table, build log, status and published posts from a murmur
