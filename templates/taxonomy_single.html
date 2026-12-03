@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}{{ term.name }} · {{ config.title }}{% endblock title %}
+{% block content %}
+<h1>{{ term.name }}</h1>
+<ul>{% for p in term.pages %}<li><a href="{{ p.permalink }}">{{ p.title }}</a> <span class="meta">{{ p.date | date(format="%-d %B %Y") }}</span></li>{% endfor %}</ul>
+{% endblock content %}

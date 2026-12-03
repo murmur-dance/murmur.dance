@@ -2,13 +2,17 @@
 {% block title %}{{ section.title }} · {{ config.title }}{% endblock title %}
 {% block content %}
 <h1>{{ section.title }}</h1>
+<p class="meta"><a href="{{ get_url(path='atom.xml') }}">Atom feed</a> · <a href="{{ get_url(path='categories/') }}">Categories</a></p>
 {% if section.pages | length == 0 %}
-<p>No posts published yet. Drafts are written alongside the work in the
-<a href="https://github.com/murmur-dance/murmur/tree/main/blog">murmur repo</a>.</p>
+<p>No posts published yet. Each post is reviewed as its own pull request on
+<a href="https://github.com/murmur-dance/murmur.dance/pulls">murmur-dance/murmur.dance</a> before it appears here.</p>
 {% else %}
-<ul class="posts">
-{% for p in section.pages %}<li><a href="{{ p.permalink }}">{{ p.title }}</a></li>
+{% for p in section.pages %}
+<section class="post">
+<h2><a href="{{ p.permalink }}">{{ p.title }}</a></h2>
+<p class="meta">{{ p.date | date(format="%-d %B %Y") }}</p>
+{% if p.summary %}{{ p.summary | safe }}{% endif %}
+</section>
 {% endfor %}
-</ul>
 {% endif %}
 {% endblock content %}

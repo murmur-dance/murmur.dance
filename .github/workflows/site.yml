@@ -33,6 +33,8 @@ jobs:
           echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
       - name: Generate content from murmur (fails closed on missing sources)
         run: scripts/sync-content.sh murmur
+      - name: Posts follow the author brief (sections, front matter, 2,000-word prose cap)
+        run: scripts/check-posts.sh
       - name: Build
         run: zola build
       - name: Internal links resolve
