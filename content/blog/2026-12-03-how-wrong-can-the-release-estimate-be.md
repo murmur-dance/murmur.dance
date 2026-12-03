@@ -105,7 +105,7 @@ was really the 95th-percentile altitude loss. I caught it before quoting anythin
 Estimated-attitude, ideal-position sim, 300 throws per cell, gyro bias 0 / 0.05 rad/s, 150 ms arm delay,
 `bin/throw_est3` at [265a1d6](https://github.com/murmur-dance/murmur/commit/265a1d67284ffb5631c5c3d973a29bc99d3eb3ba),
 run once. All IMU and airframe values are PLACEHOLDER. Rows in
-[docs/EXPERIMENTS.md](https://github.com/murmur-dance/murmur/blob/265a1d67284ffb5631c5c3d973a29bc99d3eb3ba/docs/EXPERIMENTS.md)
+[docs/EXPERIMENTS.md](https://github.com/murmur-dance/murmur/blob/b03780025e9eaa63a4c53542dbf3f795df1db644/docs/EXPERIMENTS.md)
 (E9-sim-est3).
 
 | release tilt error | rule | old gate | rule, tilt error at 8 s (p95) | old gate, tilt error at 8 s (p95) |
