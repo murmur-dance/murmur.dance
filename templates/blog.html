@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ section.title }} · {{ config.title }}{% endblock title %}
+{% block content %}
+<h1>{{ section.title }}</h1>
+{% if section.pages | length == 0 %}
+<p>No posts published yet. Drafts are written alongside the work in the
+<a href="https://github.com/murmur-dance/murmur/tree/main/blog">murmur repo</a>.</p>
+{% else %}
+<ul class="posts">
+{% for p in section.pages %}<li><a href="{{ p.permalink }}">{{ p.title }}</a></li>
+{% endfor %}
+</ul>
+{% endif %}
+{% endblock content %}

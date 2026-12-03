@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>murmur</h1>
+{{ section.content | safe }}
+<h2>Status</h2>
+{{ load_data(path="generated/status.md", format="plain") | markdown | safe }}
+<p>Read the <a href="{{ get_url(path='@/experiments.md') }}">experiments and pass lines</a>, the
+<a href="{{ get_url(path='@/log.md') }}">build log</a>, or the <a href="https://github.com/murmur-dance/murmur">source</a>.</p>
+{% endblock content %}

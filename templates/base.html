@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ config.title }}{% endblock title %}</title>
+<meta name="description" content="{{ config.description }}">
+<link rel="stylesheet" href="{{ get_url(path='style.css') }}">
+</head>
+<body>
+<header>
+<nav>
+<a class="brand" href="{{ get_url(path='@/_index.md') }}">murmur</a>
+<a href="{{ get_url(path='@/experiments.md') }}">Experiments</a>
+<a href="{{ get_url(path='@/log.md') }}">Build log</a>
+<a href="{{ get_url(path='@/blog/_index.md') }}">Blog</a>
+<a href="https://github.com/murmur-dance/murmur">Source</a>
+</nav>
+</header>
+<main>
+{% block content %}{% endblock content %}
+</main>
+{% set build = load_data(path="generated/build.toml") %}
+<footer>
+Generated from <a href="https://github.com/murmur-dance/murmur/tree/{{ build.murmur_sha }}">murmur@{{ build.murmur_sha | truncate(length=7, end="") }}</a>
+on {{ build.built_at }}. Apache-2.0, copyright 2026 Scott Friedman.
+</footer>
+</body>
+</html>
