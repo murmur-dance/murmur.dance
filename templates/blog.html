@@ -7,7 +7,7 @@
 <p>No posts published yet. Each post is reviewed as its own pull request on
 <a href="https://github.com/murmur-dance/murmur.dance/pulls">murmur-dance/murmur.dance</a> before it appears here.</p>
 {% else %}
-{% for p in section.pages %}
+{% for p in section.pages | reverse %}
 <section class="post">
 <h2><a href="{{ p.permalink }}">{{ p.title }}</a></h2>
 <p class="meta">{{ p.date | date(format="%-d %B %Y") }}</p>

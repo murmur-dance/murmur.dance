@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Check every blog post against editorial/AUTHOR_BRIEF.md. A post fails on any of:
 # - a file name that is not <YYYY-MM-DD>-<slug>.md (or a page bundle <YYYY-MM-DD>-<slug>/index.md)
-# - no title, no categories, or no authors in the front matter
+# - no title, categories, authors or weight (series number) in the front matter
 # - no <!-- more --> marker
 # - for "Build log" or "Deep dive" posts, missing required headings or headings out of order
 # - more than 2,000 words of prose. Front matter, fenced code, tables, HTML comments, images and footnote
@@ -23,6 +23,7 @@ for f in "$root"/content/blog/*.md "$root"/content/blog/*/index.md; do
   fm="$(awk 'NR==1 && $0!="+++"{exit} NR>1 && $0=="+++"{exit} NR>1{print}' "$f")"
   grep -qE '^title = ".+"' <<<"$fm" || problems+=("no title in front matter")
   grep -qE '^categories = \[.+\]' <<<"$fm" || problems+=("no categories in [taxonomies]")
+  grep -qE '^weight = [0-9]+$' <<<"$fm" || problems+=("no weight (series number) in front matter")
   grep -qE '^authors = \[".+"\]' <<<"$fm" || problems+=("no authors in front matter")
   grep -q '<!-- more -->' "$f" || problems+=("no <!-- more --> marker after the lead")
   if grep -qE '^categories = \[.*"(Build log|Deep dive)"' <<<"$fm"; then

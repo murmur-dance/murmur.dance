@@ -1,5 +1,5 @@
 +++
 title = "Blog"
-sort_by = "date"
+sort_by = "weight"
 template = "blog.html"
 +++

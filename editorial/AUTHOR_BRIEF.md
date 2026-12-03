@@ -72,6 +72,7 @@ Visuals are the main way to stay under the cap. Prefer:
 title = "The accelerometer lies during a throw"
 description = "One sentence for feeds and link previews."
 authors = ["Scott Friedman"]
+weight = 3
 [taxonomies]
 categories = ["Build log", "estimator"]
 +++
@@ -81,6 +82,8 @@ categories = ["Build log", "estimator"]
   from the rest: `/blog/<short-slug>/`. The URL does not follow the title, so a retitle keeps the link.
   (trnsci's URLs follow the title.)
 - The date is the session the work happened in, not the publication day.
+- `weight` is the post's number in the series (the first post is 0). It sets the order on the blog index
+  (newest first), since several posts can share a session date. The next post takes the next free number.
 - Categories: one of `Build log`, `Deep dive`, `Editorial`, `Announcements`, plus subsystem names as needed
   (`estimator`, `controller`, `sim`, `throw`, `swarm`, `hardware`, `show`, `acoustics`).
 

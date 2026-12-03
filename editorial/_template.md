@@ -2,6 +2,7 @@
 title = "Subsystem: what happened, in plain words"
 description = "One sentence for feeds and link previews."
 authors = ["Scott Friedman"]
+weight = 3
 [taxonomies]
 categories = ["Build log", "subsystem"]
 +++
