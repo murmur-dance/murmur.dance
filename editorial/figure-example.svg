@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" role="img" aria-labelledby="ex-t ex-d" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13">
+<title id="ex-t">Example layout: throws recovered against release heading error (illustrative values, not results)</title>
+<desc id="ex-d">Layout reference for editorial/FIGURES.md. Illustrative values only. A real figure says here: experiment ID, generator command, murmur commit, seeds, and the domain label.</desc>
+<line x1="64" x2="690" y1="340.0" y2="340.0" style="stroke:var(--viz-axis,#c2c2bc);stroke-width:1"/>
+<text x="56" y="344.0" text-anchor="end" style="fill:var(--viz-ink-2,#5f6368);font-variant-numeric:tabular-nums">0</text>
+<line x1="64" x2="690" y1="248.0" y2="248.0" style="stroke:var(--viz-grid,#e7e7e2);stroke-width:1"/>
+<text x="56" y="252.0" text-anchor="end" style="fill:var(--viz-ink-2,#5f6368);font-variant-numeric:tabular-nums">100</text>
+<line x1="64" x2="690" y1="156.0" y2="156.0" style="stroke:var(--viz-grid,#e7e7e2);stroke-width:1"/>
+<text x="56" y="160.0" text-anchor="end" style="fill:var(--viz-ink-2,#5f6368);font-variant-numeric:tabular-nums">200</text>
+<line x1="64" x2="690" y1="64.0" y2="64.0" style="stroke:var(--viz-grid,#e7e7e2);stroke-width:1"/>
+<text x="56" y="68.0" text-anchor="end" style="fill:var(--viz-ink-2,#5f6368);font-variant-numeric:tabular-nums">300</text>
+<text x="64.0" y="360" text-anchor="middle" style="fill:var(--viz-ink-2,#5f6368);font-variant-numeric:tabular-nums">0.0</text>
+<text x="189.2" y="360" text-anchor="middle" style="fill:var(--viz-ink-2,#5f6368);font-variant-numeric:tabular-nums">0.1</text>
+<text x="314.4" y="360" text-anchor="middle" style="fill:var(--viz-ink-2,#5f6368);font-variant-numeric:tabular-nums">0.2</text>
+<text x="439.6" y="360" text-anchor="middle" style="fill:var(--viz-ink-2,#5f6368);font-variant-numeric:tabular-nums">0.3</text>
+<text x="564.8" y="360" text-anchor="middle" style="fill:var(--viz-ink-2,#5f6368);font-variant-numeric:tabular-nums">0.4</text>
+<text x="690.0" y="360" text-anchor="middle" style="fill:var(--viz-ink-2,#5f6368);font-variant-numeric:tabular-nums">0.5</text>
+<text x="377.0" y="384" text-anchor="middle" style="fill:var(--viz-ink-2,#5f6368)">release heading error (rad)</text>
+<text x="64" y="40" style="fill:var(--viz-ink-2,#5f6368)">throws recovered at 150 ms, of 300</text>
+<line x1="64" x2="690" y1="77.8" y2="77.8" style="stroke:var(--viz-ink-2,#5f6368);stroke-width:1;stroke-dasharray:4 3"/>
+<text x="690" y="71.8" text-anchor="end" style="fill:var(--viz-ink-2,#5f6368);font-size:12px">pass line: 285 (95%)</text>
+<polyline points="64.0,65.8 189.2,66.8 314.4,74.1 439.6,115.5 564.8,229.6 690.0,336.3" style="fill:none;stroke:var(--viz-s1,#257de0);stroke-width:2;stroke-linejoin:round;stroke-linecap:round"/>
+<g><title>tilt error 0: 298 of 300 at 0.0 rad</title><circle cx="64.0" cy="65.8" r="10" style="fill:transparent"/><circle cx="64.0" cy="65.8" r="4" style="fill:var(--viz-s1,#257de0);stroke:var(--viz-surface,#fbfbf8);stroke-width:2"/></g>
+<g><title>tilt error 0: 297 of 300 at 0.1 rad</title><circle cx="189.2" cy="66.8" r="10" style="fill:transparent"/><circle cx="189.2" cy="66.8" r="4" style="fill:var(--viz-s1,#257de0);stroke:var(--viz-surface,#fbfbf8);stroke-width:2"/></g>
+<g><title>tilt error 0: 289 of 300 at 0.2 rad</title><circle cx="314.4" cy="74.1" r="10" style="fill:transparent"/><circle cx="314.4" cy="74.1" r="4" style="fill:var(--viz-s1,#257de0);stroke:var(--viz-surface,#fbfbf8);stroke-width:2"/></g>
+<g><title>tilt error 0: 244 of 300 at 0.3 rad</title><circle cx="439.6" cy="115.5" r="10" style="fill:transparent"/><circle cx="439.6" cy="115.5" r="4" style="fill:var(--viz-s1,#257de0);stroke:var(--viz-surface,#fbfbf8);stroke-width:2"/></g>
+<g><title>tilt error 0: 120 of 300 at 0.4 rad</title><circle cx="564.8" cy="229.6" r="10" style="fill:transparent"/><circle cx="564.8" cy="229.6" r="4" style="fill:var(--viz-s1,#257de0);stroke:var(--viz-surface,#fbfbf8);stroke-width:2"/></g>
+<g><title>tilt error 0: 4 of 300 at 0.5 rad</title><circle cx="690.0" cy="336.3" r="10" style="fill:transparent"/><circle cx="690.0" cy="336.3" r="4" style="fill:var(--viz-s1,#257de0);stroke:var(--viz-surface,#fbfbf8);stroke-width:2"/></g>
+<polyline points="64.0,67.7 189.2,75.0 314.4,83.3 439.6,165.2 564.8,284.8 690.0,338.2" style="fill:none;stroke:var(--viz-s2,#f47230);stroke-width:2;stroke-linejoin:round;stroke-linecap:round"/>
+<g><title>tilt error 0.20 rad: 296 of 300 at 0.0 rad</title><circle cx="64.0" cy="67.7" r="10" style="fill:transparent"/><circle cx="64.0" cy="67.7" r="4" style="fill:var(--viz-s2,#f47230);stroke:var(--viz-surface,#fbfbf8);stroke-width:2"/></g>
+<g><title>tilt error 0.20 rad: 288 of 300 at 0.1 rad</title><circle cx="189.2" cy="75.0" r="10" style="fill:transparent"/><circle cx="189.2" cy="75.0" r="4" style="fill:var(--viz-s2,#f47230);stroke:var(--viz-surface,#fbfbf8);stroke-width:2"/></g>
+<g><title>tilt error 0.20 rad: 279 of 300 at 0.2 rad</title><circle cx="314.4" cy="83.3" r="10" style="fill:transparent"/><circle cx="314.4" cy="83.3" r="4" style="fill:var(--viz-s2,#f47230);stroke:var(--viz-surface,#fbfbf8);stroke-width:2"/></g>
+<g><title>tilt error 0.20 rad: 190 of 300 at 0.3 rad</title><circle cx="439.6" cy="165.2" r="10" style="fill:transparent"/><circle cx="439.6" cy="165.2" r="4" style="fill:var(--viz-s2,#f47230);stroke:var(--viz-surface,#fbfbf8);stroke-width:2"/></g>
+<g><title>tilt error 0.20 rad: 60 of 300 at 0.4 rad</title><circle cx="564.8" cy="284.8" r="10" style="fill:transparent"/><circle cx="564.8" cy="284.8" r="4" style="fill:var(--viz-s2,#f47230);stroke:var(--viz-surface,#fbfbf8);stroke-width:2"/></g>
+<g><title>tilt error 0.20 rad: 2 of 300 at 0.5 rad</title><circle cx="690.0" cy="338.2" r="10" style="fill:transparent"/><circle cx="690.0" cy="338.2" r="4" style="fill:var(--viz-s2,#f47230);stroke:var(--viz-surface,#fbfbf8);stroke-width:2"/></g>
+<line x1="394" x2="412" y1="20" y2="20" style="stroke:var(--viz-s1,#257de0);stroke-width:2;stroke-linecap:round"/>
+<text x="418" y="24" style="fill:var(--viz-ink,#1b1d21);font-size:12px">tilt error 0</text>
+<line x1="394" x2="412" y1="38" y2="38" style="stroke:var(--viz-s2,#f47230);stroke-width:2;stroke-linecap:round"/>
+<text x="418" y="42" style="fill:var(--viz-ink,#1b1d21);font-size:12px">tilt error 0.20 rad</text>
+</svg>

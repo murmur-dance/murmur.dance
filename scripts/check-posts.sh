@@ -6,8 +6,9 @@
 # - for "Build log" or "Deep dive" posts, missing required headings or headings out of order
 # - an internal link to another post by file (@/blog/...): the file is renamed on publication, so posts link
 #   by URL (/blog/<slug>/), which the publish workflow checks
-# - more than 2,000 words of prose. Front matter, fenced code, tables, HTML comments, images and footnote
-#   definitions are not prose.
+# - a figure that breaks editorial/FIGURES.md (scripts/check-figures.py)
+# - more than 2,000 words of prose. Front matter, fenced code, tables, HTML comments, images, figure components
+#   ({{ <figure ... /> }}: alt, caption, source) and footnote definitions are not prose.
 # Prints one line per post and exits non-zero if any post fails.
 set -u
 root="$(cd "$(dirname "$0")/.." && pwd)"
@@ -29,6 +30,9 @@ for f in "$root"/content/blog/*.md "$root"/content/blog/*/index.md; do
   grep -qE '^authors = \[".+"\]' <<<"$fm" || problems+=("no authors in front matter")
   grep -q '<!-- more -->' "$f" || problems+=("no <!-- more --> marker after the lead")
   ! grep -q '@/blog/' "$f" || problems+=("links a post by file (@/blog/...); link /blog/<slug>/ instead")
+  if grep -q '{{ *<figure' "$f"; then
+    while IFS= read -r p; do [ -n "$p" ] && problems+=("$p"); done < <(python3 -I "$root/scripts/check-figures.py" "$f")
+  fi
   if grep -qE '^categories = \[.*"(Build log|Deep dive)"' <<<"$fm"; then
     i=0
     while IFS= read -r h; do
@@ -41,6 +45,8 @@ for f in "$root"/content/blog/*.md "$root"/content/blog/*/index.md; do
     fm { if ($0=="+++") fm=0; next }
     /^```/ { code=!code; next }
     code { next }
+    incomp { if ($0 ~ /\/>[[:space:]]*\}\}/) incomp=0; next }
+    /^[[:space:]]*\{\{[[:space:]]*</ { if ($0 !~ /\/>[[:space:]]*\}\}/) incomp=1; next }
     { line=$0
       while (1) {
         if (incomment) { e=index(line,"-->"); if (!e) { line=""; break } line=substr(line,e+3); incomment=0 }
