@@ -155,6 +155,11 @@ values PLACEHOLDER.
 | rule, 0.05 rad/s | 99.7% | 99.3% | 97.7% | 94.3% | 67.3% |
 | rule, 0.2 rad/s | 39.0% | 38.3% | 38.3% | 37.0% | 25.7% |
 
+{{ <figure dir={page.colocated_path} src="est-arm-delay.svg"
+  alt="Throws recovered against arm delay for the true attitude, the magnitude gate and the throw rule, gyro bias 0"
+  caption="Estimated-attitude, ideal-position sim, gyro bias 0, 300 throws per point. The magnitude gate falls below the 95% line at 150 ms (93.3%). The throw rule lands on the true-attitude result at every delay (97.7% at 150 ms)."
+  source="murmur@f45fdb8, `cargo run --release -p murmur-sim --bin fig -- est-arm-delay`, seeds 42 (initial conditions), 11 (gyro noise), 13 (accelerometer noise), 7 (bias direction)" /> }}
+
 0.01 rad/s matches 0 to within 0.4 points in both. Unregistered diagnostics
 ([6bda172](https://github.com/murmur-dance/murmur/commit/6bda172505c1c4c71b61934c7b9d6f74ce005150)), at 150 ms: the oracle
 gate gives 97.7% at 0 and at 0.05 rad/s; 0.2 rad/s about z only gives 43.3%, about roll and pitch only 93.0%. In the
@@ -167,11 +172,17 @@ E9-sim-est3, release tilt error e0, 150 ms arm delay, gyro bias 0 / 0.05 rad/s, 
 | e0 | rule | old gate | rule, tilt error at 8 s (p95) | gate, tilt error at 8 s (p95) |
 |---|---|---|---|---|
 | 0 rad | 97.7% / 97.7% | 93.3% / 92.3% | 0.005 rad | 0.017 rad |
+| 0.05 rad | 97.7% / 97.7% | 93.7% / 93.3% | 0.004 rad | 0.015 rad |
 | 0.10 rad | 97.7% / 97.7% | 93.7% / 92.3% | 0.006 rad | 0.020 rad |
 | 0.15 rad | 97.3% / 96.7% | 89.7% / 88.3% | 0.008 rad | 0.393 rad |
 | 0.20 rad | 96.3% / 96.3% | 83.3% / 83.3% | 0.009 rad | 0.456 rad |
 | 0.30 rad | 73.3% / 69.0% | 63.7% / 62.7% | 0.428 rad | 0.680 rad |
 | 0.50 rad | 0.0% / 0.0% | 3.7% / 4.0% | 1.949 rad | 2.729 rad |
+
+{{ <figure dir={page.colocated_path} src="est3-tilt-cliff.svg"
+  alt="Throws recovered at 150 ms against release tilt error, throw rule and magnitude gate, gyro bias 0"
+  caption="Estimated-attitude, ideal-position sim, 150 ms arm delay, gyro bias 0. The throw rule holds the 95% line up to 0.20 rad of release tilt error (96.3%) and falls to 73.3% at 0.30 rad. The gate is below the line at every e0."
+  source="murmur@f45fdb8, `cargo run --release -p murmur-sim --bin fig -- est3-tilt-cliff`, seeds 42 (initial conditions), 11 (gyro noise), 13 (accelerometer noise), 7 (bias direction), 17 (tilt axis)" /> }}
 
 | result | value | commit |
 |---|---|---|
