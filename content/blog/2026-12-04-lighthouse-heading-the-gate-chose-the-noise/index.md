@@ -164,7 +164,7 @@ Lighthouse off on the same path: release heading p50 1.140-1.145 rad, (b1) 58-60
 {{ <figure dir={page.colocated_path} src="lh-noise-reach.svg"
   alt="Worst release heading p95 over 48 conditions against the sweep-noise multiplier m, log-log, for the gated fit and session 11's fit, with the 0.1 rad spec"
   caption="IMU- and Lighthouse-model sim, every Lighthouse number PLACEHOLDER. The gated fit stays under the 0.1 rad spec to 5x the sweep noise (0.089 rad) and jumps to 1.53 rad at 6x, where the level table passes the gate in only some headings. Session 11's fit fails at 3x and 4x; at 1x it is under the gated fit's point (both 0.037 rad) and at 20x just above it (1.942 against 1.915). At 20x the gated fit is Lighthouse off."
-  source="murmur@0f7b131, `cargo run --release -p murmur-sim --bin fig -- lh-noise-reach`, seeds 42 (initial conditions), 7 (bias direction), 43 (hand), 53 (motion), 31 / 37 (pre-release), 11 / 13 (flight), 71 (post-release gyro), 67 (cover), 73 (boot heading), 79 / 83 (Lighthouse)" /> }}
+  source="murmur@60d1fa2, `cargo run --release -p murmur-sim --bin fig -- lh-noise-reach`, seeds 42 (initial conditions), 7 (bias direction), 43 (hand), 53 (motion), 31 / 37 (pre-release), 11 / 13 (flight), 71 (post-release gyro), 67 (cover), 73 (boot heading), 79 / 83 (Lighthouse)" /> }}
 
 The values in the figure, worst heading p95 over the 48 conditions (m = 3 for session 11 is the third-size receiver):
 
