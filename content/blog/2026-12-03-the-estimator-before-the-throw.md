@@ -16,7 +16,7 @@ and every hand number is a guess.
 
 ## The question
 
-The estimator post found how wrong the tilt estimate can be at release before the throw-mode accelerometer rule stops
+The [estimator post](/blog/estimator-during-a-throw/) found how wrong the tilt estimate can be at release before the throw-mode accelerometer rule stops
 recovering the drone: 0.2 rad ([#13](https://github.com/murmur-dance/murmur/issues/13)). There the error was an input. I
 set it and flew. What error does a real throw hand the estimator? Before release the drone is in my hand being swung,
 and the accelerometer reads my hand's push plus gravity. The estimator can't tell the two apart.
@@ -24,7 +24,7 @@ and the accelerometer reads my hand's push plus gravity. The estimator can't tel
 Real throw logs need hardware ([#5](https://github.com/murmur-dance/murmur/issues/5)). Until then I modeled a wind-up,
 labeled every parameter a guess, and asked two things across two sessions. Session 05: with the estimator as it is, what
 is the tilt error at release, and if it fails the spec, does a policy applied before release fix it? Session 06: that
-policy needs something onboard to switch it on. Can the stillness calibration do it, and keep it on from the table
+policy needs something onboard to switch it on. Can the [stillness calibration](/blog/gyro-calibration-on-the-table/) do it, and keep it on from the table
 through the pick-up, the hold and the wind-up? What if it starts late, or with the estimate already off, and how long
 can it stay on?
 
