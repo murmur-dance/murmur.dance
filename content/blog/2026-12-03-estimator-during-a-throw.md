@@ -16,8 +16,7 @@ release is within 0.2 rad of the true tilt. I predicted 0.3. Three experiments, 
 
 ## The question
 
-The throws in the [last post](@/blog/2026-12-03-first-hover-and-first-throws.md) cheated: the controller was handed
-the true attitude. A real drone has to work out which way is up from a gyro and an accelerometer, and in free fall
+The throws in the last post cheated: the controller was handed the true attitude. A real drone has to work out which way is up from a gyro and an accelerometer, and in free fall
 the accelerometer reads about zero, so there's no gravity reference until thrust returns. Three questions followed,
 one experiment each. What does estimating attitude cost a hand-throw recovery (E9-sim-est)? Can a rule built only
 from what the drone itself knows win it back (E9-sim-est2)? And that rule trusts the estimate, so how wrong can the
