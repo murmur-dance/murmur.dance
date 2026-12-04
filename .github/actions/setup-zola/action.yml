@@ -1,0 +1,13 @@
+name: Set up Zola
+description: Install the pinned Zola release. This file is the only copy of the version and sha256 pin.
+runs:
+  using: composite
+  steps:
+    - name: Install Zola 0.23.6 (pinned, sha256 checked against the release digest)
+      shell: bash
+      run: |
+        curl -sSfL -o "$RUNNER_TEMP/zola.tgz" \
+          https://github.com/getzola/zola/releases/download/v0.23.6/zola-v0.23.6-x86_64-unknown-linux-gnu.tar.gz
+        echo "8f5132b3522412d04e395e0b25f6d68613ad272a873e54a2b3ebf664873024a4  $RUNNER_TEMP/zola.tgz" | sha256sum -c -
+        tar -xzf "$RUNNER_TEMP/zola.tgz" -C "$RUNNER_TEMP" zola
+        echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
