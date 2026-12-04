@@ -61,7 +61,7 @@ wobble peaking at Ω.
 - Session 05: T_w = 0.15, 0.3, 0.5 s; A = 0.25, 0.5, 1, 2 g; Ω = 0, 4 rad/s; residual bias 0 or 0.05 rad/s. 48
   conditions, 300 throws each. The estimate is correct when the wind-up starts. Held mode starts there by fiat.
 - Session 06: 10 s on the table (the last second is the calibration window), a pick-up pulse, a hold of 0, 2, 10 or
-  30 s, then the 0.5 s wind-up at the two worst swing sizes. The hold is tremor (8 Hz, 0.5 rad/s, 0.05 g) or tremor plus
+  30 s, then the 0.5 s wind-up with a 0.25 or 1 g swing. The hold is tremor (8 Hz, 0.5 rad/s, 0.05 g) or tremor plus
   a 1 Hz, 0.15 g sway. The true bias is 0.2 rad/s, calibrated away ("cal") or left at the 0.05 rad/s spec ("spec"). 32
   conditions, plus stress rows with no line: a late start, an estimate already off at entry, a hold with no accelerometer.
 - Pass lines: release tilt p95 ≤ 0.20 rad in every condition, and at least 95% recovered at every arm delay up to 150 ms
