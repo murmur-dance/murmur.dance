@@ -164,6 +164,11 @@ tree. Release error: IMU-model sim, PLACEHOLDER hand model.
 | plain gate, release p95 | 0.175 rad | 0.178 rad | 0.253 rad | 0.152 rad |
 | steps where the accelerometer was used | 69% | 48% | 29% | 18% |
 
+{{ <figure dir={page.colocated_path} src="hand-gate-amplitude.svg"
+  alt="Release tilt error p95 against wind-up amplitude for the plain gate, with the 0.20 rad spec"
+  caption="IMU-model sim, PLACEHOLDER hand, plain magnitude gate, T_w 0.50 s, no bias, no wobble. The error does not grow with the push. It peaks at 0.253 rad at 1 g, above the 0.20 rad spec, and is lowest at 2 g (0.152 rad), where the gate admits 18% of wind-up steps."
+  source="murmur@f45fdb8, `cargo run --release -p murmur-sim --bin fig -- hand-gate-amplitude`, seeds 42 (initial conditions), 11 (gyro noise), 13 (accelerometer noise), 7 (bias direction), 43 (hand direction), 31 (hand gyro), 37 (hand accelerometer)" /> }}
+
 | held mode from the calibration (session 06) | release tilt p95 |
 |---|---|
 | tremor hold, T_h 0-30 s (16 conditions) | 0.005-0.041 rad |
@@ -172,6 +177,11 @@ tree. Release error: IMU-model sim, PLACEHOLDER hand model.
 | already off 0.05 / 0.10 / 0.15 / 0.20 rad, 10 s hold | 0.016 / 0.016 / 0.178 / 0.228 rad |
 | no accelerometer in the hold, cal residual, 2 / 10 / 30 s | 0.017 / 0.034 / 0.098 rad |
 | no accelerometer in the hold, spec residual, 2 / 10 / 30 s | 0.134 / 0.528 / 1.516 rad |
+
+{{ <figure dir={page.colocated_path} src="hold-drift.svg"
+  alt="Release tilt error p95 against hold time with no accelerometer while held, calibration residual and spec residual"
+  caption="IMU-model sim, PLACEHOLDER hand, gyro only while held. With the calibration's residual, the error reaches 0.098 rad after 30 s. With a residual at the 0.05 rad/s spec it is inside the 0.20 rad spec only at 2 s (0.134 rad), and reaches 1.516 rad after 30 s."
+  source="murmur@f45fdb8, `cargo run --release -p murmur-sim --bin fig -- hold-drift`, seeds 42 (initial conditions), 11 (gyro noise), 13 (accelerometer noise), 7 (bias direction), 43 (hand direction), 53 (motion), 59 (off-axis), 31 (pre-release gyro), 37 (pre-release accelerometer)" /> }}
 
 | result | value | domain | commit |
 |---|---|---|---|
