@@ -93,7 +93,15 @@ categories = ["Build log", "estimator"]
    3-sentence abstract, on the project board.
 2. Branch `blog-<short-slug>` in murmur.dance (agents: a throwaway clone, never a shared working tree).
 3. Start from `editorial/_template.md` and write the post at `content/blog/<YYYY-MM-DD>-<short-slug>.md`.
-4. Run `scripts/check-posts.sh` and `zola check --skip-external-links` locally.
+4. Check locally. The experiments, build log and status pages that posts link to (`@/experiments.md`,
+   `@/log.md`) are generated, not committed, so sync them from murmur main first; without that, `zola check`
+   reports broken links:
+   ```
+   git clone --depth 1 https://github.com/murmur-dance/murmur.git ~/.xtmp/murmur-main
+   scripts/sync-content.sh ~/.xtmp/murmur-main
+   scripts/check-posts.sh
+   zola check --skip-external-links
+   ```
 5. `gh pr create --repo murmur-dance/murmur.dance --title "blog: <title>"`. The body says "Ready for editorial
    review.", the prose word count, the check results, and a "Points to check" list of every number and where
    it came from. Use "Closes #N" for the pitch issue.
