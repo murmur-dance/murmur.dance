@@ -1,0 +1,13 @@
+{#- Components callable from post Markdown (Zola 0.23 components replace shortcodes). -#}
+
+{#- figure: inline an SVG from the post's page bundle (editorial/FIGURES.md). Inline, not <img>, so the chart takes
+    the site's light/dark colours from CSS variables and each mark's <title> works as a hover tooltip without JS.
+    In a post: {{ <figure dir={page.colocated_path} src="name.svg" alt="what it shows"
+                 caption="the finding, in words" source="murmur@sha, command, seeds" /> }} -#}
+{% component figure(dir, src, alt, caption, source) %}
+{%- set svg = load_data(path=dir ~ src, format="plain") -%}
+<figure class="viz" role="group" aria-label="{{ alt }}">
+{{ svg | replace(from="\n", to=" ") | safe }}
+<figcaption>{{ caption | markdown(inline=true) | safe }}<span class="source">Source: {{ source | markdown(inline=true) | safe }}</span></figcaption>
+</figure>
+{% endcomponent figure %}
