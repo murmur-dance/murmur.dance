@@ -28,3 +28,14 @@ td:first-child { white-space: nowrap; }
 .post h2 a { color: var(--fg); text-decoration: none; }
 .post h2 a:hover { color: var(--link); }
 blockquote { margin: 1rem 0; padding: 0.2rem 1rem; border-left: 3px solid var(--rule); color: var(--muted); }
+/* Figures (editorial/FIGURES.md). Chart colours are CSS variables so inline SVG follows light/dark; the categorical
+   slots are the dataviz reference palette's first three, validated all-pairs against this site's two surfaces. */
+:root { --viz-ink: var(--fg); --viz-ink-2: var(--muted); --viz-surface: var(--bg); --viz-grid: #e7e7e2;
+  --viz-axis: #c2c2bc; --viz-s1: #257de0; --viz-s2: #f47230; --viz-s3: #00b894; }
+@media (prefers-color-scheme: dark) {
+  :root { --viz-grid: #2c2e33; --viz-axis: #474a50; --viz-s1: #338ced; --viz-s2: #e76624; --viz-s3: #00a888; }
+}
+figure.viz { margin: 1.5rem 0; }
+figure.viz svg { display: block; width: 100%; height: auto; font-family: inherit; }
+figure.viz figcaption { color: var(--muted); font-size: 0.88rem; margin-top: 0.4rem; }
+figure.viz figcaption .source { display: block; font-size: 0.8rem; margin-top: 0.2rem; }
