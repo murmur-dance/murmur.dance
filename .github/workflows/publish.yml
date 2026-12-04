@@ -19,7 +19,8 @@ concurrency:
   group: publish
   cancel-in-progress: false
 env:
-  PUBLISH_EVERY_DAYS: "2"
+  # A run Scott starts by hand publishes early (editorial/AUTHOR_BRIEF.md, "Publishing"); the schedule keeps the cadence.
+  PUBLISH_EVERY_DAYS: ${{ github.event_name == 'workflow_dispatch' && '0' || '2' }}
   LABEL: ready-to-publish
 jobs:
   publish:
