@@ -34,8 +34,10 @@ git fetch -q origin main
 base="$(git rev-parse origin/main)"
 
 # 1. Cadence. First-parent merge diffs, so a post merged by hand counts on the day it was merged.
-added="$(TZ=UTC git log "$base" --first-parent --diff-merges=first-parent --diff-filter=A \
-  --date=format-local:%Y-%m-%d --format=%cd -- content/blog/)"
+# Only new post files count: a figure added to a published post, or a post turned into a page bundle (a rename),
+# is not a publication.
+added="$(TZ=UTC git log "$base" --first-parent --diff-merges=first-parent --diff-filter=A --no-patch \
+  --date=format-local:%Y-%m-%d --format=%cd -- ':(glob)content/blog/[0-9]*.md' ':(glob)content/blog/[0-9]*/index.md')"
 last="${added%%$'\n'*}"
 if [ -n "$last" ]; then
   gap="$(days_between "$last" "$today")"
