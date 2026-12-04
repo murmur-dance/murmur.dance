@@ -23,6 +23,15 @@ belongs in a post; "I'm no expert" does not.
   number never stands in for a flight number, and every post says what it does not show.
 - **Placeholders stay labelled.** If a number rests on a PLACEHOLDER parameter, the post says so.
 
+## What a post covers
+
+A post tells one story arc: a question followed through however many sessions it took, to a result worth reading
+(a pass line met or missed, a wrong prediction that changed the plan, a finding that sets the next question). It
+is not a session report. murmur's `BUILDLOG.md` and `docs/sessions/NN.md` are the per-session record; the blog
+is the edited version. A session doesn't need a post of its own, and an arc that is still open can wait for its
+result. When a later session changes or limits an earlier finding, the arc post tells it straight. Correction
+notes are for posts that are already published.
+
 ## Required sections, in this order (experiment and build posts)
 
 Posts in the `Build log` or `Deep dive` category use these `##` headings, in this order. `scripts/check-posts.sh`
@@ -79,11 +88,13 @@ categories = ["Build log", "estimator"]
 ```
 
 - File name: `content/blog/<YYYY-MM-DD>-<short-slug>.md`. Zola takes the date from the file name, and the URL
-  from the rest: `/blog/<short-slug>/`. The URL does not follow the title, so a retitle keeps the link.
-  (trnsci's URLs follow the title.)
-- The date is the session the work happened in, not the publication day.
+  from the rest: `/blog/<short-slug>/`. The URL follows neither the title nor the date, so a retitle or a new
+  date keeps the link. (trnsci's URLs follow the title.)
+- The date is the publication date. Open the PR with the day you write it; the publish workflow renames the file
+  to the day it goes out. The sessions and commits a post draws on are named in the post.
 - `weight` is the post's number in the series (the first post is 0). It sets the order on the blog index
-  (newest first), since several posts can share a session date. The next post takes the next free number.
+  (newest first) and the publication order (the lowest approved weight goes out first). The next post takes the
+  next free number; regrouping drafts renumbers them.
 - Categories: one of `Build log`, `Deep dive`, `Editorial`, `Announcements`, plus subsystem names as needed
   (`estimator`, `controller`, `sim`, `throw`, `swarm`, `hardware`, `show`, `acoustics`).
 
@@ -97,10 +108,28 @@ categories = ["Build log", "estimator"]
 5. `gh pr create --repo murmur-dance/murmur.dance --title "blog: <title>"`. The body says "Ready for editorial
    review.", the prose word count, the check results, and a "Points to check" list of every number and where
    it came from. Use "Closes #N" for the pitch issue.
-6. **Do not merge it yourself.** Scott reviews in PR comments and merges. Merging publishes: the deploy runs on
-   push and the post is live at `murmur.dance/blog/<short-slug>/` within minutes.
+6. **Do not merge it, and never apply the `ready-to-publish` label.** Scott reviews in PR comments and approves
+   by applying the label. Publishing is then scheduled (next section).
 
 A post that lands on main without review is a process miss and gets reverted and replayed through a PR.
+
+## Publishing
+
+At most one post goes out every two days. `.github/workflows/publish.yml` runs daily at 15:17 UTC. If no post has
+been added to main in the last two days (UTC dates), it takes the open `ready-to-publish` PR with the lowest
+weight, renames the post to that day's date, builds and checks the site as it will be after the merge, merges the
+PR and deploys. The post is then live at `murmur.dance/blog/<short-slug>/` and in the feed. Nothing without the
+label is published.
+
+It stops without publishing, and the run fails so it shows, when the next labelled PR:
+- changes anything besides its one post;
+- has no passing `build` check;
+- has a commit, push or check re-run after the label was applied. The approval covers what Scott reviewed, so
+  he re-applies the label.
+
+Scott holds a post by removing the label, and publishes early by running the workflow by hand with `dry_run`
+off (a manual run defaults to a dry run that only reports). A post he merges by hand counts toward the cadence;
+rename it to the publication date first.
 
 ## After publication
 

@@ -10,8 +10,9 @@ The content of record lives in the murmur repo. This repo holds only the landing
 checkout at build time, and fails the build if a source is missing. CI rebuilds on every push here and daily, so
 the site follows what has been merged to murmur `main`. The footer names the murmur commit it was built from.
 
-Blog posts live here, in `content/blog/`, one pull request per post: an open PR is a draft, and merging
-publishes it. The process, voice and required sections are in `editorial/AUTHOR_BRIEF.md` (template
+Blog posts live here, in `content/blog/`, one pull request per post. An open PR is a draft. Scott approves a
+post with the `ready-to-publish` label, and `.github/workflows/publish.yml` publishes at most one every two days,
+lowest weight first. The process, voice and required sections are in `editorial/AUTHOR_BRIEF.md` (template
 `editorial/_template.md`, agent prompts `editorial/PROMPTS.md`); `scripts/check-posts.sh` enforces the
 structure and the 2,000-word prose cap in CI. Feed: <https://murmur.dance/atom.xml>.
 

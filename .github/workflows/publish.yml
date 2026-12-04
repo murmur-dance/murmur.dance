@@ -1,0 +1,42 @@
+name: publish
+# Publishes at most one approved blog post every PUBLISH_EVERY_DAYS days. Policy: editorial/AUTHOR_BRIEF.md,
+# "Publishing". Approval is the ready-to-publish label, which only Scott applies. scripts/publish-next.sh does the
+# work and stops without merging at the first thing that is not as expected.
+on:
+  schedule:
+    - cron: "17 15 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Report what would be published and change nothing"
+        type: boolean
+        default: true
+permissions:
+  contents: write # push the publication-date rename to the post branch, merge the PR
+  pull-requests: write # merge and comment
+  actions: write # dispatch site.yml: a merge made with GITHUB_TOKEN does not fire its push trigger
+concurrency:
+  group: publish
+  cancel-in-progress: false
+env:
+  PUBLISH_EVERY_DAYS: "2"
+  LABEL: ready-to-publish
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the cadence check reads main's merge history
+      - name: Check out murmur main (the content of record)
+        uses: actions/checkout@v4
+        with:
+          repository: murmur-dance/murmur
+          ref: main
+          path: murmur
+      - uses: ./.github/actions/setup-zola
+      - name: Publish the next approved post, if one is due
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
+        run: scripts/publish-next.sh murmur

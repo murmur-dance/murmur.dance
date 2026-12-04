@@ -7,7 +7,8 @@ the murmur repo; sim results stay labelled with their domain; reports are short.
 - Experiments, build log and status are content of record in murmur. Never hand-copy or edit them here;
   `scripts/sync-content.sh` generates them at build time. If they are wrong, fix them in murmur.
 - The blog lives here (`content/blog/`), following `editorial/AUTHOR_BRIEF.md`: one PR per post on a
-  `blog-<slug>` branch, from a throwaway clone; never merge a post PR (merging publishes; Scott merges).
+  `blog-<slug>` branch, from a throwaway clone. Never merge a post PR or apply the `ready-to-publish` label:
+  Scott approves with the label, and `publish.yml` publishes at most one post every two days.
   Corrections after publication are dated notes in their own PR; the body is not rewritten. Every number in a
   post comes from the murmur repo with its domain label and commit.
 - Served at https://murmur.dance (Pages custom domain set via the Pages API/settings, not a CNAME file: Actions
