@@ -15,15 +15,16 @@ murmur.dance (repo murmur-dance/murmur.dance), not this repo, owns the blog.
 3. Open a PR against murmur-dance/murmur.dance titled `blog: <title>`. Do not merge it; Scott reviews and merges.
 ```
 
-## 2. Drafting a post from a session
+## 2. Drafting a post for an arc
 
-> **Delivery rule: a PR against murmur-dance/murmur.dance, from a throwaway clone. Do not merge it.**
+> **Delivery rule: a PR against murmur-dance/murmur.dance, from a throwaway clone. Do not merge or label it.**
 >
-> Write the blog post for murmur session NN. Source material: docs/sessions/NN.md, the session's BUILDLOG
-> entry, the docs/EXPERIMENTS.md rows and result section, and the commits in murmur PR #N. Follow
-> editorial/AUTHOR_BRIEF.md exactly: first person, signed by Scott; the ten required sections in order; every
-> number from those sources, with units, domain label and commit SHA; "What didn't work" includes the wrong
-> predictions; "What this does not show" carries the session's NOT-shown list. 2,000 words of prose at most.
+> Write the blog post for the <arc> arc, murmur sessions NN-MM. Source material: those sessions'
+> docs/sessions/NN.md, BUILDLOG entries, docs/EXPERIMENTS.md rows and result sections, and the commits in their
+> murmur PRs. Follow editorial/AUTHOR_BRIEF.md exactly: first person, signed by Scott; one arc, told straight
+> where a later session changed an earlier finding; the ten required sections in order; every number from those
+> sources, with units, domain label and commit SHA; "What didn't work" includes the wrong predictions; "What
+> this does not show" carries the sessions' NOT-shown lists. 2,000 words of prose at most.
 >
 > Steps: `git clone https://github.com/murmur-dance/murmur.dance.git ~/.xtmp/blog-NN && cd ~/.xtmp/blog-NN`;
 > `git switch -c blog-<short-slug>`; write `content/blog/<YYYY-MM-DD>-<short-slug>.md` from
@@ -34,7 +35,7 @@ murmur.dance (repo murmur-dance/murmur.dance), not this repo, owns the blog.
 > word count, the check output, and "Points to check" listing every number and its source. Then
 > `rm -rf ~/.xtmp/blog-NN ~/.xtmp/blog-NN-murmur`.
 >
-> **Delivery rule: a PR against murmur-dance/murmur.dance, from a throwaway clone. Do not merge it.**
+> **Delivery rule: a PR against murmur-dance/murmur.dance, from a throwaway clone. Do not merge or label it.**
 
 ## 3. Revision pass on a draft PR
 

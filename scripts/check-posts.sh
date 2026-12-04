@@ -4,6 +4,8 @@
 # - no title, categories, authors or weight (series number) in the front matter
 # - no <!-- more --> marker
 # - for "Build log" or "Deep dive" posts, missing required headings or headings out of order
+# - an internal link to another post by file (@/blog/...): the file is renamed on publication, so posts link
+#   by URL (/blog/<slug>/), which the publish workflow checks
 # - more than 2,000 words of prose. Front matter, fenced code, tables, HTML comments, images and footnote
 #   definitions are not prose.
 # Prints one line per post and exits non-zero if any post fails.
@@ -26,6 +28,7 @@ for f in "$root"/content/blog/*.md "$root"/content/blog/*/index.md; do
   grep -qE '^weight = [0-9]+$' <<<"$fm" || problems+=("no weight (series number) in front matter")
   grep -qE '^authors = \[".+"\]' <<<"$fm" || problems+=("no authors in front matter")
   grep -q '<!-- more -->' "$f" || problems+=("no <!-- more --> marker after the lead")
+  ! grep -q '@/blog/' "$f" || problems+=("links a post by file (@/blog/...); link /blog/<slug>/ instead")
   if grep -qE '^categories = \[.*"(Build log|Deep dive)"' <<<"$fm"; then
     i=0
     while IFS= read -r h; do
