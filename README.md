@@ -6,7 +6,7 @@ verified for the murmur-dance org; DNS at Porkbun: apex A/AAAA to the GitHub Pag
 `murmur-dance.github.io`).
 
 The content of record lives in the murmur repo. This repo holds only the landing copy, templates and styling;
-`scripts/sync-content.sh` generates the experiments table, build log, status and published posts from a murmur
+`scripts/sync-content.sh` generates the experiments table, build log and status from a murmur
 checkout at build time, and fails the build if a source is missing. CI rebuilds on every push here and daily, so
 the site follows what has been merged to murmur `main`. The footer names the murmur commit it was built from.
 
@@ -21,6 +21,7 @@ structure and the 2,000-word prose cap in CI. Feed: <https://murmur.dance/atom.x
 git clone https://github.com/murmur-dance/murmur ../murmur-main   # a clean checkout of murmur main
 scripts/sync-content.sh ../murmur-main
 scripts/check-posts.sh
+zola check --skip-external-links
 zola serve                                                       # Zola 0.23.6
 ```
 

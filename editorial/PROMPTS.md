@@ -27,10 +27,12 @@ murmur.dance (repo murmur-dance/murmur.dance), not this repo, owns the blog.
 >
 > Steps: `git clone https://github.com/murmur-dance/murmur.dance.git ~/.xtmp/blog-NN && cd ~/.xtmp/blog-NN`;
 > `git switch -c blog-<short-slug>`; write `content/blog/<YYYY-MM-DD>-<short-slug>.md` from
-> `editorial/_template.md`; `scripts/check-posts.sh`; commit `blog: <title>`; push; `gh pr create --repo
+> `editorial/_template.md`; `git clone --depth 1 https://github.com/murmur-dance/murmur.git ~/.xtmp/blog-NN-murmur
+> && scripts/sync-content.sh ~/.xtmp/blog-NN-murmur` (generates the pages posts link to); `scripts/check-posts.sh`;
+> `zola check --skip-external-links`; commit `blog: <title>`; push; `gh pr create --repo
 > murmur-dance/murmur.dance --title "blog: <title>"`, with a body giving "Ready for editorial review.", the prose
 > word count, the check output, and "Points to check" listing every number and its source. Then
-> `rm -rf ~/.xtmp/blog-NN`.
+> `rm -rf ~/.xtmp/blog-NN ~/.xtmp/blog-NN-murmur`.
 >
 > **Delivery rule: a PR against murmur-dance/murmur.dance, from a throwaway clone. Do not merge it.**
 
