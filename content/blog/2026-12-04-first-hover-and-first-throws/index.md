@@ -14,6 +14,8 @@ threw it, 300 times per arm delay, and after fixing a mixer panic that only the 
 
 <!-- more -->
 
+> **Update (2026-12-04).** Added two figures; no number or claim changed.
+
 ## The question
 
 Two questions, one after the other. First: does the cascaded controller fly a 45 g quad cleanly in a perfect world?
@@ -118,6 +120,11 @@ Hover from the ground to 1 m, then the x step with the gust. Ideal-state sim, pl
 | before (no conditional integration) | 1.186 m | 18.6% | 6.67 s | 1.288 m | 2.3 cm |
 | after (`i_zone` 0.3 m) | 1.031 m | 3.1% | 3.73 s | 1.154 m | 1.6 cm |
 
+{{ <figure dir={page.colocated_path} src="hover-integrator.svg"
+  alt="Altitude against time for the takeoff to 1 m, with the integrator always on and with conditional integration"
+  caption="Ideal-state sim. With the integrator always on, the takeoff peaks at 1.186 m, 18.6% over the 1 m setpoint. With conditional integration (`i_zone` 0.3 m) it peaks at 1.031 m, 3.1% over. The peaks are the table's."
+  source="murmur@f45fdb8, `cargo run --release -p murmur-sim --bin fig -- hover-integrator`, gyro noise seed 1 (noise off)" /> }}
+
 E1-sim (hover RMS under 10 cm with gyro noise 0.05 rad/s) passes at 0.2 mm.
 
 E9-sim, ideal-state sim, `cargo run --release -p murmur-sim --bin throw` at
@@ -130,6 +137,11 @@ E9-sim, ideal-state sim, `cargo run --release -p murmur-sim --bin throw` at
 | 150 ms | 97.7% | 0.83 m | 1.64 m | 7 |
 | 200 ms | 94.3% | 1.05 m | 2.00 m | 17 |
 | 300 ms | 67.0% | 1.65 m | 2.00 m | 99 |
+
+{{ <figure dir={page.colocated_path} src="e9-arm-delay.svg"
+  alt="Throws recovered against arm delay, true attitude, with the 95% pass line up to 150 ms"
+  caption="Ideal-state sim, 300 throws per arm delay. Recovery stays above the 95% pass line through 150 ms (97.7%), then falls to 94.3% at 200 ms and 67.0% at 300 ms."
+  source="murmur@f45fdb8, `cargo run --release -p murmur-sim --bin fig -- e9-arm-delay`, seeds 42 (initial conditions) and 11 (gyro noise)" /> }}
 
 Pass line (at least 95% at every delay up to 150 ms): **pass**, in ideal-state sim. Re-running both binaries
 reproduces the build-log numbers exactly. Both rows are on the [experiments page](@/experiments.md).
