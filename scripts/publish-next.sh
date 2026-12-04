@@ -6,7 +6,8 @@
 # 3. It must target main from a branch in this repo, not be a draft, add exactly one post (a .md file or one page
 #    bundle) and change nothing else, have a passing `build` check on its head, and have no push or commit after
 #    the label was applied: the approval covers what Scott reviewed.
-# 4. Rename the post to today's date, merge it with main on a scratch branch, and run the site build and checks there.
+# 4. Rename the post to today's date, merge it with main on a scratch branch, and run the site build and checks
+#    there, including that every /blog/<slug>/ link in the post is a published page.
 # 5. Push the rename to the PR branch, merge the PR (merge commit, pinned to the checked head), dispatch site.yml
 #    (a merge made with GITHUB_TOKEN does not fire its push trigger) and comment on the PR.
 # DRY_RUN=true runs steps 1-4 and reports what it would publish. Needs a full-history checkout and GH_TOKEN with
@@ -120,6 +121,11 @@ git -C "$work" "${bot[@]}" merge -q --no-ff --no-edit "$new_head" || die "#$n do
 (cd "$work" && scripts/sync-content.sh "$murmur" && scripts/check-posts.sh && zola build &&
   zola check --skip-external-links) || die "the site does not build and check with #$n merged"
 [ -f "$work/public/blog/$slug/index.html" ] || die "the build has no public/blog/$slug/index.html"
+# Links to other posts go by URL (the brief); each must be a page on the site as built, i.e. already published.
+while IFS= read -r target; do
+  [ -f "$work/public/blog/$target/index.html" ] ||
+    die "#$n links /blog/$target/, which is not published; publish that post first"
+done < <(grep -oE '\]\((https://murmur\.dance)?/blog/[a-z0-9-]+/?' "$work/$dated" | sed -E 's#.*/blog/##; s#/$##' | sort -u)
 
 if [ "$dry" = "true" ]; then
   say "dry run: would publish #$n as $dated at ${new_head:0:7}. Nothing pushed or merged."

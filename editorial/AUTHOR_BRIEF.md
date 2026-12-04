@@ -61,8 +61,10 @@ still need a lead and `<!-- more -->`.
   CI above 2,000. Over the cap means split the post into two, not trim the numbers.
 - Absolute numbers with units ("93.3% of 300 throws", "0.57 m"), never just "better" or "most".
 - Name the subsystem in the title.
-- Link the repo at a commit, the experiment row, and the issues. Use relative links (`@/blog/...md`) between
-  posts.
+- Link the repo at a commit, the experiment row, and the issues.
+- Link another post by its URL, `/blog/<short-slug>/`, never `@/blog/<file>.md`. The file name changes on the day
+  a post is published, and the URL never does. Link only to posts with a lower weight: they go out first. The
+  publish workflow refuses to publish a post whose post links don't resolve on the site it builds.
 - Code samples are Apache-2.0, copyright 2026 Scott Friedman.
 
 ## Visuals
