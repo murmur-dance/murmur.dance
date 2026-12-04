@@ -16,7 +16,7 @@ vertical from bias, so it has to happen with the drone set down. Sim only, with 
 ## The question
 
 Every gyro reads something when it's still. That reading is the bias, and it doesn't average out in flight. In the
-first estimator runs (the previous post), 0.2 rad/s of bias cut throw recovery to about
+[first estimator runs](/blog/estimator-during-a-throw/), 0.2 rad/s of bias cut throw recovery to about
 40%, and the yaw part did the damage, because nothing on this drone measures heading yet. The project's standing decision
 ([#2](https://github.com/murmur-dance/murmur/issues/2)) is that bias must be under 0.05 rad/s at throw time, met by
 calibrating while the drone sits still before I pick it up. Does a short calibration actually meet that, and does it
