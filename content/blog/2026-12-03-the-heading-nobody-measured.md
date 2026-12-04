@@ -103,8 +103,13 @@ So it's heading. The drone has no heading sensor. On the table, the part of the 
 invisible to gravity, and for 10 s before the calibration it integrates straight into heading. After calibration, the
 residual's vertical part keeps going through the hold. The position feedback in the sim is in the true world frame, so a
 heading error rotates the position loop. Last session never saw this, because its hand phase was half a second long and
-started from the true attitude. The 0.2 rad release spec I'd been designing to is a tilt spec. Nobody measured heading.
-That's [#20](https://github.com/murmur-dance/murmur/issues/20).
+started from the true attitude. The 0.2 rad release spec I'd been designing to is a tilt spec. Heading at release never got
+a spec or a measurement. That's [#20](https://github.com/murmur-dance/murmur/issues/20).
+
+The embarrassing part is that this mechanism wasn't new. The first estimator run found that a gyro bias about the vertical
+axis alone collapses throw recovery through yaw drift ([#2](https://github.com/murmur-dance/murmur/issues/2)). The
+calibration run measured 0.0% recovery with an uncalibrated yaw-only bias. I had it twice, wrote neither into this
+prediction, and predicted a pass.
 
 Sway did drag the estimate, my other soft call. Release p95 rose to 0.163 rad with sway, against 0.041 with tremor alone. My
 untested guess is selection: held mode admits the sway readings on the side the estimate already leans toward, which pulls it
@@ -122,7 +127,7 @@ All PLACEHOLDER. `bin/held_trigger` run once at
 [be0e22a](https://github.com/murmur-dance/murmur/commit/be0e22a124d44cfc0f21536e8bd00ab3e25acd2b) (clean). The diagnostic
 `bin/held_trigger_diag` (not registered) is at
 [e503a76](https://github.com/murmur-dance/murmur/commit/e503a76783df46a0c0d27b11e329f460cfb40729). Rows in
-[docs/EXPERIMENTS.md](https://github.com/murmur-dance/murmur/blob/722439d4aaf4646645823686f2921af5ca54c3bc/docs/EXPERIMENTS.md)
+[docs/EXPERIMENTS.md](https://github.com/murmur-dance/murmur/blob/9d338ce47b45dbf552ec5a0573fbb32b653249a7/docs/EXPERIMENTS.md)
 (E9-sim-trigger).
 
 | main grid (32 conditions, T_h 0-30 s) | release tilt p95 | success at 150 ms | domain |
@@ -160,6 +165,6 @@ much heading error the throw tolerates. Nothing here is a fix. Position is perfe
 ## Takeaway
 
 The trigger works for what it was built for. Calibration on the table switches held mode on, and the tilt estimate arrives
-at release inside its spec whether I hold the drone for zero seconds or thirty. The throws still fail, because I spent four
-sessions checking which way is up and none checking which way is forward. The spec I was designing to was the wrong spec, and
-it took a longer stretch of simulated time to show it.
+at release inside its spec whether I hold the drone for zero seconds or thirty. The throws still fail, because heading drifts
+and the release spec only ever covered tilt. I'd already watched heading drift sink throws twice. A spec that leaves out the
+thing you've seen fail is the wrong spec, and it took a longer stretch of simulated time to make me look.
