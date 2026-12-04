@@ -140,6 +140,8 @@ ideal-position sim:
 | 0.4 | 85.0% | 60.3% | 34.7% | 80.0% | 51.7% |
 | 0.5 | 1.3% | 38.7% | 2.0% | 6.0% | 36.3% |
 | 0.75 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| 1 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| 1.5 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
 
 Attribution, ideal-state sim with a fixed heading error, `bin/throw_heading_diag` at
 [6dfc582](https://github.com/murmur-dance/murmur/commit/6dfc58206b1b30d7314fc9c6805a8075d6dfae25), lowest of 300 at 50-150 ms:
@@ -147,6 +149,11 @@ Attribution, ideal-state sim with a fixed heading error, `bin/throw_heading_diag
 | psi0 (rad) | 0 | 0.30 | 0.50 | 0.75 | 1.00 | 1.50 |
 |---|---|---|---|---|---|---|
 | controller alone | 293 | 293 | 291 | 288 | 8 | 0 |
+
+{{ <figure dir={page.colocated_path} src="heading-cliff.svg"
+  alt="Throws recovered at 150 ms against release heading error: the policy at tilt error 0 and 0.20 rad, and the controller alone"
+  caption="Estimated-attitude, ideal-position sim, 150 ms arm delay, gyro bias 0. With the policy, recovery holds the 95% line to 0.30 rad of heading error with no tilt error, and to 0.20 rad with 0.20 rad of tilt. At 0.50 rad it is 1.3%. The controller alone, with the true tilt and a fixed heading error (ideal-state sim), holds to 0.75 rad. The registered tolerances, 0.20 and 0.10 rad, are set by the 0.05 rad/s bias columns in the table."
+  source="murmur@f45fdb8, `cargo run --release -p murmur-sim --bin fig -- heading-cliff`, seeds 42 (initial conditions), 11 (gyro noise), 13 (accelerometer noise), 7 (bias direction), 17 (tilt axis), 61 (heading sign)" /> }}
 
 | result | value | commit |
 |---|---|---|
