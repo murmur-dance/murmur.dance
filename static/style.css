@@ -39,3 +39,53 @@ figure.viz { margin: 1.5rem 0; }
 figure.viz svg { display: block; width: 100%; height: auto; font-family: inherit; }
 figure.viz figcaption { color: var(--muted); font-size: 0.88rem; margin-top: 0.4rem; }
 figure.viz figcaption .source { display: block; font-size: 0.8rem; margin-top: 0.2rem; }
+/* Diagrams (editorial/FIGURES.md, "Diagrams"): drawn on a narrower canvas than charts, so they stay readable on a
+   phone; capped here so they don't blow up on a wide column. */
+figure.viz svg.diagram { max-width: 30rem; margin: 0 auto; }
+/* Learn (editorial/LEARN.md): the section list, page furniture, "Just enough math" pop-outs, code tabs, and the
+   before-you-read box on blog posts. Colours only through variables, so both schemes work. */
+:root { --accent-bg: #eef3fa; --accent-rule: #c9d8ee; }
+@media (prefers-color-scheme: dark) { :root { --accent-bg: #1a2230; --accent-rule: #2e3d55; } }
+.learn-list { padding-left: 1.7rem; }
+.learn-list li { margin: 0 0 1.1rem; }
+.learn-list li > a { font-weight: 600; font-size: 1.08rem; }
+.learn-list li > p { margin: 0.15rem 0 0; color: var(--muted); }
+ol.learn-list li::marker { color: var(--muted); font-weight: 600; }
+.kicker { margin: 1.6rem 0 0; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.07em; }
+.kicker a { color: var(--muted); text-decoration: none; }
+.kicker a:hover { color: var(--link); }
+.kicker + h1 { margin-top: 0.25rem; }
+.learn-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2.5rem; padding-top: 1rem;
+  border-top: 1px solid var(--rule); }
+.learn-nav a { display: block; max-width: 48%; text-decoration: none; }
+.learn-nav a span { display: block; color: var(--muted); font-size: 0.78rem; text-transform: uppercase;
+  letter-spacing: 0.06em; }
+.learn-nav .next { margin-left: auto; text-align: right; }
+details.math { margin: 1.2rem 0; border: 1px solid var(--accent-rule); border-left: 4px solid var(--link);
+  border-radius: 4px; background: var(--accent-bg); }
+details.math > summary { cursor: pointer; padding: 0.55rem 0.9rem; font-weight: 600; }
+details.math > summary:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+details.math[open] > summary { border-bottom: 1px solid var(--accent-rule); }
+details.math .math-body { padding: 0.1rem 1rem 0.4rem; }
+details.math td { background: var(--bg); }
+.codetabs { display: flex; flex-wrap: wrap; position: relative; margin: 1.2rem 0; }
+.codetabs > input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.codetabs > label { margin-right: 0.3rem; padding: 0.35rem 0.85rem; border: 1px solid var(--rule); border-bottom: 0;
+  border-radius: 4px 4px 0 0; color: var(--muted); font-size: 0.9rem; cursor: pointer; }
+.codetabs > label:hover { color: var(--link); }
+.codetabs > input:checked + label { color: var(--fg); background: var(--code); font-weight: 600; }
+.codetabs > input:focus-visible + label { outline: 2px solid var(--link); outline-offset: 2px; }
+.codetabs > .ct-panel { flex-basis: 100%; min-width: 0; border: 1px solid var(--rule); background: var(--code); }
+.codetabs .ct-panel pre { margin: 0; }
+.codetabs .ct-panel-plain pre { white-space: pre-wrap; }
+.codetabs .ct-cap { display: none; }
+.codetabs .ct-src { margin: 0; padding: 0.1rem 0.8rem 0.6rem; font-size: 0.85rem; }
+.ct-in-plain:checked ~ .ct-panel-rust, .ct-in-rust:checked ~ .ct-panel-plain { display: none; }
+.before-you-read { margin: 1rem 0 1.5rem; padding: 0.6rem 0.9rem; border: 1px solid var(--accent-rule);
+  border-left: 4px solid var(--link); border-radius: 4px; background: var(--accent-bg); font-size: 0.92rem; }
+.before-you-read p { margin: 0; }
+/* Illustrations (editorial/FIGURES.md, "Illustrations"): WebP scenes on their own warm off-white background, which
+   reads as a light card in dark mode (accepted). */
+figure.illus { margin: 1.5rem 0; }
+figure.illus img { display: block; max-width: 100%; height: auto; margin: 0 auto; border-radius: 6px; }
+figure.illus figcaption { color: var(--muted); font-size: 0.88rem; margin-top: 0.4rem; }
