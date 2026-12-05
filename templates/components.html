@@ -11,3 +11,56 @@
 <figcaption>{{ caption | markdown(inline=true) | safe }}<span class="source">Source: {{ source | markdown(inline=true) | safe }}</span></figcaption>
 </figure>
 {% endcomponent figure %}
+
+{#- How these render. Content is a Tera template that runs BEFORE CommonMark, so a component's output is pasted into the
+    Markdown source and then parsed. An HTML block ends at the first blank line, so a component's output must have
+    none: rendered bodies are put on one line, with each newline written as &#10; (still a newline inside <pre>). The
+    body form is the tag syntax only, {% <name a="x"> %} ... {% </name> %}, each tag on its own line with a blank line
+    before and after; {{ <name ...> }} ... {{ </name> }} fails ("Components with body content must use tag syntax"). -#}
+
+{#- math: a "Just enough math" pop-out (editorial/LEARN.md). Closed by default; skipping it loses nothing. The body is
+    Markdown (paragraphs, lists, tables); equations in plain text, Unicode and <sub>/<sup> only.
+    In a page:
+    {% <math title="hover thrust equals weight"> %}
+    Weight = mass × g ...
+    {% </math> %} -#}
+{% component math(title) %}
+<details class="math"><summary>Just enough math: {{ title }}</summary><div class="math-body">{{ body | markdown | replace(from="\n", to="&#10;") | safe }}</div></details>
+{% endcomponent math %}
+
+{#- codetabs: the same idea as plain-English pseudo-code and as the real Rust, in CSS-only tabs (radio inputs and
+    labels; arrow keys switch tabs). Pseudo-code is selected by default. Without CSS both blocks show, each with its
+    caption. `id` must be unique on the page; `rust_href` is the excerpt's file at a full murmur commit SHA
+    (https://github.com/murmur-dance/murmur/blob/<sha>/<path>#L<a>-L<b>), and the Rust tab ends with a link to it
+    labelled <path>@<sha7>. The body is two Markdown fenced blocks separated by a line that is exactly <!-- rust -->;
+    without exactly one such line the build fails. In a page:
+    {% <codetabs id="gyro" rust_href="https://github.com/murmur-dance/murmur/blob/<sha>/crates/core/src/math.rs#L1-L9"> %}
+    ```text
+    plain-English pseudo-code
+    ```
+    <!-- rust -->
+    ```rust
+    the excerpt, verbatim
+    ```
+    {% </codetabs> %} -#}
+{% component codetabs(id, rust_href) %}
+{%- set parts = body | split(pat="\n<!-- rust -->\n") -%}
+{%- if parts | length != 2 -%}{{ throw(message="codetabs " ~ id ~ ": the body needs exactly one line <!-- rust --> between the pseudo-code and the Rust") }}{%- endif -%}
+{%- set loc = rust_href | split(pat="/blob/") | last -%}
+{%- set sha = loc | split(pat="/") | first -%}
+{%- set file = loc | split(pat="#") | first | replace(from=sha ~ "/", to="") -%}
+<div class="codetabs" role="group" aria-label="The same code as plain-English pseudo-code and as Rust"><input type="radio" name="ct-{{ id }}" id="ct-{{ id }}-plain" class="ct-in-plain" checked><label for="ct-{{ id }}-plain">Plain English</label><input type="radio" name="ct-{{ id }}" id="ct-{{ id }}-rust" class="ct-in-rust"><label for="ct-{{ id }}-rust">Rust (the real code)</label><div class="ct-panel ct-panel-plain"><p class="ct-cap">Plain English:</p>{{ parts | first | markdown | replace(from="\n", to="&#10;") | safe }}</div><div class="ct-panel ct-panel-rust"><p class="ct-cap">Rust, from murmur-core:</p>{{ parts | last | markdown | replace(from="\n", to="&#10;") | safe }}<p class="ct-src">From <a href="{{ rust_href }}">{{ file }}@{{ sha | truncate(length=7, end="") }}</a></p></div></div>
+{% endcomponent codetabs %}
+
+{#- illustration: a scene picture, WebP, from the page's bundle (editorial/FIGURES.md, "Illustrations"). Scenes only;
+    anything that explains with labels or arrows is an SVG diagram (`figure`). The build fails unless the file is .webp,
+    alt and caption are given, and NAME.prompt.md (the provenance: prompt, tool, model, date) sits beside NAME.webp.
+    config.toml's ignored_content keeps Zola from treating that file as a page; load_data still reads it.
+    In a page bundle: {{ <illustration dir={page.colocated_path} src="hand-release.webp"
+                         alt="what the picture shows" caption="what it is for; any labels go here" /> }} -#}
+{% component illustration(dir, src, alt, caption) %}
+{%- if not src is ending_with(pat=".webp") -%}{{ throw(message="illustration " ~ src ~ ": an illustration is a .webp file") }}{%- endif -%}
+{%- if alt | trim == "" or caption | trim == "" -%}{{ throw(message="illustration " ~ src ~ ": needs alt= and caption=") }}{%- endif -%}
+{%- set provenance = load_data(path=dir ~ (src | replace(from=".webp", to=".prompt.md")), format="plain") -%}
+<figure class="illus"><img src="{{ src }}" alt="{{ alt }}" loading="lazy"><figcaption>{{ caption | markdown(inline=true) | safe }}</figcaption></figure>
+{% endcomponent illustration %}

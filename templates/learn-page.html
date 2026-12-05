@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} · Learn · {{ config.title }}{% endblock title %}
+{% block content %}
+{#- A Learn page (editorial/LEARN.md): updated in place, so it shows its `updated` date, not a publication date. -#}
+<article class="learn">
+<p class="kicker"><a href="{{ get_url(path='@/learn/_index.md') }}">Learn</a></p>
+<h1>{{ page.title }}</h1>
+{% if page.authors or page.updated %}<p class="meta">{% if page.authors %}{{ page.authors | join(sep=', ') }}{% endif %}{% if page.authors and page.updated %} · {% endif %}{% if page.updated %}Updated {{ page.updated | date(format="%-d %B %Y") }}{% endif %}</p>{% endif %}
+{{ page.content | safe }}
+<nav class="learn-nav" aria-label="Learn pages">
+{% if page.lower %}<a class="prev" href="{{ page.lower.permalink }}"><span>Previous</span>{{ page.lower.title }}</a>{% endif %}
+{% if page.higher %}<a class="next" href="{{ page.higher.permalink }}"><span>Next</span>{{ page.higher.title }}</a>{% endif %}
+</nav>
+</article>
+{% endblock content %}

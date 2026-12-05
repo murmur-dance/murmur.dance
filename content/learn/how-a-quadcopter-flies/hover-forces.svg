@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" viewBox="0 0 460 320" role="img" aria-labelledby="hover-forces-t hover-forces-d" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17">
+<title id="hover-forces-t">A hovering quadcopter, side view: thrust up, weight down</title>
+<desc id="hover-forces-d">Diagram drawn for the Learn page "How a quadcopter flies"; not data. Two of the four propellers are visible, each with a thrust arrow pointing up; one weight arrow points down from the middle of the drone. Hovering means the four thrusts together equal the weight. Arrow lengths are not to scale.</desc>
+<text x="230" y="30" text-anchor="middle" style="fill:var(--viz-ink-2,#5f6368);font-size:16px">Side view: the other two propellers are behind these</text>
+<line x1="110" y1="187" x2="350" y2="187" style="stroke:var(--viz-ink-2,#5f6368);stroke-width:6;stroke-linecap:round"/>
+<rect x="190" y="176" width="80" height="22" rx="6" style="fill:var(--viz-surface,#fbfbf8);stroke:var(--viz-ink-2,#5f6368);stroke-width:2"/>
+<rect x="102" y="168" width="16" height="20" rx="3" style="fill:var(--viz-ink-2,#5f6368)"/>
+<rect x="342" y="168" width="16" height="20" rx="3" style="fill:var(--viz-ink-2,#5f6368)"/>
+<line x1="110" y1="168" x2="110" y2="163" style="stroke:var(--viz-ink-2,#5f6368);stroke-width:3;stroke-linecap:round"/>
+<line x1="350" y1="168" x2="350" y2="163" style="stroke:var(--viz-ink-2,#5f6368);stroke-width:3;stroke-linecap:round"/>
+<line x1="60" y1="163" x2="160" y2="163" style="stroke:var(--viz-ink,#1b1d21);stroke-width:4;stroke-linecap:round"/>
+<line x1="300" y1="163" x2="400" y2="163" style="stroke:var(--viz-ink,#1b1d21);stroke-width:4;stroke-linecap:round"/>
+<line x1="110" y1="152" x2="110" y2="74" style="stroke:var(--viz-s1,#257de0);stroke-width:3"/>
+<polygon points="110,60 102,76 118,76" style="fill:var(--viz-s1,#257de0)"/>
+<line x1="350" y1="152" x2="350" y2="74" style="stroke:var(--viz-s1,#257de0);stroke-width:3"/>
+<polygon points="350,60 342,76 358,76" style="fill:var(--viz-s1,#257de0)"/>
+<text x="122" y="104" style="fill:var(--viz-ink,#1b1d21)">thrust</text>
+<text x="338" y="104" text-anchor="end" style="fill:var(--viz-ink,#1b1d21)">thrust</text>
+<line x1="230" y1="200" x2="230" y2="286" style="stroke:var(--viz-s2,#f47230);stroke-width:3"/>
+<polygon points="230,300 222,284 238,284" style="fill:var(--viz-s2,#f47230)"/>
+<text x="244" y="258" style="fill:var(--viz-ink,#1b1d21)">weight</text>
+<text x="244" y="278" style="fill:var(--viz-ink-2,#5f6368)">(gravity's pull)</text>
+<text x="230" y="140" text-anchor="middle" style="fill:var(--viz-ink,#1b1d21);font-weight:600">thrust = weight</text>
+</svg>

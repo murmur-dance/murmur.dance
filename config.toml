@@ -8,4 +8,7 @@ compile_sass = false
 build_search_index = false
 generate_feeds = true
 feed_filenames = ["atom.xml"]
+# Illustration provenance files sit beside their image in a page bundle (editorial/FIGURES.md, "Illustrations"). The
+# illustration component reads them; ignoring them keeps Zola from parsing them as pages.
+ignored_content = ["*.prompt.md"]
 taxonomies = [{ name = "categories", feed = true }]

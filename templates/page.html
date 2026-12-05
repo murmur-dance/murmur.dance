@@ -5,6 +5,17 @@
 <h1>{{ page.title }}</h1>
 {% if page.date %}<p class="meta">{{ page.date | date(format="%-d %B %Y") }}{% if page.authors %} · {{ page.authors | join(sep=', ') }}{% endif %}
 {% if page.taxonomies.categories %} · {% for c in page.taxonomies.categories %}<a href="{{ get_taxonomy_url(kind='categories', name=c) }}">{{ c }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}</p>{% endif %}
+{#- Before-you-read box, blog posts only. data/before-you-read.toml maps a post's slug to Learn pages; get_page fails the
+    build on a mapped page that does not exist, so the box never renders a dead link. Posts are never edited for it. -#}
+{% if page.relative_path is starting_with(pat="blog/") %}
+{%- set byr = load_data(path="data/before-you-read.toml") -%}
+<aside class="before-you-read" aria-label="Before you read">
+<p><strong>New here?</strong> Start with <a href="{{ get_url(path='@/learn/start-here/index.md') }}">Start here</a>.
+{%- if page.slug in byr.posts %} Background for this post:
+{% for p in byr.posts[page.slug] %}{% set lp = get_page(path=p) %}<a href="{{ get_url(path='@/' ~ p) }}">{{ lp.title }}</a>{% if not loop.last %} · {% endif %}{% endfor %}.
+{%- endif %} Unfamiliar word? Try the <a href="{{ get_url(path='@/learn/glossary.md') }}">glossary</a>.</p>
+</aside>
+{% endif %}
 {{ page.content | safe }}
 </article>
 {% endblock content %}

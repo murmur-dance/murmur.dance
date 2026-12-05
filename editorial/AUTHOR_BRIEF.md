@@ -38,7 +38,8 @@ Posts in the `Build log` or `Deep dive` category use these `##` headings, in thi
 enforces the headings and their order in CI.
 
 1. Lead: 2-3 sentences above `<!-- more -->`, no heading. It becomes the excerpt on the blog index.
-2. `## The question`: what was unknown, and why it mattered for the drone.
+2. `## The question`: what was unknown, and why it mattered for the drone. Include one "why now" sentence: why this
+   question comes at this point in the project, rather than earlier or later.
 3. `## What the physics suggests`: the reasoning before the run, and the registered prediction with its
    pass line. (trnsci: "What the architecture suggests".)
 4. `## The setup`: protocol, conditions, domain label.
@@ -62,6 +63,9 @@ still need a lead and `<!-- more -->`.
 - Absolute numbers with units ("93.3% of 300 throws", "0.57 m"), never just "better" or "most".
 - Name the subsystem in the title.
 - Link the repo at a commit, the experiment row, and the issues.
+- Link the Learn page for a concept on its first use in a post, so a new reader has somewhere to go:
+  `[accelerometer](@/learn/what-the-drone-can-feel/index.md)`. Learn pages are never renamed, so the `@/` form is
+  right for them, and `zola check` fails on a broken one. Link only Learn pages that are on main (`editorial/LEARN.md`).
 - Link another post by its URL, `/blog/<short-slug>/`, never `@/blog/<file>.md`. The file name changes on the day
   a post is published, and the URL never does. Link only to posts with a lower weight: they go out first. The
   publish workflow refuses to publish a post whose post links don't resolve on the site it builds.
@@ -103,6 +107,14 @@ categories = ["Build log", "estimator"]
   next free number; regrouping drafts renumbers them.
 - Categories: one of `Build log`, `Deep dive`, `Editorial`, `Announcements`, plus subsystem names as needed
   (`estimator`, `controller`, `sim`, `throw`, `swarm`, `hardware`, `show`, `acoustics`).
+
+## The before-you-read box
+
+Every post shows a small box under its title pointing new readers to Start here, to the Learn pages the post leans on,
+and to the glossary (`templates/page.html`). Nothing in the post changes for it: the box reads
+`data/before-you-read.toml`, which maps a post's slug to Learn pages. Change that mapping in its own PR, never in a post
+PR, because `publish.yml` refuses a post PR that changes anything but its post. A mapped page has to exist on main, or
+the build fails.
 
 ## Submitting: PR only, no direct commits
 

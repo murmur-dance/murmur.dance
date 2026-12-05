@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" viewBox="0 0 460 340" role="img" aria-labelledby="tilt-thrust-t tilt-thrust-d" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17">
+<title id="tilt-thrust-t">A leaning quadcopter: its thrust splits into an up share and a sideways share</title>
+<desc id="tilt-thrust-d">Diagram drawn for the Learn page "How a quadcopter flies"; not data. A quadcopter leans 30 degrees to the right. Its thrust arrow leans with it. The thrust is the long side of a right-angled triangle whose upright side is the up share, which holds the drone up, and whose flat side is the sideways share, which pushes the drone to the right. The lean angle is marked between the upright side and the thrust.</desc>
+<line x1="85" y1="232.5" x2="215" y2="307.5" style="stroke:var(--viz-ink-2,#5f6368);stroke-width:5;stroke-linecap:round"/>
+<polygon points="175.7,275.6 167.7,289.4 124.4,264.4 132.4,250.6" style="fill:var(--viz-surface,#fbfbf8);stroke:var(--viz-ink-2,#5f6368);stroke-width:2"/>
+<circle cx="85" cy="232.5" r="6" style="fill:var(--viz-ink-2,#5f6368)"/>
+<circle cx="215" cy="307.5" r="6" style="fill:var(--viz-ink-2,#5f6368)"/>
+<line x1="85" y1="232.5" x2="90" y2="223.8" style="stroke:var(--viz-ink-2,#5f6368);stroke-width:3;stroke-linecap:round"/>
+<line x1="215" y1="307.5" x2="220" y2="298.8" style="stroke:var(--viz-ink-2,#5f6368);stroke-width:3;stroke-linecap:round"/>
+<line x1="55.4" y1="203.8" x2="124.6" y2="243.8" style="stroke:var(--viz-ink,#1b1d21);stroke-width:4;stroke-linecap:round"/>
+<line x1="185.4" y1="278.8" x2="254.6" y2="318.8" style="stroke:var(--viz-ink,#1b1d21);stroke-width:4;stroke-linecap:round"/>
+<line x1="150" y1="270" x2="150" y2="105.5" style="stroke:var(--viz-s3,#00b894);stroke-width:4"/>
+<line x1="150" y1="105.5" x2="245" y2="105.5" style="stroke:var(--viz-s2,#f47230);stroke-width:4"/>
+<path d="M150 117.5 h12 v-12" style="fill:none;stroke:var(--viz-ink-2,#5f6368);stroke-width:1.5"/>
+<line x1="150" y1="270" x2="238" y2="117.6" style="stroke:var(--viz-s1,#257de0);stroke-width:3"/>
+<polygon points="245,105.5 243.2,120.6 232.8,114.6" style="fill:var(--viz-s1,#257de0)"/>
+<path d="M150 220 A50 50 0 0 1 175 226.7" style="fill:none;stroke:var(--viz-ink-2,#5f6368);stroke-width:1.5"/>
+<text x="186" y="242" style="fill:var(--viz-ink-2,#5f6368)">lean angle</text>
+<text x="214" y="196" style="fill:var(--viz-ink,#1b1d21);font-weight:600">thrust</text>
+<text x="138" y="160" text-anchor="end" style="fill:var(--viz-ink,#1b1d21);font-weight:600">up share</text>
+<text x="138" y="180" text-anchor="end" style="fill:var(--viz-ink-2,#5f6368)">(holds it up)</text>
+<text x="197.5" y="72" text-anchor="middle" style="fill:var(--viz-ink,#1b1d21);font-weight:600">sideways share</text>
+<text x="197.5" y="92" text-anchor="middle" style="fill:var(--viz-ink-2,#5f6368)">(pushes it along)</text>
+<line x1="322" y1="322" x2="394" y2="322" style="stroke:var(--viz-ink-2,#5f6368);stroke-width:2"/>
+<polygon points="406,322 392,315 392,329" style="fill:var(--viz-ink-2,#5f6368)"/>
+<text x="362" y="306" text-anchor="middle" style="fill:var(--viz-ink-2,#5f6368)">drone moves this way</text>
+</svg>

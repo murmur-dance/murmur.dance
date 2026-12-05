@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" viewBox="0 0 460 425" role="img" aria-labelledby="spin-dir-t spin-dir-d" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17">
+<title id="spin-dir-t">A quadcopter seen from above: which way each propeller spins</title>
+<desc id="spin-dir-d">Diagram drawn for the Learn page "How a quadcopter flies"; not data. An X-shaped quadcopter, front at the top. The front-left and rear-right propellers spin clockwise; the front-right and rear-left propellers spin counter-clockwise. Diagonal pairs spin the same way, so their twists cancel. This matches the alternating reaction-torque signs in murmur's mixer (crates/core/src/mixer.rs).</desc>
+<line x1="230" y1="230" x2="120" y2="140" style="stroke:var(--viz-ink-2,#5f6368);stroke-width:6;stroke-linecap:round"/>
+<line x1="230" y1="230" x2="340" y2="140" style="stroke:var(--viz-ink-2,#5f6368);stroke-width:6;stroke-linecap:round"/>
+<line x1="230" y1="230" x2="120" y2="320" style="stroke:var(--viz-ink-2,#5f6368);stroke-width:6;stroke-linecap:round"/>
+<line x1="230" y1="230" x2="340" y2="320" style="stroke:var(--viz-ink-2,#5f6368);stroke-width:6;stroke-linecap:round"/>
+<rect x="202" y="202" width="56" height="56" rx="10" style="fill:var(--viz-surface,#fbfbf8);stroke:var(--viz-ink-2,#5f6368);stroke-width:2"/>
+<line x1="230" y1="196" x2="230" y2="104" style="stroke:var(--viz-ink-2,#5f6368);stroke-width:2"/>
+<polygon points="230,92 223,106 237,106" style="fill:var(--viz-ink-2,#5f6368)"/>
+<text x="230" y="80" text-anchor="middle" style="fill:var(--viz-ink,#1b1d21);font-weight:600">front</text>
+<circle cx="120" cy="140" r="50" style="fill:none;stroke:var(--viz-axis,#c2c2bc);stroke-width:1.5;stroke-dasharray:4 3"/>
+<circle cx="340" cy="140" r="50" style="fill:none;stroke:var(--viz-axis,#c2c2bc);stroke-width:1.5;stroke-dasharray:4 3"/>
+<circle cx="120" cy="320" r="50" style="fill:none;stroke:var(--viz-axis,#c2c2bc);stroke-width:1.5;stroke-dasharray:4 3"/>
+<circle cx="340" cy="320" r="50" style="fill:none;stroke:var(--viz-axis,#c2c2bc);stroke-width:1.5;stroke-dasharray:4 3"/>
+<circle cx="120" cy="140" r="9" style="fill:var(--viz-ink-2,#5f6368)"/>
+<circle cx="340" cy="140" r="9" style="fill:var(--viz-ink-2,#5f6368)"/>
+<circle cx="120" cy="320" r="9" style="fill:var(--viz-ink-2,#5f6368)"/>
+<circle cx="340" cy="320" r="9" style="fill:var(--viz-ink-2,#5f6368)"/>
+<path d="M88.1 128.4 A34 34 0 1 1 108.4 171.9" style="fill:none;stroke:var(--viz-s1,#257de0);stroke-width:3"/>
+<polygon points="99.9,168.9 110.4,166.3 106.3,177.6" style="fill:var(--viz-s1,#257de0)"/>
+<path d="M371.9 128.4 A34 34 0 1 0 351.6 171.9" style="fill:none;stroke:var(--viz-s2,#f47230);stroke-width:3"/>
+<polygon points="360.1,168.9 353.7,177.6 349.6,166.3" style="fill:var(--viz-s2,#f47230)"/>
+<path d="M151.9 308.4 A34 34 0 1 0 131.6 351.9" style="fill:none;stroke:var(--viz-s2,#f47230);stroke-width:3"/>
+<polygon points="140.1,348.9 133.7,357.6 129.6,346.3" style="fill:var(--viz-s2,#f47230)"/>
+<path d="M308.1 308.4 A34 34 0 1 1 328.4 351.9" style="fill:none;stroke:var(--viz-s1,#257de0);stroke-width:3"/>
+<polygon points="319.9,348.9 330.4,346.3 326.3,357.6" style="fill:var(--viz-s1,#257de0)"/>
+<text x="120" y="60" text-anchor="middle" style="fill:var(--viz-ink,#1b1d21);font-weight:600">front-left</text>
+<text x="120" y="80" text-anchor="middle" style="fill:var(--viz-ink-2,#5f6368)">clockwise</text>
+<text x="340" y="60" text-anchor="middle" style="fill:var(--viz-ink,#1b1d21);font-weight:600">front-right</text>
+<text x="340" y="80" text-anchor="middle" style="fill:var(--viz-ink-2,#5f6368)">counter-clockwise</text>
+<text x="120" y="396" text-anchor="middle" style="fill:var(--viz-ink,#1b1d21);font-weight:600">rear-left</text>
+<text x="120" y="416" text-anchor="middle" style="fill:var(--viz-ink-2,#5f6368)">counter-clockwise</text>
+<text x="340" y="396" text-anchor="middle" style="fill:var(--viz-ink,#1b1d21);font-weight:600">rear-right</text>
+<text x="340" y="416" text-anchor="middle" style="fill:var(--viz-ink-2,#5f6368)">clockwise</text>
+</svg>

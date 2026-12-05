@@ -16,12 +16,17 @@ lowest weight first. The process, voice and required sections are in `editorial/
 `editorial/_template.md`, agent prompts `editorial/PROMPTS.md`); `scripts/check-posts.sh` enforces the
 structure and the 2,000-word prose cap in CI. Feed: <https://murmur.dance/atom.xml>.
 
+Learn pages live in `content/learn/`: background for readers new to drones, read in order, updated in place. The
+brief is `editorial/LEARN.md`, and `scripts/check-learn.sh` checks them in CI. Each blog post shows a "Before you
+read" box pointing to the Learn pages it leans on, mapped in `data/before-you-read.toml`.
+
 ## Run locally
 
 ```
 git clone https://github.com/murmur-dance/murmur ../murmur-main   # a clean checkout of murmur main
 scripts/sync-content.sh ../murmur-main
 scripts/check-posts.sh
+scripts/check-learn.sh
 zola check --skip-external-links
 zola serve                                                       # Zola 0.23.6
 ```

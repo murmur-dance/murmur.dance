@@ -11,6 +11,10 @@ the murmur repo; sim results stay labelled with their domain; reports are short.
   Scott approves with the label, and `publish.yml` publishes at most one post every two days.
   Corrections after publication are dated notes in their own PR; the body is not rewritten. Every number in a
   post comes from the murmur repo with its domain label and commit.
+- Learn pages (`content/learn/`) follow `editorial/LEARN.md`: background for new readers, updated in place (an
+  `updated` date, no dated notes), every number about the drone from the murmur repo with its commit, links only to
+  published posts. `scripts/check-learn.sh` checks them in CI. The blog's before-you-read box reads
+  `data/before-you-read.toml`; change it in its own PR, never in a post PR.
 - Served at https://murmur.dance (Pages custom domain set via the Pages API/settings, not a CNAME file: Actions
   deploys ignore one). DNS is Scott's, at Porkbun.
 - Third-party code: Zola is pinned by version and sha256 in CI; no themes or JS dependencies.
