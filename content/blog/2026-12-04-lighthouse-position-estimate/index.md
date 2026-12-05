@@ -170,6 +170,11 @@ f09c8b8 ([E2-sim result](https://github.com/murmur-dance/murmur/blob/9b409540c51
 The closed-loop circle's tracking error is 597.56 mm. That's the controller lagging a setpoint that carries no velocity,
 not the estimate.
 
+{{ <figure dir={page.colocated_path} src="e2-noise-reach.svg"
+  alt="Worst RMS position error against the sweep-noise multiplier, hover and circle, open loop, with the 30 mm and 50 mm lines"
+  caption="Estimated-state sim, 20 seeds per point. The circle crosses its 50 mm line between 16x and 64x sweep noise (84.79 mm at 64x). The hover crosses its 30 mm line between 64x and 256x (73.60 mm at 256x). The 1x points are the main rows; the rest are the table below."
+  source="murmur@99615de, `cargo run --release -p murmur-sim --bin fig -- e2-noise-reach`, seeds i = 0-19: gyro 1600 + i, accel 1700 + i, Lighthouse 1800 + i" /> }}
+
 Stress rows, open loop, informational:
 
 | row | hover worst / median | circle worst / median | circle max |
