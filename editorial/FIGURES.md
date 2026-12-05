@@ -82,3 +82,68 @@ template, any literal `{{` or `{%` in a post, code blocks included, has to be wr
   - axis ticks at round values, with the unit in the axis title.
 - **Check it by eye.** Render it (`rsvg-convert -w 1440 fig.svg -o fig.png`), and look at the post page in
   both colour schemes for collisions, clipping and overflow before opening the PR.
+
+## Diagrams
+
+A diagram explains a mechanism (forces on a hovering drone, which way the propellers spin, what an accelerometer
+reads in free fall) rather than showing a result. The Learn pages use them (`LEARN.md`), and a post may too. Everything
+in "The SVG" above applies (checked: `<title>`, `<desc>`, safe to inline, colours through the variables, prefixed
+ids), with these differences.
+
+- **Hand-written,** not generated: there is no data and no generator command. Place it with the same `figure`
+  component, in the page bundle, with `source="Diagram drawn for this page; not data."` The `<desc>` says what the
+  drawing shows and that it is not data.
+- **No plotted values,** so no table view is needed. Arrow lengths and angles are illustrative; say so in the `<desc>`
+  where a reader might take them as a scale. A number that does appear in a diagram follows the numbers rule like any
+  other (from the murmur repo, cited, labelled), and is better left in the text.
+- **Canvas for a phone.** Put `class="diagram"` on the root: the site caps a diagram at 30rem and centres it, so it
+  doesn't blow up on a wide screen. Use a viewBox about 460 wide and a root `font-size="17"`, so labels stay near 12 px
+  on a 360 px phone. Labels are real `<text>`, never outlined paths, and never collide with a line or each other.
+- **Colours.** The three series slots mark the things being contrasted (thrust `--viz-s1`, weight `--viz-s2`, a third
+  quantity `--viz-s3`); the drone itself is drawn in `--viz-ink-2` lines with `--viz-surface` fill; text stays in the
+  ink colours. Reference and motion lines are dashed `--viz-ink-2`.
+- **Arrowheads** are small filled `<polygon>`s in the arrow's colour, not `<marker>`s, so they follow the scheme the
+  same way the line does.
+- **Checked** by `scripts/check-figures.py`: from `scripts/check-posts.sh` for posts and `scripts/check-learn.sh` for
+  Learn pages. Look at it at desktop and phone width, in both schemes.
+
+## Illustrations
+
+An illustration is a picture of a scene: people, a room, the drone in use. It sets the scene; it doesn't explain.
+Scott approved one style for them, made with Codex image generation. They are used on Learn pages
+(`editorial/LEARN.md`), and they are separate from diagrams.
+
+- **Scenes only.** Never anything that explains with labels or arrows: that is an SVG diagram (above). A scene is not
+  data either; nothing in one is a measurement or a spec of murmur's drone.
+- **No text, letters or numbers in the image.** Labels go in the caption.
+- **The file:** WebP, at most 1200 px wide (check by eye: `sips -g pixelWidth NAME.webp` on macOS), in the page
+  bundle, so the page is `content/learn/<slug>/index.md`.
+- **Placing it,** with alt text and a caption (checked; the build fails without either):
+  ```
+  {{ <illustration dir={page.colocated_path} src="hand-release.webp"
+    alt="What the picture shows, for someone who can't see it"
+    caption="What it is for; any labels go here" /> }}
+  ```
+  The `illustration` component is in `templates/components.html`.
+- **Provenance:** `NAME.prompt.md` beside `NAME.webp` (checked: present, with the three fields and the style prompt;
+  the build fails without the file). `config.toml` sets `ignored_content = ["*.prompt.md"]`, so Zola doesn't treat it
+  as a page and doesn't publish it. Its form:
+  ```
+  # hand-release.webp
+
+  - Tool: Codex image generation
+  - Model: the model and version, as the tool reports them
+  - Date: 2026-12-06
+
+  ## Prompt
+
+  The full prompt, starting with the style prompt below, verbatim, then the scene.
+  ```
+- **The style prompt,** used verbatim at the start of every image prompt. The copy the check reads is
+  `editorial/illustration-style.txt`; this one has to match it (checked):
+  ```text
+  Flat editorial illustration, clean vector look, simple geometric shapes, gentle rounded corners, thin consistent dark-grey outlines, a limited palette of blue #257de0, orange #f47230, aqua #00b894, warm off-white #fbfbf8 background and soft neutral greys, no gradients beyond a subtle shadow, no text, letters, numbers or logos anywhere in the image, friendly and calm, plenty of empty space, suitable for a learning website for teenagers.
+  ```
+- **Check it by eye** for physical correctness: propellers where the motors are and the right number of them, a tilt
+  that matches the motion, a hand and a drone that could really be doing what the picture shows. Then look at the page
+  in light and dark mode. The warm off-white background shows as a light card in dark mode, which is accepted.
