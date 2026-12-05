@@ -1,0 +1,17 @@
+# The "Before you read" box on blog posts (templates/page.html). Each key is a post's slug, the part of its URL after
+# /blog/; each value lists Learn pages by content path, most useful first. Every post's box also says "Start here" and
+# links the glossary, so neither is listed. A listed page that does not exist fails the build (get_page), so a slug is
+# mapped only to pages already on main. Change this file in its own PR, never in a post PR: publish.yml refuses a post
+# PR that changes anything but its post (editorial/AUTHOR_BRIEF.md). An unlisted slug gets the box without the list.
+[posts]
+why-build-a-drone-swarm-from-scratch = ["learn/how-a-quadcopter-flies/index.md", "learn/what-the-drone-can-feel/index.md"]
+first-hover-and-first-throws = ["learn/how-a-quadcopter-flies/index.md", "learn/what-the-drone-can-feel/index.md"]
+estimator-during-a-throw = ["learn/what-the-drone-can-feel/index.md", "learn/how-a-quadcopter-flies/index.md"]
+gyro-calibration-on-the-table = ["learn/what-the-drone-can-feel/index.md"]
+the-estimator-before-the-throw = ["learn/what-the-drone-can-feel/index.md"]
+heading-the-number-i-never-registered = ["learn/what-the-drone-can-feel/index.md", "learn/how-a-quadcopter-flies/index.md"]
+release-detector-hand-or-free-fall = ["learn/what-the-drone-can-feel/index.md"]
+lighthouse-heading-the-gate-chose-the-noise = ["learn/what-the-drone-can-feel/index.md"]
+throw-sensitivity-measure-these-first = ["learn/how-a-quadcopter-flies/index.md", "learn/what-the-drone-can-feel/index.md"]
+lighthouse-position-estimate = ["learn/what-the-drone-can-feel/index.md"]
+position-through-an-outage = ["learn/what-the-drone-can-feel/index.md", "learn/how-a-quadcopter-flies/index.md"]
