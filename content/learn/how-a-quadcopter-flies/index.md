@@ -148,13 +148,15 @@ murmur's flight controller works in layers, each one asking the next for somethi
 
 1. **Where should I be?** The position layer compares where the drone is with where it should be, and decides how to
    lean and how hard to push overall.
-2. **How should I be tipped?** The attitude layer compares the drone's tilt with the lean it was asked for, and decides
+2. **How should I be tipped?** The attitude layer compares how the drone is tipped and which way it faces with what it was asked
+   for, and decides
    how fast to rotate to get there.
 3. **How fast should I be turning?** The rate layer (the **rate loop**) compares how fast the drone is actually
    rotating with that, and decides how hard to twist it.
 4. **How hard should each motor push?** The mixer turns all of that into four motor commands.
 
-Each layer only needs to be good at one small job, and the fastest one sits nearest the motors. Every layer also
+Each layer only needs to be good at one small job. In the plan for the real drone, the fastest one sits nearest the
+motors; in the simulator the bottom three all run 1,000 times a second. Every layer also
 needs to know what the drone is actually doing right now, which is the subject of the
 [next page](@/learn/what-the-drone-can-feel/index.md).
 
@@ -173,14 +175,16 @@ corner. The mixer is the part of the program that does that for the motors. It t
 | turn left | more | less | less | more |
 
 To do several things at once, the mixer adds the rows up. Lifting while leaning forward means all four motors push
-harder, the back two a bit more than the front two. murmur's mixer works out a push for each motor in newtons, and the
-motor's speed follows from that
+harder, the back two a bit more than the front two. murmur's mixer works out a push for each motor in newtons
 ([mixer.rs at 1ab1068](https://github.com/murmur-dance/murmur/blob/1ab1068d3268f6da06faec8aa36e432ad003da49/crates/core/src/mixer.rs#L26-L63)).
+In the simulator, each motor reaches that push after a short lag, a PLACEHOLDER
+([crates/sim/src/lib.rs at 1ab1068](https://github.com/murmur-dance/murmur/blob/1ab1068d3268f6da06faec8aa36e432ad003da49/crates/sim/src/lib.rs#L79-L84)).
 
 Sometimes the wishes add up to more than the motors can give: a motor would need to push harder than its maximum, or
-less than nothing. Engineers say the motors **saturate**. Then something has to give way. murmur's mixer looks after
-the tipping and turning first, and gives up some of the overall push to make room. A drone that stays balanced but
-sinks a little can recover; one that loses its balance can't. That corner of the mixer, where the motors run out, is
+less than nothing. Engineers say the motors **saturate**. Then something has to give way. murmur's mixer keeps
+the tipping and turning and moves the overall push, up or down, to make room. If the tipping and turning alone need
+more than the motors can give, it scales them down together, keeping their proportions. A drone that stays balanced
+but sinks or rises a little can recover; one that loses its balance can't. That corner of the mixer, where the motors run out, is
 also where the simulated throws found a bug that no ordinary hover test reached, told in [Controller and throw
 recovery: first hover and first throws](/blog/first-hover-and-first-throws/).
 

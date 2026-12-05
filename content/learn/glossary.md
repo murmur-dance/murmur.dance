@@ -91,7 +91,7 @@ can't help with it.
 **Hz, kHz.** Times per second. A loop that runs at 1 kHz (kilohertz) runs 1,000 times a second.
 
 **Ideal-state sim.** A domain label: a simulation in which the controller is handed the drone's true position, speed
-and attitude, perfect information no real drone has.
+and attitude; only its turning rate comes through a simulated, noisy gyro. No real drone has that much.
 [Start here](@/learn/start-here/index.md#how-to-read-a-post)
 
 **IMU (inertial measurement unit).** The sensor chip holding the gyroscope and the accelerometer.
@@ -121,7 +121,7 @@ for each of the four motors.
 **Monte Carlo.** Running the same test many times, each with randomly varied starting conditions, and counting the
 outcomes. murmur's throw tests are Monte Carlo runs of 300 throws per setting.
 
-**Motor lag (spin-up).** The time a motor takes to reach the speed it was asked for. In the simulator it is a guess,
+**Motor lag (spin-up).** The time a motor takes to reach the push it was asked for (a real motor has to spin up to the speed that gives it). In the simulator it is a guess,
 marked PLACEHOLDER.
 
 **Newton (N).** The unit of force, a push or a pull. About the weight of a small apple.
@@ -164,7 +164,7 @@ orientation, upside down included, without glitches.
 are in radians per second (rad/s).
 [What the drone can feel](@/learn/what-the-drone-can-feel/index.md#the-gyroscope-how-fast-not-which-way)
 
-**Rate loop.** The innermost, fastest layer of the flight controller: it compares how fast the drone is turning with
+**Rate loop.** The innermost layer of the flight controller (in the plan for the real drone, also the fastest): it compares how fast the drone is turning with
 how fast it should be turning, and asks the mixer for a twist.
 [How a quadcopter flies](@/learn/how-a-quadcopter-flies/index.md#why-it-can-t-fly-without-a-computer)
 

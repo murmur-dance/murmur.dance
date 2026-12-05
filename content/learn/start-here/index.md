@@ -87,8 +87,8 @@ E9-sim is its simulator version; longer names like E9-sim-est are later variatio
 
 **The domain label** says how much of the world was faked. You'll see these:
 
-- *ideal-state sim*: the controller is handed the drone's true position, speed and tilt, perfect information no real
-  drone ever has. It tests the controller and nothing else.
+- *ideal-state sim*: the controller is handed the drone's true position, speed and attitude; only its turning rate
+  comes through a simulated, noisy gyro. No real drone ever has that much. It tests the controller and nothing else.
 - *estimated-attitude, ideal-position sim*: the drone works out its own tilt from simulated sensors, but is still
   handed its position.
 - *estimated-state sim*: it works out both, from simulated sensors.

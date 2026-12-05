@@ -6,7 +6,7 @@ updated = 2026-12-05
 +++
 
 To keep its balance, the drone's computer needs to know, many times a second, how the drone is tipped and how fast it
-is turning. It can't look out of a window. Moment to moment, what it knows about its own motion comes from one small
+is turning. It can't look out of a window. Moment to moment, what it feels of its own motion comes from one small
 sensor chip, and that chip can feel two things: turning, and pushing. This page is about what those two feelings tell
 the drone, and the ways each one can mislead it.
 
@@ -21,8 +21,9 @@ That chip is called an **IMU**, an inertial measurement unit. It holds two senso
 - a **gyroscope**, or gyro, which measures how fast the drone is turning;
 - an **accelerometer**, which measures how hard the drone is being pushed, and in which direction.
 
-Each one measures along three directions at once: front-to-back, side-to-side and up-and-down. For its balance,
-murmur's drone goes on these two alone. It has no compass, so nothing on board can sense north
+Each one measures along three directions at once: front-to-back, side-to-side and up-and-down. From moment to moment,
+its balance rests on these two. Later pages add an outside reference, Lighthouse, that corrects its heading and, in
+the newest filter, its tilt. It has no compass, so nothing on board can sense north
 ([estimator.rs at 1ab1068](https://github.com/murmur-dance/murmur/blob/1ab1068d3268f6da06faec8aa36e432ad003da49/crates/core/src/estimator.rs#L8-L12)).
 
 ## The gyroscope: how fast, not which way
@@ -98,7 +99,7 @@ for each gyro reading
 In the Rust, `omega_body` is the turning and `dt` is the time step. The `hamilton` line and the `0.5` are how
 quaternions say "turning × time", and `.normalized()` is the tidy-up, which stops small rounding errors from building
 up. The bias comes off before this is called: the attitude estimator passes in the gyro reading minus its bias
-estimate
+estimate, plus, when it trusts the accelerometer, a small nudge toward its "up"
 ([estimator.rs at 1ab1068](https://github.com/murmur-dance/murmur/blob/1ab1068d3268f6da06faec8aa36e432ad003da49/crates/core/src/estimator.rs#L76-L91)).
 
 ## Noise and bias: two kinds of wrong
@@ -118,7 +119,8 @@ a PLACEHOLDER until a real IMU is measured
 
 The bathroom-scale trick for bias works on a gyro too. When the drone sits still on a table, the true turning rate is
 zero, so whatever the gyro reads is its bias. murmur's code averages one second of readings on the table, checks that
-the drone really was still, and subtracts the result from then on. In the simulator, that took a 0.2 rad/s bias down
+it wasn't tipped, moved or bumped during that second (a slow, steady turn on the spot gets past the check, which is
+why the drone has to be set down), and subtracts the result from then on. In the simulator, that took a 0.2 rad/s bias down
 to at most 0.0056 rad/s (experiment E9-sim-cal A, PASS in sim, IMU-model sim with PLACEHOLDER IMU numbers,
 [docs/EXPERIMENTS.md at 1ab1068](https://github.com/murmur-dance/murmur/blob/1ab1068d3268f6da06faec8aa36e432ad003da49/docs/EXPERIMENTS.md?plain=1#L29)).
 
@@ -190,7 +192,7 @@ matter in throws, and the blog follows it.
 ## Heading: the thing neither sensor can feel
 
 Gravity points down whichever way the nose points. So the accelerometer can say how the drone is tipped, but never
-which way it's facing. Without a compass, heading comes from the gyro alone, adding up, with nothing to correct its
+which way it's facing. Without a compass, heading comes from the gyro alone, adding up, with nothing on board to correct its
 drift (the same estimator notes, [estimator.rs at 1ab1068](https://github.com/murmur-dance/murmur/blob/1ab1068d3268f6da06faec8aa36e432ad003da49/crates/core/src/estimator.rs#L12)).
 That is why murmur needs a heading reference from outside the drone, and later posts cover the one it uses.
 
@@ -202,5 +204,6 @@ exact moment a throw needs it most. So once the controller had passed with perfe
 make it fly on what these two sensors can tell it, and measure what that costs.
 
 The drone's way of combining them is an **attitude estimator**: trust the gyro from moment to moment, and gently pull
-the answer towards the accelerometer's "up" whenever that "up" can be believed. A later page on this path, Which way
+the answer towards the accelerometer's "up" whenever that "up" can be believed. Later, an outside reference, Lighthouse, corrects the heading and, in the newest
+version, the tilt as well. A later page on this path, Which way
 is up, takes that apart. The [glossary](@/learn/glossary.md) has the terms from this page in one place.
