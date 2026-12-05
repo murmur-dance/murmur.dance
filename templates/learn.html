@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ section.title }} · {{ config.title }}{% endblock title %}
+{% block content %}
+<h1>{{ section.title }}</h1>
+{{ section.content | safe }}
+{#- Pages in weight order. Numbered: the path, read in order. Pages with `extra.reference = true` (the glossary) are
+    listed after it, unnumbered. -#}
+<ol class="learn-list">
+{% for p in section.pages %}{% if not p.extra.reference | default(value=false) %}<li><a href="{{ p.permalink }}">{{ p.title }}</a>{% if p.description %}<p>{{ p.description }}</p>{% endif %}</li>
+{% endif %}{% endfor %}</ol>
+<h2>Reference</h2>
+<ul class="learn-list learn-ref">
+{% for p in section.pages %}{% if p.extra.reference | default(value=false) %}<li><a href="{{ p.permalink }}">{{ p.title }}</a>{% if p.description %}<p>{{ p.description }}</p>{% endif %}</li>
+{% endif %}{% endfor %}</ul>
+{% endblock content %}
