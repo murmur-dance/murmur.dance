@@ -178,16 +178,21 @@ Starting at 30 °C, once a second, the same rule with and without a 2-second pip
 
 With no pipe it settles. With the pipe it climbs past 38 to 44 and swings back below, because every correction is made
 on two-second-old news. The cure is a gentler share or a shorter pipe, and in a cascade the shorter pipe is a faster
-inner loop: one that has delivered what was asked for before the outer loop asks again. Engineers usually make each
-inner loop several times faster than the loop around it.
+inner loop: one that has nearly delivered what was asked for long before the outer loop's request has changed much.
+Engineers usually make each inner loop several times faster than the loop around it. In murmur that comes from the
+gains: a small tip is corrected in well under a tenth of a second, while the position layer takes the better part of
+a second (arithmetic on the gains, not a measurement;
+[control.rs at 8654078](https://github.com/murmur-dance/murmur/blob/8654078078f6092700a247d06d616796899cf2b2/crates/core/src/control.rs#L41-L45),
+[crates/sim/src/lib.rs at 8654078](https://github.com/murmur-dance/murmur/blob/8654078078f6092700a247d06d616796899cf2b2/crates/sim/src/lib.rs#L346-L347)).
 
-In murmur's simulator the position layer runs 100 times a second and the layers inside it 1,000 times a second, ten
-times as often
+Separately, each layer has to run many times within its own response time: in murmur's simulator the position layer
+runs 100 times a second and the layers inside it 1,000 times a second
 ([crates/sim/src/lib.rs at 8654078](https://github.com/murmur-dance/murmur/blob/8654078078f6092700a247d06d616796899cf2b2/crates/sim/src/lib.rs#L427-L445)).
 The plan for the real drone runs the innermost layer 1,000 to 8,000 times a second (the table in the
 [first post](/blog/why-build-a-drone-swarm-from-scratch/)). Even the innermost loop has a pipe of its own: in the
-simulator, each motor reaches the push it is asked for after a 20 ms lag, a PLACEHOLDER
-([crates/sim/src/lib.rs at 8654078](https://github.com/murmur-dance/murmur/blob/8654078078f6092700a247d06d616796899cf2b2/crates/sim/src/lib.rs#L35-L44)).
+simulator, each motor's push follows what it is asked for with a 20 ms lag: about two-thirds of the way there after
+20 ms and nearly all of it after 60 ms, a PLACEHOLDER
+([crates/sim/src/lib.rs at 8654078](https://github.com/murmur-dance/murmur/blob/8654078078f6092700a247d06d616796899cf2b2/crates/sim/src/lib.rs#L35-L44), [L80-L86](https://github.com/murmur-dance/murmur/blob/8654078078f6092700a247d06d616796899cf2b2/crates/sim/src/lib.rs#L80-L86)).
 {% </math> %}
 
 Here is the innermost loop, the rate loop, as a recipe and as murmur's code. Its I part stops adding up while the

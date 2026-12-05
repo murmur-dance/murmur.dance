@@ -47,8 +47,8 @@ second, and each time it does three things
 
 The nudge's strength is one number in the code, 2.0 per second, and the bias learning's is another, 1.0
 ([estimator.rs at 8654078](https://github.com/murmur-dance/murmur/blob/8654078078f6092700a247d06d616796899cf2b2/crates/core/src/estimator.rs#L21-L38)). At 1,000 steps a second, each step closes about 0.2% of a small gap: too
-little for one jittery reading to matter, enough to pull a steady drift back within about a second (the code's notes
-say a "1 s time constant").
+little for one jittery reading to matter. The nudge alone can't remove a steady drift; it would only hold the estimate
+a little off. The bias learning takes the drift out, and the two together set the code's "1 s time constant".
 
 {% <math title="the nudge"> %}
 **new estimate = old estimate + gyro step + share × gap**
@@ -68,7 +68,8 @@ murmur's numbers: the nudge strength is 2.0 per second and the simulator's time 
 steady gap to 0.998 multiplied by itself 1,000 times, about 0.14 of where it started
 ([estimator.rs at 8654078](https://github.com/murmur-dance/murmur/blob/8654078078f6092700a247d06d616796899cf2b2/crates/core/src/estimator.rs#L33-L38)).
 For gaps of a few degrees the code's gap is the angle itself, near enough; for bigger ones it grows more slowly than
-the angle.
+the angle. That is the nudge alone. With the bias learning in, the gap closes in about a second and then swings a
+little past before settling.
 {% </math> %}
 
 Here is that update as a recipe, and as murmur's code.
@@ -154,7 +155,7 @@ A **quaternion** stores the whole orientation as one turn, by some angle, about 
 None of these is special: no orientation jams the four numbers the way "straight up" jams the three knobs. (The
 minus sign in the last row says which way round the turn goes.) The squares of the four numbers always add up to 1
 (0.71 × 0.71 is about 0.5, and 0.5 + 0.5 = 1), and the tidy-up step in the gyro code puts them back to 1 after
-each step's rounding.
+each step, which leaves them very slightly too long.
 
 In murmur's code, "no turn", (1, 0, 0, 0), is called `Quat::IDENTITY`
 ([math.rs at 8654078](https://github.com/murmur-dance/murmur/blob/8654078078f6092700a247d06d616796899cf2b2/crates/core/src/math.rs#L85)),
@@ -191,9 +192,9 @@ learn the gyro's bias about the vertical, because no nudge ever measures it
 
 That matters. The drone is told where to go in the room's directions, and if it's wrong about which way it faces, it
 leans the wrong way. In one set of simulated throws the tilt estimate was fine but the heading had drifted on the
-table and in the hand, and only 12.0-24.0% of throws recovered at a 150 ms motor-start delay: a FAIL, put down to
-heading (E9-sim-trigger, estimated-attitude, ideal-position sim, PLACEHOLDER hand model,
-[docs/EXPERIMENTS.md at 8654078](https://github.com/murmur-dance/murmur/blob/8654078078f6092700a247d06d616796899cf2b2/docs/EXPERIMENTS.md?plain=1#L35)).
+table and in the hand, and only 12.0-24.0% of throws recovered at a 150 ms motor-start delay: a FAIL, which a diagnostic
+run afterwards put down to heading (E9-sim-trigger, estimated-attitude, ideal-position sim, PLACEHOLDER hand model,
+[docs/EXPERIMENTS.md at 8654078](https://github.com/murmur-dance/murmur/blob/8654078078f6092700a247d06d616796899cf2b2/docs/EXPERIMENTS.md?plain=1#L35); the diagnostic, [L685-L697](https://github.com/murmur-dance/murmur/blob/8654078078f6092700a247d06d616796899cf2b2/docs/EXPERIMENTS.md?plain=1#L685-L697)).
 
 So heading comes from outside, from **Lighthouse**. Base stations in the room sweep beams of light across it, and
 several light sensors on top of the drone, spaced a little apart, time the sweeps, which tells the drone which way it
@@ -205,8 +206,8 @@ guessed ways of holding and throwing (E9-sim-lh (a), PASS in sim, IMU- and Light
 [docs/EXPERIMENTS.md at 8654078](https://github.com/murmur-dance/murmur/blob/8654078078f6092700a247d06d616796899cf2b2/docs/EXPERIMENTS.md?plain=1#L1595-L1596)).
 
 In the newest simulated version, the sweeps also correct the tilt and the gyro's bias, through the position
-estimator, and the accelerometer's nudge is off in flight except in the first moments of a throw (estimated-state sim;
-[estimator.rs at 8654078](https://github.com/murmur-dance/murmur/blob/8654078078f6092700a247d06d616796899cf2b2/crates/core/src/estimator.rs#L98-L117), [docs/EXPERIMENTS.md at 8654078](https://github.com/murmur-dance/murmur/blob/8654078078f6092700a247d06d616796899cf2b2/docs/EXPERIMENTS.md?plain=1#L3090-L3092)). That estimator gets a
+estimator, and the accelerometer's nudge is off in flight, except from release until 2 s after the motors start, under the throw rule
+(estimated-state sim; [crates/sim/src/lib.rs at 8654078](https://github.com/murmur-dance/murmur/blob/8654078078f6092700a247d06d616796899cf2b2/crates/sim/src/lib.rs#L1711-L1714), [L1847-L1851](https://github.com/murmur-dance/murmur/blob/8654078078f6092700a247d06d616796899cf2b2/crates/sim/src/lib.rs#L1847-L1851), [docs/EXPERIMENTS.md at 8654078](https://github.com/murmur-dance/murmur/blob/8654078078f6092700a247d06d616796899cf2b2/docs/EXPERIMENTS.md?plain=1#L3090-L3092)). That estimator gets a
 page of its own, further along this path.
 
 ## What a throw does to it
@@ -219,8 +220,8 @@ The trouble starts when the motors come on. The drone is still tipped, fighting 
 pushing about one weight: the drink on the tray. The test lets those readings in, and the nudge drags the estimate
 towards "level" too soon. Flown on the estimate instead of the truth, 93.3% of 300 simulated throws recovered at a
 150 ms motor-start delay, against 97.7% with perfect information: a FAIL (E9-sim-est, estimated-attitude,
-ideal-position sim, [docs/EXPERIMENTS.md at 8654078](https://github.com/murmur-dance/murmur/blob/8654078078f6092700a247d06d616796899cf2b2/docs/EXPERIMENTS.md?plain=1#L23)). A check allowed to know the true "up" got every lost
-throw back, so the loss was all in when to believe the accelerometer
+ideal-position sim, [docs/EXPERIMENTS.md at 8654078](https://github.com/murmur-dance/murmur/blob/8654078078f6092700a247d06d616796899cf2b2/docs/EXPERIMENTS.md?plain=1#L23)). A diagnostic allowed to know the true "up" restored
+the perfect-information rates exactly, so the loss was all in when to believe the accelerometer
 ([docs/EXPERIMENTS.md at 8654078](https://github.com/murmur-dance/murmur/blob/8654078078f6092700a247d06d616796899cf2b2/docs/EXPERIMENTS.md?plain=1#L109-L111)).
 
 murmur tried two rules on top of the test, one after the other
@@ -247,7 +248,7 @@ throws at a 150 ms delay
 ([Controller and throw recovery: first hover and first throws](/blog/first-hover-and-first-throws/)). No real drone
 gets that, so the next question was what flying on its own estimate would cost. The answer was a few throws in every
 hundred, traced to one rule about when to believe the accelerometer, and then, once that was fixed, to heading. The
-perfect-information result stayed the yardstick: each estimator experiment since has rerun it as a check.
+perfect-information result stayed the yardstick: each attitude-estimator experiment that followed reran it as a check.
 
 The [next page](@/learn/holding-still/index.md), Holding still, is about what the controller does with the estimate.
 The [glossary](@/learn/glossary.md) has this page's words in one place.

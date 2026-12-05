@@ -261,7 +261,7 @@ control code that will fly the real drone.
 
 **Swarm.** Many drones flying together and coordinating with each other.
 
-**Throw mode.** murmur's rule for the accelerometer in the first moments of a throw, from release until shortly after
+**Throw mode.** murmur's rule for the accelerometer during a throw, from release until 2 s after
 the motors start: use it only when it passes the gate and also agrees with the estimate's own "up".
 [Which way is up](@/learn/which-way-is-up/index.md#what-a-throw-does-to-it)
 
