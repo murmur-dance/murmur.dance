@@ -38,6 +38,10 @@ the stack, out of a hand and into place. It's also the hardest thing I can ask o
 leaves my hand spinning, at any angle, falling, and it has to sort itself out before it reaches the floor. A controller
 that can do that has the ordinary case covered, and a lot of what's been built so far exists because of the throw.
 
+{{ <illustration dir={page.colocated_path} src="hand-release.webp"
+  alt="A cartoon hand, palm up, has just tossed a small four-propeller drone upward and forward in a living room; a dotted arc traces its path and the propellers are spinning."
+  caption="The launch murmur is built for: out of a hand and into the air, with the flight controller sorting itself out on the way." /> }}
+
 ## Why everything so far is in a simulator
 
 As I write this, no murmur hardware has flown. Every result on the site comes from a simulator: a program that
