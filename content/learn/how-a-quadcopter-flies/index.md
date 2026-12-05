@@ -158,7 +158,8 @@ murmur's flight controller works in layers, each one asking the next for somethi
 Each layer only needs to be good at one small job. In the plan for the real drone, the fastest one sits nearest the
 motors; in the simulator the bottom three all run 1,000 times a second. Every layer also
 needs to know what the drone is actually doing right now, which is the subject of the
-[next page](@/learn/what-the-drone-can-feel/index.md).
+[next page](@/learn/what-the-drone-can-feel/index.md). How each layer decides how hard to push back is the subject of
+[Holding still](@/learn/holding-still/index.md).
 
 ## The mixer: four motors from three wishes
 

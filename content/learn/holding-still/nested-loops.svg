@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" viewBox="0 0 460 560" role="img" aria-labelledby="loops-t loops-d" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17">
+<title id="loops-t">murmur's controller as loops inside loops</title>
+<desc id="loops-d">Diagram drawn for the Learn page "Holding still"; not data. Four boxes stacked from top to bottom: Position, Attitude, Rate and Mixer, then the drone. Each box passes what it asks for down to the next: a lean and an overall push, a turning rate, a twist, four motor pushes. Three coloured lines carry measurements from the drone back up, as the key at the bottom says: where it is, to Position (blue, the outermost loop); its attitude, to Attitude (orange); and how fast it is turning, to Rate (aqua, the innermost and shortest loop).</desc>
+<text x="164" y="22" text-anchor="middle" style="fill:var(--viz-ink-2,#5f6368);font-size:16px">where to be (the target)</text>
+<line x1="164" y1="30" x2="164" y2="42" style="stroke:var(--viz-ink-2,#5f6368);stroke-width:2"/><polygon points="164,54 158,41 170,41" style="fill:var(--viz-ink-2,#5f6368)"/>
+<rect x="16" y="54" width="296" height="60" rx="8" style="fill:var(--viz-surface,#fbfbf8);stroke:var(--viz-ink-2,#5f6368);stroke-width:1.5"/>
+<text x="30" y="79" style="fill:var(--viz-ink,#1b1d21);font-weight:600">Position</text>
+<text x="30" y="102" style="fill:var(--viz-ink-2,#5f6368);font-size:16px">is it where it should be?</text>
+<line x1="164" y1="114" x2="164" y2="142" style="stroke:var(--viz-ink-2,#5f6368);stroke-width:2"/><polygon points="164,154 158,141 170,141" style="fill:var(--viz-ink-2,#5f6368)"/>
+<text x="176" y="139" style="fill:var(--viz-ink-2,#5f6368);font-size:16px">a lean and an overall push</text>
+<rect x="16" y="154" width="296" height="60" rx="8" style="fill:var(--viz-surface,#fbfbf8);stroke:var(--viz-ink-2,#5f6368);stroke-width:1.5"/>
+<text x="30" y="179" style="fill:var(--viz-ink,#1b1d21);font-weight:600">Attitude</text>
+<text x="30" y="202" style="fill:var(--viz-ink-2,#5f6368);font-size:16px">is it tipped and facing the right way?</text>
+<line x1="164" y1="214" x2="164" y2="242" style="stroke:var(--viz-ink-2,#5f6368);stroke-width:2"/><polygon points="164,254 158,241 170,241" style="fill:var(--viz-ink-2,#5f6368)"/>
+<text x="176" y="239" style="fill:var(--viz-ink-2,#5f6368);font-size:16px">a turning rate</text>
+<rect x="16" y="254" width="296" height="60" rx="8" style="fill:var(--viz-surface,#fbfbf8);stroke:var(--viz-ink-2,#5f6368);stroke-width:1.5"/>
+<text x="30" y="279" style="fill:var(--viz-ink,#1b1d21);font-weight:600">Rate</text>
+<text x="30" y="302" style="fill:var(--viz-ink-2,#5f6368);font-size:16px">is it turning as fast as it should?</text>
+<line x1="164" y1="314" x2="164" y2="342" style="stroke:var(--viz-ink-2,#5f6368);stroke-width:2"/><polygon points="164,354 158,341 170,341" style="fill:var(--viz-ink-2,#5f6368)"/>
+<text x="176" y="339" style="fill:var(--viz-ink-2,#5f6368);font-size:16px">a twist</text>
+<rect x="16" y="354" width="296" height="60" rx="8" style="fill:var(--viz-surface,#fbfbf8);stroke:var(--viz-ink-2,#5f6368);stroke-width:1.5"/>
+<text x="30" y="379" style="fill:var(--viz-ink,#1b1d21);font-weight:600">Mixer</text>
+<text x="30" y="402" style="fill:var(--viz-ink-2,#5f6368);font-size:16px">how hard should each motor push?</text>
+<line x1="164" y1="414" x2="164" y2="442" style="stroke:var(--viz-ink-2,#5f6368);stroke-width:2"/><polygon points="164,454 158,441 170,441" style="fill:var(--viz-ink-2,#5f6368)"/>
+<text x="176" y="439" style="fill:var(--viz-ink-2,#5f6368);font-size:16px">four motor pushes</text>
+<rect x="16" y="454" width="428" height="60" rx="8" style="fill:var(--viz-surface,#fbfbf8);stroke:var(--viz-ink-2,#5f6368);stroke-width:1.5"/>
+<text x="30" y="479" style="fill:var(--viz-ink,#1b1d21);font-weight:600">The drone</text>
+<text x="30" y="502" style="fill:var(--viz-ink-2,#5f6368);font-size:16px">motors, body, sensors and estimates</text>
+<path d="M428 454 V84 H324" style="fill:none;stroke:var(--viz-s1,#257de0);stroke-width:2.5;stroke-linejoin:round"/>
+<polygon points="313,84 326,78 326,90" style="fill:var(--viz-s1,#257de0)"/>
+<path d="M386 454 V184 H324" style="fill:none;stroke:var(--viz-s2,#f47230);stroke-width:2.5;stroke-linejoin:round"/>
+<polygon points="313,184 326,178 326,190" style="fill:var(--viz-s2,#f47230)"/>
+<path d="M344 454 V284 H324" style="fill:none;stroke:var(--viz-s3,#00b894);stroke-width:2.5;stroke-linejoin:round"/>
+<polygon points="313,284 326,278 326,290" style="fill:var(--viz-s3,#00b894)"/>
+<line x1="16" y1="541" x2="40" y2="541" style="stroke:var(--viz-s1,#257de0);stroke-width:3;stroke-linecap:round"/>
+<text x="46" y="546" style="fill:var(--viz-ink,#1b1d21);font-size:16px">where it is</text>
+<line x1="150" y1="541" x2="174" y2="541" style="stroke:var(--viz-s2,#f47230);stroke-width:3;stroke-linecap:round"/>
+<text x="180" y="546" style="fill:var(--viz-ink,#1b1d21);font-size:16px">its attitude</text>
+<line x1="292" y1="541" x2="316" y2="541" style="stroke:var(--viz-s3,#00b894);stroke-width:3;stroke-linecap:round"/>
+<text x="322" y="546" style="fill:var(--viz-ink,#1b1d21);font-size:16px">its turning rate</text>
+</svg>
