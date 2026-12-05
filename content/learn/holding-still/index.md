@@ -126,6 +126,10 @@ Carry a full tray of drinks across a café. Your feet take you to the table, you
 wrist and fingers catch each small tip the moment it starts. Each part asks the one below it for something simpler,
 and the fastest, smallest corrections happen closest to the tray.
 
+{{ <illustration dir={page.colocated_path} src="cafe-tray.webp"
+  alt="A waiter walks across a café carrying a tray of three full glasses of water level on one raised hand, past round tables and a window."
+  caption="Feet, arm and wrist: each part handles a smaller, faster correction than the one above it, and the tray stays level." /> }}
+
 murmur's controller is the same **cascade** of layers met on
 [How a quadcopter flies](@/learn/how-a-quadcopter-flies/index.md#why-it-can-t-fly-without-a-computer), each a feedback
 loop wrapped around the ones below it ([control.rs at 8654078](https://github.com/murmur-dance/murmur/blob/8654078078f6092700a247d06d616796899cf2b2/crates/core/src/control.rs#L1-L3)):
