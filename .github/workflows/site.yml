@@ -29,6 +29,8 @@ jobs:
         run: scripts/sync-content.sh murmur
       - name: Posts follow the author brief (sections, front matter, 2,000-word prose cap)
         run: scripts/check-posts.sh
+      - name: Learn pages follow editorial/LEARN.md (front matter, post links, pinned murmur links, figures)
+        run: scripts/check-learn.sh
       - name: Build
         run: zola build
       - name: Internal links resolve
