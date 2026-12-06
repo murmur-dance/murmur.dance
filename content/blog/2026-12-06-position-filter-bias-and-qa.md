@@ -1,6 +1,6 @@
 +++
 title = "Position filter: gyro-bias states, a throw line that can fail, and the q_a I didn't adopt"
-description = "Bias states made a 1 s Lighthouse outage cost about 21 mm at any gyro bias tried; a throw line built to catch bad position estimates caught offsets but not filters; and the q_a that closed the throw gap cost attitude accuracy at rest, so it stays at 1e-4. Estimated-state sim."
+description = "Bias states made a 1 s Lighthouse outage cost about 21 mm in hover at any gyro bias tried; a throw line built to catch bad position estimates caught offsets but not filters; and the q_a that closed the throw gap cost attitude accuracy at rest, so it stays at 1e-4. Estimated-state sim."
 authors = ["Scott Friedman"]
 weight = 11
 [taxonomies]
@@ -126,7 +126,7 @@ How big the estimate error is at arming isn't what sets the departure here.
 
 **The schedule was the worst row ([#63](https://github.com/murmur-dance/murmur/issues/63)).** S departs further than never raising q_a at all: D p95 up to 73.28 mm in
 tilt mode, and ok_pos down to 277 of 300. It departs the least of any row for the first 2 s and the most after the
-switch. I hadn't separated whether the step in gain or the switch timing is to blame.
+switch. I haven't separated whether the step in gain or the switch timing is to blame.
 
 **My recommendation ([#65](https://github.com/murmur-dance/murmur/issues/65)).** By the registered reading, bias mode passes at q_a 3e-3. I recommended adopting that,
 and Scott said go ahead. Then the change failed an inherited test on a still drone, one I'd given 70% to pass. On a
