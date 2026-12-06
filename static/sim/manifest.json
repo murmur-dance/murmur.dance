@@ -1,0 +1,11 @@
+{
+  "about": "The pinned murmur-sim WebAssembly module (editorial/SIMS.md). Changed only by replacing the .wasm with another CI artifact; scripts/check-sim.mjs checks the file against this.",
+  "file": "murmur-sim-1cd3fcc.wasm",
+  "commit": "1cd3fccbf150ef1a674f14f5d64ede01c8bd2b74",
+  "sha256": "79efc2c7e46388ac9f7a9529edfc5e673dc02aa2c6f08f778ada11021323f7a5",
+  "bytes": 84207,
+  "abi_version": 1,
+  "artifact": "murmur-sim-wasm-1cd3fccbf150ef1a674f14f5d64ede01c8bd2b74",
+  "ci_run": 47695898717,
+  "ci_repo": "murmur-dance/murmur"
+}
