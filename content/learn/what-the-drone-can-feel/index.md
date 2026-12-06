@@ -194,7 +194,8 @@ matter in throws, and the blog follows it.
 Gravity points down whichever way the nose points. So the accelerometer can say how the drone is tipped, but never
 which way it's facing. Without a compass, heading comes from the gyro alone, adding up, with nothing on board to correct its
 drift (the same estimator notes, [estimator.rs at 1ab1068](https://github.com/murmur-dance/murmur/blob/1ab1068d3268f6da06faec8aa36e432ad003da49/crates/core/src/estimator.rs#L12)).
-That is why murmur needs a heading reference from outside the drone, and later posts cover the one it uses.
+That is why murmur needs a heading reference from outside the drone;
+[Which way is up](@/learn/which-way-is-up/index.md#heading-nothing-on-board-can-fix-it) covers the one it uses.
 
 ## Why murmur cares, and why now
 
@@ -205,5 +206,5 @@ make it fly on what these two sensors can tell it, and measure what that costs.
 
 The drone's way of combining them is an **attitude estimator**: trust the gyro from moment to moment, and gently pull
 the answer towards the accelerometer's "up" whenever that "up" can be believed. Later, an outside reference, Lighthouse, corrects the heading and, in the newest
-version, the tilt as well. A later page on this path, Which way
-is up, takes that apart. The [glossary](@/learn/glossary.md) has the terms from this page in one place.
+version, the tilt as well. The next page,
+[Which way is up](@/learn/which-way-is-up/index.md), takes that apart. The [glossary](@/learn/glossary.md) has the terms from this page in one place.

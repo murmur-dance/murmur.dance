@@ -22,9 +22,13 @@ notice the throw, switch the motors on and spin them up.
 **Attitude.** How the drone is oriented: how it is tipped, and which way it is facing.
 [How a quadcopter flies](@/learn/how-a-quadcopter-flies/index.md#leaning-to-move)
 
+**Attitude estimate.** The drone's running guess of its own attitude, kept up to date from its sensors.
+[Which way is up](@/learn/which-way-is-up/index.md#counting-steps-and-peeking)
+
 **Attitude estimator.** The part of the program that works out the drone's attitude from its sensors. murmur's
-combines the gyroscope and the accelerometer.
-[What the drone can feel](@/learn/what-the-drone-can-feel/index.md#why-murmur-cares-and-why-now)
+combines the gyroscope and the accelerometer: it trusts the gyro from moment to moment and nudges the estimate towards
+the accelerometer's "up" when that can be believed.
+[Which way is up](@/learn/which-way-is-up/index.md#murmur-s-estimator)
 
 **Bench.** A domain label: a measurement on real hardware sitting on a table or a test stand, not flying.
 [Start here](@/learn/start-here/index.md#how-to-read-a-post)
@@ -51,6 +55,26 @@ Posts show its first seven characters and link to the code exactly as it was.
 **Companion computer.** A second, more powerful computer carried on the drone alongside the flight controller, for
 jobs that don't have to run as fast.
 
+**Compass (magnetometer).** A sensor that feels the Earth's magnetism and so which way is north. murmur's drone has
+none, so nothing on board can correct its heading.
+[Which way is up](@/learn/which-way-is-up/index.md#heading-nothing-on-board-can-fix-it)
+
+**Complementary filter.** A way of blending two sensors with opposite faults, a quick one that drifts and a jittery
+one that doesn't, so that each covers the other's weakness. murmur's attitude estimator is one.
+[Which way is up](@/learn/which-way-is-up/index.md#counting-steps-and-peeking)
+
+**Controller.** Anything that turns an error into a correction. murmur's flight controller is several of them, one
+inside another.
+[Holding still](@/learn/holding-still/index.md#measure-compare-correct)
+
+**Damping.** Calming a wobble by pushing against quick changes, the way a door closer stops a door from slamming. The
+D part of a controller does it.
+[Holding still](@/learn/holding-still/index.md#damping-watch-how-fast-the-error-changes-d)
+
+**Derivative control (D).** Correcting in proportion to how fast the error is changing, so the controller eases off
+before it overshoots.
+[Holding still](@/learn/holding-still/index.md#damping-watch-how-fast-the-error-changes-d)
+
 **Domain label.** The tag on every result that says how much of the world was simulated: ideal-state sim;
 estimated-attitude, ideal-position sim; estimated-state sim; IMU-model sim; bench; or flight.
 [Start here](@/learn/start-here/index.md#how-to-read-a-post)
@@ -59,8 +83,20 @@ estimated-attitude, ideal-position sim; estimated-state sim; IMU-model sim; benc
 bias is added up over time.
 [What the drone can feel](@/learn/what-the-drone-can-feel/index.md#the-gyroscope-how-fast-not-which-way)
 
+**Error.** In a controller, the difference between where something should be and where it is: setpoint minus
+measured.
+[Holding still](@/learn/holding-still/index.md#measure-compare-correct)
+
+**Estimator.** The part of a program that keeps a running best guess of something it can't measure directly, such as
+the drone's attitude, from sensors that each get it partly wrong.
+[Which way is up](@/learn/which-way-is-up/index.md#counting-steps-and-peeking)
+
 **Failsafe.** A rule that cuts or lands the motors when something is clearly wrong, for example when the drone is
 flipped over. In a throw, the flipped-over rule has to wait, or it would stop every upside-down launch.
+
+**Feedback loop (feedback control).** Measure, compare with the setpoint, correct, and measure again: a loop that keeps
+correcting using the result of its last correction.
+[Holding still](@/learn/holding-still/index.md#measure-compare-correct)
 
 **Flight.** A domain label: a measurement on a real drone in the air. murmur has none yet.
 [Start here](@/learn/start-here/index.md#how-to-read-a-post)
@@ -76,6 +112,18 @@ leaves the hand until its motors start, even while it is still rising.
 **g.** How hard gravity pulls on each kilogram, 9.81 newtons. Also used as a unit: an accelerometer at rest reads 1 g.
 [How a quadcopter flies](@/learn/how-a-quadcopter-flies/index.md#up-thrust-against-weight)
 
+**Gain.** In a controller, how hard it pushes for each unit of error. Too low is sluggish; too high overshoots and
+wobbles.
+[Holding still](@/learn/holding-still/index.md#push-in-proportion-p)
+
+**Gate (accelerometer test).** murmur's rule for when to believe the accelerometer's "up": only when the size of the
+reading is close to 1 g, which shuts out free fall and hard pushing.
+[Which way is up](@/learn/which-way-is-up/index.md#when-to-believe-the-accelerometer)
+
+**Gimbal lock.** The trap in storing an orientation as three angles: at one orientation, two of the angles do the
+same job and a direction is lost. Quaternions avoid it.
+[Which way is up](@/learn/which-way-is-up/index.md#murmur-s-estimator)
+
 **Ground truth.** A measurement from outside the drone, accurate enough to check the drone's own estimates against.
 
 **Gyroscope (gyro).** A sensor that measures how fast the drone is turning, but not which way it points.
@@ -84,6 +132,10 @@ leaves the hand until its motors start, even while it is still rising.
 **Heading.** The direction the drone's nose points, as on a compass. Gravity can't reveal it, so the accelerometer
 can't help with it.
 [What the drone can feel](@/learn/what-the-drone-can-feel/index.md#heading-the-thing-neither-sensor-can-feel)
+
+**Held policy.** murmur's rule for the accelerometer while the drone is in the hand before a throw: use it only when
+it also agrees with the estimate's own "up". It starts when the table calibration is accepted.
+[Which way is up](@/learn/which-way-is-up/index.md#what-a-throw-does-to-it)
 
 **Hover.** Hanging still in the air: the total thrust exactly equals the weight.
 [How a quadcopter flies](@/learn/how-a-quadcopter-flies/index.md#up-thrust-against-weight)
@@ -99,15 +151,22 @@ and attitude; only its turning rate comes through a simulated, noisy gyro. No re
 
 **Inertia.** How hard it is to get something turning, or to stop it. In murmur's simulator it is a PLACEHOLDER.
 
-**Integrator (integral term).** The part of a controller that adds up the error over time, so a small error that
-won't go away gets pushed harder and harder. If it keeps adding while the drone can't respond, it overshoots later.
+**Integrator (integral term, I).** The part of a controller that adds up the error over time, so a small error that
+won't go away gets pushed harder and harder. If it keeps adding while the drone can't respond, it overshoots later
+(see wind-up). murmur's position integrator only adds while the drone is close to its target.
+[Holding still](@/learn/holding-still/index.md#a-steady-push-add-up-the-error-i)
 
 **Lighthouse.** An indoor positioning system: base stations placed in the room sweep beams of light across it, and
 light sensors on the drone time the sweeps to work out where it is and which way it faces.
+[Which way is up](@/learn/which-way-is-up/index.md#heading-nothing-on-board-can-fix-it)
 
 **Localization.** Working out where the drone is in the room. Indoors there is no useful GPS, so it has to come from
 the drone's own sensors and things placed in the room.
 [Start here](@/learn/start-here/index.md#why-indoors-and-why-thrown)
+
+**Mahony filter.** The design of murmur's attitude estimator: a complementary filter that keeps the attitude as a
+quaternion, nudges it towards the accelerometer's "up" and learns the gyro's bias from the nudges.
+[Which way is up](@/learn/which-way-is-up/index.md#murmur-s-estimator)
 
 **MCU (microcontroller).** A small, simple computer on a single chip. The drone's flight controller runs on one.
 
@@ -133,7 +192,12 @@ marked PLACEHOLDER.
 **Optical flow.** Estimating sideways motion by watching how the texture of the floor slides past a small downward
 camera.
 
+**Oscillation.** Swinging back and forth past a target, again and again: what too much correction, or correction on old
+news, does.
+[Holding still](@/learn/holding-still/index.md#push-in-proportion-p)
+
 **Overshoot.** Going past a target before settling on it, like braking late for a stop line.
+[Holding still](@/learn/holding-still/index.md#push-in-proportion-p)
 
 **Panic.** In the Rust language, the program stopping itself on purpose because something that should be impossible
 happened. Safer than carrying on with nonsense, and in a drone still a crash.
@@ -146,7 +210,8 @@ happened. Safer than carrying on with nonsense, and in a drone still a crash.
 
 **PID, PI, P.** Common kinds of controller. P pushes in proportion to the error, I in proportion to the error added up
 over time (see integrator), and D in proportion to how fast the error is changing. PI uses the first two; P only the
-first.
+first. murmur's position layer is PID, its attitude layer P and its rate layer PI.
+[Holding still](@/learn/holding-still/index.md#loops-inside-loops)
 
 **Pitch, roll, yaw.** The three ways a drone can rotate: nose up or down (pitch), a side down (roll), and turning on
 the spot (yaw).
@@ -156,9 +221,13 @@ the spot (yaw).
 says so.
 [Start here](@/learn/start-here/index.md#how-to-read-a-post)
 
-**Quaternion.** A bundle of four numbers that stores a 3-D orientation, used in murmur's code because it handles every
-orientation, upside down included, without glitches.
-[What the drone can feel](@/learn/what-the-drone-can-feel/index.md#the-gyroscope-how-fast-not-which-way)
+**Proportional control (P).** Correcting in proportion to the size of the error: a little cold, a little more hot
+water; freezing, a lot.
+[Holding still](@/learn/holding-still/index.md#push-in-proportion-p)
+
+**Quaternion.** A bundle of four numbers that stores a 3-D orientation as one turn about one line, used in murmur's code
+because it handles every orientation, upside down included, without gimbal lock.
+[Which way is up](@/learn/which-way-is-up/index.md#murmur-s-estimator)
 
 **Radian (rad).** A unit of angle used in murmur's code: about 57 degrees. A full turn is about 6.28 rad. Turning rates
 are in radians per second (rad/s).
@@ -184,12 +253,17 @@ give up.
 [How a quadcopter flies](@/learn/how-a-quadcopter-flies/index.md#the-mixer-four-motors-from-three-wishes)
 
 **Setpoint.** The target a controller is told to reach, such as a height of 1 m.
+[Holding still](@/learn/holding-still/index.md#measure-compare-correct)
 
 **Simulator (sim).** A program that pretends to be the drone and the room, using the laws of motion, and runs the same
 control code that will fly the real drone.
 [Start here](@/learn/start-here/index.md#why-everything-so-far-is-in-a-simulator)
 
 **Swarm.** Many drones flying together and coordinating with each other.
+
+**Throw mode.** murmur's rule for the accelerometer during a throw, from release until 2 s after
+the motors start: use it only when it passes the gate and also agrees with the estimate's own "up".
+[Which way is up](@/learn/which-way-is-up/index.md#what-a-throw-does-to-it)
 
 **Thrust.** The upward push a propeller makes by throwing air downwards.
 [How a quadcopter flies](@/learn/how-a-quadcopter-flies/index.md#up-thrust-against-weight)
@@ -210,3 +284,8 @@ small drone, usually its height above the floor.
 
 **Weight.** Gravity's pull on the drone: its mass times g.
 [How a quadcopter flies](@/learn/how-a-quadcopter-flies/index.md#up-thrust-against-weight)
+
+**Wind-up.** An integrator that keeps adding up error while the drone can't do anything about it (sitting on the floor,
+or with its motors saturated), and then carries the stored correction past the target. murmur's rate loop stops adding
+while the motors are saturated.
+[Holding still](@/learn/holding-still/index.md#when-the-motors-run-out)

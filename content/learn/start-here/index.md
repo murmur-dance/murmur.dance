@@ -122,7 +122,9 @@ that in detail.
 
 Next on this path is [How a quadcopter flies](@/learn/how-a-quadcopter-flies/index.md): why a drone needs four
 propellers and a computer correcting it many times a second. Then [What the drone can feel](@/learn/what-the-drone-can-feel/index.md),
-about the sensors it has to work with. If a word stops you, the [glossary](@/learn/glossary.md) has a short
+about the sensors it has to work with; [Which way is up](@/learn/which-way-is-up/index.md), about how it turns them
+into a sense of up; and [Holding still](@/learn/holding-still/index.md), about how it pushes back when it drifts. If a
+word stops you, the [glossary](@/learn/glossary.md) has a short
 definition and a pointer to the page that explains it.
 
 If you'd rather jump in, the first results are in
