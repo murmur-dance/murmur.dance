@@ -91,6 +91,13 @@ with the `illustration` component. Never for anything that explains with labels 
 rules, the provenance file and the style prompt are in `FIGURES.md`, "Illustrations" (checked by
 `scripts/check-illustrations.py`).
 
+## Live sims
+
+A page may carry one live sim: murmur's own simulator running in the reader's browser, next to its static equivalent
+(a diagram, a table or text), which stays. Put it under a short `### Try it` heading after that equivalent, with at
+most a few sentences of instructions, and no number from the live run in the prose. The rules, the `sim` component and
+how to test it are in `SIMS.md`.
+
 ## Numbers
 
 The engineering rule holds here unchanged: **no number about murmur's drone unless it comes from the murmur repo**.

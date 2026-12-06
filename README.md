@@ -20,6 +20,11 @@ Learn pages live in `content/learn/`: background for readers new to drones, read
 brief is `editorial/LEARN.md`, and `scripts/check-learn.sh` checks them in CI. Each blog post shows a "Before you
 read" box pointing to the Learn pages it leans on, mapped in `data/before-you-read.toml`.
 
+A few pages carry a live sim: murmur's own simulator, compiled to WebAssembly in murmur's CI and pinned to a commit,
+running in the reader's browser and drawn with WebGPU, next to a static figure that is what readers without WebGPU
+or JavaScript get. Those pages are the only ones with JavaScript, all of it first-party. The rules, and how to update
+the pinned module, are in `editorial/SIMS.md`.
+
 ## Run locally
 
 ```
@@ -27,7 +32,9 @@ git clone https://github.com/murmur-dance/murmur ../murmur-main   # a clean chec
 scripts/sync-content.sh ../murmur-main
 scripts/check-posts.sh
 scripts/check-learn.sh
-zola check --skip-external-links
+node scripts/check-sim.mjs && node --test scripts/test-sim.mjs   # live sims; Node built-ins only
+zola build && zola check --skip-external-links
+node scripts/check-sim.mjs public
 zola serve                                                       # Zola 0.23.6
 ```
 
