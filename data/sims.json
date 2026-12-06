@@ -18,6 +18,6 @@
       { "name": "about right", "set": {} },
       { "name": "too strong", "set": { "kp_z": 60 } }
     ],
-    "caption": "E1-sim's hover (scenario 1): ideal-state sim, PLACEHOLDER airframe. About right is murmur's own gains; too weak is a small P with no I; too strong is a big P. Only the height gains change here, and the drone is drawn four times its size."
+    "caption": "E1-sim's hover (scenario 1): ideal-state sim, PLACEHOLDER airframe and gyro noise: the rate loop gets a simulated, noisy gyro, and everything else is handed the truth. About right is murmur's own gains; too weak is a small P with no I; too strong is a big P. Only the height gains change here, and the drone is drawn four times its size."
   }
 }

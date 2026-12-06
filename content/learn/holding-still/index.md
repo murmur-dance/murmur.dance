@@ -54,8 +54,10 @@ PLACEHOLDER, and the experiment record says not to trust any gain until a real f
 Here is murmur's own simulator running in your browser
 ([crates/wasm at 1cd3fcc](https://github.com/murmur-dance/murmur/blob/1cd3fccbf150ef1a674f14f5d64ede01c8bd2b74/crates/wasm/README.md)):
 its hover, with the height gains on sliders. Press Start and the drone takes off to its target; then press Move the
-target and watch the trace. Try the presets, or drag P up until the line swings past the dashed target, then drag D
-([the next section](@/learn/holding-still/index.md#damping-watch-how-fast-the-error-changes-d)) up until it calms.
+target and watch the trace. Try the presets. Start from too strong, where a big P swings the line past the dashed
+target, and drag D ([the next section](@/learn/holding-still/index.md#damping-watch-how-fast-the-error-changes-d))
+up: with a big P, more D calms it. At murmur's own gains the move already swings a little past, and there more D
+doesn't help, because I is still adding up inside the last 0.3 m.
 I is the running total from [further down](@/learn/holding-still/index.md#a-steady-push-add-up-the-error-i); the too
 weak preset turns it off.
 
