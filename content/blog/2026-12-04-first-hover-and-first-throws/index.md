@@ -16,6 +16,11 @@ threw it, 300 times per arm delay, and after fixing a mixer panic that only the 
 
 > **Update (2026-12-04).** Added two figures; no number or claim changed.
 
+> **Update (2026-12-06).** "Every later estimator experiment reruns it as a control" held for the
+> attitude-estimator experiments (E9-sim-est through E9-sim-lh2). The position-estimator experiments that came
+> after them (E2-sim, E2-sim-out, E2-sim-bias) check their own code paths and the earlier estimator results instead
+> ([docs/EXPERIMENTS.md at 8654078](https://github.com/murmur-dance/murmur/blob/8654078078f6092700a247d06d616796899cf2b2/docs/EXPERIMENTS.md?plain=1#L2497-L2503)). No number in this post changed.
+
 ## The question
 
 Two questions, one after the other. First: does the cascaded controller fly a 45 g quad cleanly in a perfect world?
