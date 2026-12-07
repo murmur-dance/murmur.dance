@@ -88,7 +88,8 @@ measured.
 [Holding still](@/learn/holding-still/index.md#measure-compare-correct)
 
 **Estimated-state sim.** A domain label: a simulation in which the drone works out its position, speed and attitude
-for itself, from simulated sensors. Nothing true is handed to the controller.
+for itself, from simulated sensors. When the controller flies on those estimates, nothing true is handed to it; a
+result that measures only the estimate, while the controller flies on the true position, says so.
 [Practising in a simulator](@/learn/practising-in-a-simulator/index.md#taking-the-help-away)
 
 **Estimator.** The part of a program that keeps a running best guess of something it can't measure directly, such as

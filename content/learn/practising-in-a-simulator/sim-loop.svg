@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="diagram" viewBox="0 0 460 400" role="img" aria-labelledby="simloop-t simloop-d" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17">
 <title id="simloop-t">What a simulator does, and where murmur's code sits in it</title>
-<desc id="simloop-d">Diagram drawn for the Learn page "Practising in a simulator"; not data. Two boxes. The top one is the simulated world, which works out where the drone goes next. The bottom one is murmur's code: estimator, controller and mixer. Two lines go down from the world to the code: made-up sensor readings with noise (blue, solid), and, in ideal-state sim only, the truth handed over (aqua, dashed). One line goes back up from the code to the world: motor commands (orange). A note below says that on the real drone, the same code is meant to read real sensors and drive real motors.</desc>
+<desc id="simloop-d">Diagram drawn for the Learn page "Practising in a simulator"; not data. Two boxes. The top one is the simulated world, which works out where the drone goes next. The bottom one is murmur's code: estimator, controller and mixer. Two lines go down from the world to the code: made-up sensor readings with noise (blue, solid), and some or all of the truth, handed over (aqua, dashed); how much depends on the sim's domain label. One line goes back up from the code to the world: motor commands (orange). A note below says that on the real drone, the same code is meant to read real sensors and drive real motors.</desc>
 <rect x="16" y="16" width="428" height="76" rx="8" style="fill:var(--viz-surface,#fbfbf8);stroke:var(--viz-ink-2,#5f6368);stroke-width:1.5"/>
 <text x="32" y="46" style="fill:var(--viz-ink,#1b1d21);font-weight:600">The simulated world</text>
 <text x="32" y="72" style="fill:var(--viz-ink-2,#5f6368);font-size:16px">works out where the drone goes next</text>
@@ -11,10 +11,11 @@
 <text x="72" y="160" style="fill:var(--viz-ink-2,#5f6368);font-size:16px">motor</text>
 <text x="72" y="180" style="fill:var(--viz-ink-2,#5f6368);font-size:16px">commands</text>
 <line x1="200" y1="92" x2="200" y2="231" style="stroke:var(--viz-s3,#00b894);stroke-width:2.5;stroke-dasharray:6 4"/><polygon points="200,243 194,230 206,230" style="fill:var(--viz-s3,#00b894)"/>
-<text x="212" y="140" style="fill:var(--viz-ink-2,#5f6368);font-size:16px">the truth,</text>
-<text x="212" y="160" style="fill:var(--viz-ink-2,#5f6368);font-size:16px">handed over:</text>
-<text x="212" y="180" style="fill:var(--viz-ink-2,#5f6368);font-size:16px">ideal-state</text>
-<text x="212" y="200" style="fill:var(--viz-ink-2,#5f6368);font-size:16px">sim only</text>
+<text x="212" y="130" style="fill:var(--viz-ink-2,#5f6368);font-size:16px">the truth,</text>
+<text x="212" y="150" style="fill:var(--viz-ink-2,#5f6368);font-size:16px">handed over:</text>
+<text x="212" y="170" style="fill:var(--viz-ink-2,#5f6368);font-size:16px">how much</text>
+<text x="212" y="190" style="fill:var(--viz-ink-2,#5f6368);font-size:16px">depends on</text>
+<text x="212" y="210" style="fill:var(--viz-ink-2,#5f6368);font-size:16px">the label</text>
 <line x1="330" y1="92" x2="330" y2="231" style="stroke:var(--viz-s1,#257de0);stroke-width:2.5"/><polygon points="330,243 324,230 336,230" style="fill:var(--viz-s1,#257de0)"/>
 <text x="342" y="140" style="fill:var(--viz-ink-2,#5f6368);font-size:16px">made-up</text>
 <text x="342" y="160" style="fill:var(--viz-ink-2,#5f6368);font-size:16px">sensor</text>

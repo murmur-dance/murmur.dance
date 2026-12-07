@@ -73,7 +73,8 @@ Just above those lines, each motor's push moves towards what it was asked for ov
 has to spin up ([crates/sim/src/lib.rs at 919fc8c](https://github.com/murmur-dance/murmur/blob/919fc8ce0550dac621e6bb5971e1aaab1f9d3243/crates/sim/src/lib.rs#L34-L46) and
 [L83-L92](https://github.com/murmur-dance/murmur/blob/919fc8ce0550dac621e6bb5971e1aaab1f9d3243/crates/sim/src/lib.rs#L83-L92)).
 The floor is only a floor: the simulator doesn't work out the bump of landing, so in a throw, touching it counts as a
-crash ([crates/sim/src/lib.rs at 919fc8c](https://github.com/murmur-dance/murmur/blob/919fc8ce0550dac621e6bb5971e1aaab1f9d3243/crates/sim/src/lib.rs#L196-L198)).
+crash ([crates/sim/src/lib.rs at 919fc8c](https://github.com/murmur-dance/murmur/blob/919fc8ce0550dac621e6bb5971e1aaab1f9d3243/crates/sim/src/lib.rs#L196-L198);
+[docs/EXPERIMENTS.md at 919fc8c](https://github.com/murmur-dance/murmur/blob/919fc8ce0550dac621e6bb5971e1aaab1f9d3243/docs/EXPERIMENTS.md?plain=1#L66-L67)).
 
 {% <math title="one step forward"> %}
 **new position = old position + speed × step**
@@ -123,8 +124,8 @@ A child learns to ride a bike with stabilisers, then with someone holding the sa
 that for a drone, because it can hand murmur's code things no real drone ever gets.
 
 {{ <figure dir={page.colocated_path} src="sim-loop.svg"
-  alt="Two boxes, the simulated world above and murmur's code below. Made-up sensor readings with noise go down from the world to the code, and in ideal-state sim the truth goes down too; motor commands go back up"
-  caption="The simulated world makes up the sensor readings (blue) and, in ideal-state sim only, hands over the truth as well (aqua, dashed). murmur's code sends motor commands back (orange)."
+  alt="Two boxes, the simulated world above and murmur's code below. Made-up sensor readings with noise go down from the world to the code, and some or all of the truth can go down too, depending on the sim; motor commands go back up"
+  caption="The simulated world makes up the sensor readings (blue) and can hand over some or all of the truth as well (aqua, dashed): how much is what each domain label says. murmur's code sends motor commands back (orange)."
   source="Diagram drawn for this page; not data." /> }}
 
 - **ideal-state sim**: murmur's code is handed the drone's true position, speed and attitude. Only its turning comes
@@ -133,13 +134,14 @@ that for a drone, because it can hand murmur's code things no real drone ever ge
   for itself.
 - **estimated-state sim**: it is handed nothing, and works out its position, speed and attitude.
 
-The first tests the controller and nothing else
+The first tests the controller, not the estimators
 ([crates/sim/src/lib.rs at 919fc8c](https://github.com/murmur-dance/murmur/blob/919fc8ce0550dac621e6bb5971e1aaab1f9d3243/crates/sim/src/lib.rs#L217-L218)).
 Each one after it takes one piece of help away
 ([docs/EXPERIMENTS.md at 919fc8c](https://github.com/murmur-dance/murmur/blob/919fc8ce0550dac621e6bb5971e1aaab1f9d3243/docs/EXPERIMENTS.md?plain=1#L61-L62),
 [L2454](https://github.com/murmur-dance/murmur/blob/919fc8ce0550dac621e6bb5971e1aaab1f9d3243/docs/EXPERIMENTS.md?plain=1#L2454)),
 so when results get worse, it's clear which piece was holding them up. (Some estimated-state results measure only the
-estimate, while the controller still flies on the truth; those results say so.) These are the **domain labels** on
+estimate, while the controller still flies on the true position and speed, with its attitude estimated; those
+results say so.) These are the **domain labels** on
 every result,
 and [Start here](@/learn/start-here/index.md#how-to-read-a-post) lists them all, with bench and flight, the two that
 aren't simulated.
@@ -151,8 +153,8 @@ its motors can push about 2.5 times its weight, and they take about 20 ms to cat
 ([docs/EXPERIMENTS.md at 919fc8c](https://github.com/murmur-dance/murmur/blob/919fc8ce0550dac621e6bb5971e1aaab1f9d3243/docs/EXPERIMENTS.md?plain=1#L52-L54)).
 The simulated hand that throws it is a guess too
 ([crates/sim/src/lib.rs at 919fc8c](https://github.com/murmur-dance/murmur/blob/919fc8ce0550dac621e6bb5971e1aaab1f9d3243/crates/sim/src/lib.rs#L529)).
-murmur's rule is that any number not measured on hardware is marked PLACEHOLDER, in the code and in every report that
-rests on it, until a measurement replaces it
+murmur's rule is that any simulator or airframe number not measured on hardware is marked PLACEHOLDER, in the code
+and in the report, until a measurement replaces it
 ([CLAUDE.md at 919fc8c](https://github.com/murmur-dance/murmur/blob/919fc8ce0550dac621e6bb5971e1aaab1f9d3243/CLAUDE.md?plain=1#L35-L36)).
 
 ## What a simulator can't tell you
@@ -184,8 +186,8 @@ On every change, the automatic checks build it for the kind of chip a drone carr
 That shows it builds there, not that it flies: the program that will run it on a real drone isn't written yet.
 
 The third place is your browser. The [Try it](@/learn/holding-still/index.md#try-it) box on Holding still runs the same
-simulator, built as **WebAssembly**, a kind of program web browsers can run. The checks compare it with the ordinary
-build after every step, and every number must match exactly
+simulator, built as **WebAssembly**, a kind of program web browsers can run. The checks fly six test cases in both builds
+and compare them after every step, and every number must match exactly
 ([crates/wasm/README.md at 919fc8c](https://github.com/murmur-dance/murmur/blob/919fc8ce0550dac621e6bb5971e1aaab1f9d3243/crates/wasm/README.md?plain=1#L89-L97)).
 That proves the two builds agree. As the same file says, it "does not make the simulator right about a real drone"
 ([L111-L115](https://github.com/murmur-dance/murmur/blob/919fc8ce0550dac621e6bb5971e1aaab1f9d3243/crates/wasm/README.md?plain=1#L111-L115)).
