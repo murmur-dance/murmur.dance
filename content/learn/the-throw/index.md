@@ -47,7 +47,7 @@ in ideal-state sim, where the controller is handed the truth
 | 200 ms | 94.3% | 1.05 m |
 | 300 ms | 67.0% | 1.65 m |
 
-"The budget is time," the build log says: every 50 ms of delay costs roughly 0.15-0.25 m of height, and the design
+"The budget is time," the build log says: every 50 ms of delay costs roughly 0.15-0.25 m of median altitude, and the design
 target is to notice, arm and spin up in under 150 ms
 ([L43-L45](https://github.com/murmur-dance/murmur/blob/95795fa4061b627b563ee2470ee826bf79ecac0e/BUILDLOG.md?plain=1#L43-L45)).
 The line these throws had to clear was 95% recovered at every delay up to 150 ms. They cleared it: PASS in sim
@@ -116,7 +116,8 @@ In the Rust, `armed` means the drone is being held and ready, `accel.norm()` is 
 
 With a made-up hand throwing the drone thousands of times, it noticed every release within 100 ms, inside a 125 ms
 budget. But it also fired 30 times in 8,100 tries where the hand never let go, and 44 times too early in 14,400
-throws. That part of the test failed: FAIL in sim, with a PLACEHOLDER hand model
+throws. That part of the test failed: FAIL in IMU-model sim, where the detector is fed made-up readings and nothing
+flies, with a PLACEHOLDER hand model
 ([docs/EXPERIMENTS.md at 95795fa](https://github.com/murmur-dance/murmur/blob/95795fa4061b627b563ee2470ee826bf79ecac0e/docs/EXPERIMENTS.md?plain=1#L39)).
 The reason is in the code's own notes: it "cannot tell free fall from a hand that accelerates the drone downward at
 about 1 g: no accelerometer-magnitude test can"
@@ -129,9 +130,11 @@ hand, it made no false or early fires. That rests on the made-up hand turning th
 that pushes down without turning it still fools both
 ([docs/EXPERIMENTS.md at 95795fa](https://github.com/murmur-dance/murmur/blob/95795fa4061b627b563ee2470ee826bf79ecac0e/docs/EXPERIMENTS.md?plain=1#L40);
 [README.md](https://github.com/murmur-dance/murmur/blob/95795fa4061b627b563ee2470ee826bf79ecac0e/README.md?plain=1#L40-L42)).
-A third version, which copes with not knowing exactly how the drone's weight is spread out, now decides when to start the motors in the
-latest simulated throws
-([docs/EXPERIMENTS.md at 95795fa](https://github.com/murmur-dance/murmur/blob/95795fa4061b627b563ee2470ee826bf79ecac0e/docs/EXPERIMENTS.md?plain=1#L41-L42)).
+A third version, which copes with not knowing exactly how the drone's weight is spread out, decides when to start the
+motors in the throws that test the heading fix and the drone's unmeasured numbers. The newest throws, which test the
+position estimate, go back to fixed arm delays
+([docs/EXPERIMENTS.md at 95795fa](https://github.com/murmur-dance/murmur/blob/95795fa4061b627b563ee2470ee826bf79ecac0e/docs/EXPERIMENTS.md?plain=1#L41-L42), [L2284](https://github.com/murmur-dance/murmur/blob/95795fa4061b627b563ee2470ee826bf79ecac0e/docs/EXPERIMENTS.md?plain=1#L2284), [L2788](https://github.com/murmur-dance/murmur/blob/95795fa4061b627b563ee2470ee826bf79ecac0e/docs/EXPERIMENTS.md?plain=1#L2788),
+[L3276](https://github.com/murmur-dance/murmur/blob/95795fa4061b627b563ee2470ee826bf79ecac0e/docs/EXPERIMENTS.md?plain=1#L3276)).
 
 ## Turning upright
 
@@ -139,8 +142,9 @@ Once the motors start, the drone is flown by the same loops inside loops as a ho
 ([Holding still](@/learn/holding-still/index.md#loops-inside-loops)). Two things are different.
 
 A normal safety rule cuts the motors if the drone is flipped over, because a drone upside down in normal flight has
-crashed. A thrown drone is upside down on purpose. So from the moment it's let go until two seconds after the motors start,
-that rule is switched off, and the drone is left to turn itself over
+crashed. A thrown drone is upside down on purpose. So in the simulator, from the moment it's let go until two seconds after
+the motors start, that rule's limit is raised to 4.0 rad, more than any tilt can be (upside down is 3.14 rad), so it
+can't fire, and the drone is left to turn itself over
 ([crates/sim/src/lib.rs at 95795fa](https://github.com/murmur-dance/murmur/blob/95795fa4061b627b563ee2470ee826bf79ecac0e/crates/sim/src/lib.rs#L432);
 [BUILDLOG.md](https://github.com/murmur-dance/murmur/blob/95795fa4061b627b563ee2470ee826bf79ecac0e/BUILDLOG.md?plain=1#L45-L46)).
 
@@ -148,12 +152,12 @@ And the throw asks for everything at once. The very first simulated throws crash
 shares the push out among the four motors, "found only because the Monte Carlo drove the mixer to its limits; the
 hover tests never did"
 ([BUILDLOG.md at 95795fa](https://github.com/murmur-dance/murmur/blob/95795fa4061b627b563ee2470ee826bf79ecac0e/BUILDLOG.md?plain=1#L30-L32)).
-That is one reason murmur throws the drone three hundred times at a go.
 
 ## What the simulated throws can't say
 
 Every hand in these throws is made up. "Every hand parameter is a guess," says the record, and the results "say
-nothing about how often a real wind-up exceeds" the tilt the drone can cope with
+nothing about how often a real wind-up exceeds" 0.2 rad, the line on how wrong the drone's sense of which way is up
+may be at the moment it is let go ([L480-L482](https://github.com/murmur-dance/murmur/blob/95795fa4061b627b563ee2470ee826bf79ecac0e/docs/EXPERIMENTS.md?plain=1#L480-L482))
 ([docs/EXPERIMENTS.md at 95795fa](https://github.com/murmur-dance/murmur/blob/95795fa4061b627b563ee2470ee826bf79ecac0e/docs/EXPERIMENTS.md?plain=1#L543-L544)).
 The drone is a guess too, and the throw is sensitive to some of the guesses. In a test that changed one unmeasured
 number at a time and kept the firmware fixed, a motor that takes 100 ms or more to start from a stop broke the throw
