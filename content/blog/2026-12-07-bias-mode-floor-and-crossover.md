@@ -137,17 +137,18 @@ in [docs/EXPERIMENTS.md](https://github.com/murmur-dance/murmur/blob/95795fa4061
 | 0.005 rad/s, 1 s outage, hover | worst error, bias / tilt mode | 20.77 / 30.99 mm | 10c98a8 |
 | 0.005 rad/s, 2 s outage, hover | worst error, bias / tilt mode | 82.22 / 158.47 mm | 10c98a8 |
 | no bias, hover / circle | worst x-y bias error at 6 / 12 / 20 s | 1.651 / 1.234 / 0.849; 1.480 / 1.175 / 0.935 mrad/s | 10c98a8 |
-| no gyro noise | floor at 12 s, over the full one | 0.269 / 0.378 | 10c98a8 |
-| no accelerometer noise | floor at 12 s, over the full one | 0.975 / 0.968 | 10c98a8 |
-| no IMU or sweep noise (diagnostic) | rest at 12 s, over no-IMU-noise | 0.227 / 0.213 | bf2ed72 |
-| still drone, 20 s (S1) | bias error / tilt error, worst of the two headings | 0.000035 rad/s / 0.000598 rad, PASS | 10c98a8 |
+| no gyro noise, hover / circle | floor at 12 s, over the full one | 0.269 / 0.378 | 10c98a8 |
+| no accelerometer noise, hover / circle | floor at 12 s, over the full one | 0.975 / 0.968 | 10c98a8 |
+| no IMU or sweep noise (diagnostic), hover / circle | rest at 12 s, over no-IMU-noise | 0.227 / 0.213 | bf2ed72 |
+| still drone, 20 s, headings 2.5 and 1.6 rad (S1) | worst bias error; worst tilt error | 0.000035 rad/s; 0.000598 rad, PASS | 10c98a8 |
 
 ## What this does not show
 
 - Anything on hardware, or a real IMU. The floor scales with the gyro's noise and the sweep noise, and both are
   placeholders.
-- A bias that drifts with temperature or time. Every bias here is constant, and a drifting bias is exactly what tilt
-  mode can't follow at all.
+- A bias that drifts with temperature or time. Every bias here is constant. A drift is what a calibration on the table
+  can't remove, and following one is what bias mode is for. Tilt mode follows no gyro bias in flight, constant or not.
+  That isn't tested here.
 - Outages at other times than 12 s. The floor falls with flight time, so the crossover would move.
 - What the circle's steady 0.083 mrad/s is ([#67](https://github.com/murmur-dance/murmur/issues/67)).
 - Throws, accelerometer bias, heading as a state, or the 11-state filter's cost on the microcontroller.
