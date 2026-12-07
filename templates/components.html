@@ -31,8 +31,8 @@
 {#- codetabs: the same idea as plain-English pseudo-code and as the real Rust, in CSS-only tabs (radio inputs and
     labels; arrow keys switch tabs). Pseudo-code is selected by default. Without CSS both blocks show, each with its
     caption. `id` must be unique on the page; `rust_href` is the excerpt's file at a full murmur commit SHA
-    (https://github.com/murmur-dance/murmur/blob/<sha>/<path>#L<a>-L<b>), and the Rust tab ends with a link to it
-    labelled <path>@<sha7>. The body is two Markdown fenced blocks separated by a line that is exactly <!-- rust -->;
+    (https://github.com/murmur-dance/murmur/blob/<sha>/<path>#L<a>-L<b>), and the Rust tab is captioned with the crate the
+    path is in (crates/sim/... is murmur-sim) and ends with a link to it labelled <path>@<sha7>. The body is two Markdown fenced blocks separated by a line that is exactly <!-- rust -->;
     without exactly one such line the build fails. In a page:
     {% <codetabs id="gyro" rust_href="https://github.com/murmur-dance/murmur/blob/<sha>/crates/core/src/math.rs#L1-L9"> %}
     ```text
@@ -49,7 +49,7 @@
 {%- set loc = rust_href | split(pat="/blob/") | last -%}
 {%- set sha = loc | split(pat="/") | first -%}
 {%- set file = loc | split(pat="#") | first | replace(from=sha ~ "/", to="") -%}
-<div class="codetabs" role="group" aria-label="The same code as plain-English pseudo-code and as Rust"><input type="radio" name="ct-{{ id }}" id="ct-{{ id }}-plain" class="ct-in-plain" checked><label for="ct-{{ id }}-plain">Plain English</label><input type="radio" name="ct-{{ id }}" id="ct-{{ id }}-rust" class="ct-in-rust"><label for="ct-{{ id }}-rust">Rust (the real code)</label><div class="ct-panel ct-panel-plain"><p class="ct-cap">Plain English:</p>{{ parts | first | markdown | replace(from="\n", to="&#10;") | safe }}</div><div class="ct-panel ct-panel-rust"><p class="ct-cap">Rust, from murmur-core:</p>{{ parts | last | markdown | replace(from="\n", to="&#10;") | safe }}<p class="ct-src">From <a href="{{ rust_href }}">{{ file }}@{{ sha | truncate(length=7, end="") }}</a></p></div></div>
+<div class="codetabs" role="group" aria-label="The same code as plain-English pseudo-code and as Rust"><input type="radio" name="ct-{{ id }}" id="ct-{{ id }}-plain" class="ct-in-plain" checked><label for="ct-{{ id }}-plain">Plain English</label><input type="radio" name="ct-{{ id }}" id="ct-{{ id }}-rust" class="ct-in-rust"><label for="ct-{{ id }}-rust">Rust (the real code)</label><div class="ct-panel ct-panel-plain"><p class="ct-cap">Plain English:</p>{{ parts | first | markdown | replace(from="\n", to="&#10;") | safe }}</div><div class="ct-panel ct-panel-rust"><p class="ct-cap">Rust, from {% if file is starting_with(pat="crates/") %}murmur-{{ file | split(pat="/") | nth(n=1) }}{% else %}murmur{% endif %}:</p>{{ parts | last | markdown | replace(from="\n", to="&#10;") | safe }}<p class="ct-src">From <a href="{{ rust_href }}">{{ file }}@{{ sha | truncate(length=7, end="") }}</a></p></div></div>
 {% endcomponent codetabs %}
 
 {#- illustration: a scene picture, WebP, from the page's bundle (editorial/FIGURES.md, "Illustrations"). Scenes only;
