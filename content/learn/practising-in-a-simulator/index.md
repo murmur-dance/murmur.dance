@@ -2,7 +2,7 @@
 title = "Practising in a simulator"
 description = "How a simulator works out a flight one small step at a time, how it fakes the drone's senses, why murmur takes its help away one piece at a time, and what a simulator can't tell you."
 weight = 6
-updated = 2026-12-06
+updated = 2026-12-07
 +++
 
 Every result on this site so far came from a program, not a drone. That program is murmur's simulator: it pretends to
@@ -205,5 +205,5 @@ drone, and each number will take the place of a PLACEHOLDER, labelled as a stand
 measured ([docs/EXPERIMENTS.md at 919fc8c](https://github.com/murmur-dance/murmur/blob/919fc8ce0550dac621e6bb5971e1aaab1f9d3243/docs/EXPERIMENTS.md?plain=1#L2629-L2633)).
 That will be the page Measuring the real thing.
 
-The next page on this path, The throw, is still to come. Until then, the [glossary](@/learn/glossary.md) has this
-page's words in one place.
+The next page on this path, [The throw](@/learn/the-throw/index.md), is about what has to happen between letting go
+of the drone and its hovering. The [glossary](@/learn/glossary.md) has this page's words in one place.

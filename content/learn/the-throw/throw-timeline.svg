@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="diagram" viewBox="0 0 460 384" role="img" aria-labelledby="throwtl-t throwtl-d" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="17">
+<title id="throwtl-t">A throw, from the hand to hovering</title>
+<desc id="throwtl-d">Diagram drawn for the Learn page "The throw"; not data. Four boxes from top to bottom, joined by arrows, in the order a throw happens: in the hand, held and waiting to be let go; let go with the motors off, falling and noticing it was let go; motors on, spinning up and turning upright; caught, climbing back to its hover height. An orange bracket beside the second box, from the moment of letting go to the moment the motors start, is labelled the arm delay. The boxes are the same size; they are not drawn to a time scale.</desc>
+<rect x="16" y="16" width="320" height="64" rx="8" style="fill:var(--viz-surface,#fbfbf8);stroke:var(--viz-ink-2,#5f6368);stroke-width:1.5"/>
+<text x="30" y="42" style="fill:var(--viz-ink,#1b1d21);font-weight:600">In the hand</text>
+<text x="30" y="66" style="fill:var(--viz-ink-2,#5f6368);font-size:16px">held, waiting to be let go</text>
+<line x1="176" y1="80" x2="176" y2="100" style="stroke:var(--viz-ink-2,#5f6368);stroke-width:2"/><polygon points="176,112 170,99 182,99" style="fill:var(--viz-ink-2,#5f6368)"/>
+<rect x="16" y="112" width="320" height="64" rx="8" style="fill:var(--viz-surface,#fbfbf8);stroke:var(--viz-ink-2,#5f6368);stroke-width:1.5"/>
+<text x="30" y="138" style="fill:var(--viz-ink,#1b1d21);font-weight:600">Let go, motors off</text>
+<text x="30" y="162" style="fill:var(--viz-ink-2,#5f6368);font-size:16px">falling, and noticing it was let go</text>
+<line x1="176" y1="176" x2="176" y2="196" style="stroke:var(--viz-ink-2,#5f6368);stroke-width:2"/><polygon points="176,208 170,195 182,195" style="fill:var(--viz-ink-2,#5f6368)"/>
+<rect x="16" y="208" width="320" height="64" rx="8" style="fill:var(--viz-surface,#fbfbf8);stroke:var(--viz-ink-2,#5f6368);stroke-width:1.5"/>
+<text x="30" y="234" style="fill:var(--viz-ink,#1b1d21);font-weight:600">Motors on</text>
+<text x="30" y="258" style="fill:var(--viz-ink-2,#5f6368);font-size:16px">spinning up and turning upright</text>
+<line x1="176" y1="272" x2="176" y2="292" style="stroke:var(--viz-ink-2,#5f6368);stroke-width:2"/><polygon points="176,304 170,291 182,291" style="fill:var(--viz-ink-2,#5f6368)"/>
+<rect x="16" y="304" width="320" height="64" rx="8" style="fill:var(--viz-surface,#fbfbf8);stroke:var(--viz-ink-2,#5f6368);stroke-width:1.5"/>
+<text x="30" y="330" style="fill:var(--viz-ink,#1b1d21);font-weight:600">Caught</text>
+<text x="30" y="354" style="fill:var(--viz-ink-2,#5f6368);font-size:16px">climbing back to its hover height</text>
+<line x1="352" y1="112" x2="352" y2="208" style="stroke:var(--viz-s2,#f47230);stroke-width:2.5"/>
+<line x1="344" y1="112" x2="360" y2="112" style="stroke:var(--viz-s2,#f47230);stroke-width:2.5"/>
+<line x1="344" y1="208" x2="360" y2="208" style="stroke:var(--viz-s2,#f47230);stroke-width:2.5"/>
+<text x="368" y="156" style="fill:var(--viz-ink,#1b1d21);font-size:16px;font-weight:600">the arm</text>
+<text x="368" y="176" style="fill:var(--viz-ink,#1b1d21);font-size:16px;font-weight:600">delay</text>
+</svg>

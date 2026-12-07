@@ -2,7 +2,7 @@
 title = "Glossary"
 description = "Short, plain definitions of the words the Learn pages and the blog use, each pointing to the page that explains it."
 weight = 99
-updated = 2026-12-06
+updated = 2026-12-07
 [extra]
 reference = true
 +++
@@ -16,6 +16,7 @@ except gravity. At rest it reads 1 g pointing up; in free fall it reads about ze
 
 **Arm delay.** In the simulated throws, the time from the drone leaving the hand to its motors starting: the time to
 notice the throw, switch the motors on and spin them up.
+[The throw](@/learn/the-throw/index.md#every-millisecond-is-height)
 
 **Arming.** Switching the motors from safely off to ready to spin.
 
@@ -247,6 +248,10 @@ running it, so the result can't quietly move the goalposts.
 [Start here](@/learn/start-here/index.md#how-to-read-a-post)
 
 **Regression test.** A test kept after a bug is fixed, to make sure the same bug never comes back unnoticed.
+
+**Release detector.** The part of the program that decides the drone has been let go, from what its sensors feel,
+so the motors can start. murmur's first one waits for a tenth of a second of near-weightlessness.
+[The throw](@/learn/the-throw/index.md#knowing-you-ve-been-let-go)
 
 **RMS (root mean square).** A kind of average size of an error: square each error, average the squares, take the
 square root. Big errors count for more than in a plain average.
