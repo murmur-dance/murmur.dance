@@ -141,12 +141,13 @@ position estimate, go back to fixed arm delays
 Once the motors start, the drone is flown by the same loops inside loops as a hover
 ([Holding still](@/learn/holding-still/index.md#loops-inside-loops)). Two things are different.
 
-A normal safety rule cuts the motors if the drone is flipped over, because a drone upside down in normal flight has
-crashed. A thrown drone is upside down on purpose. So in the simulator, from the moment it's let go until two seconds after
-the motors start, that rule's limit is raised to 4.0 rad, more than any tilt can be (upside down is 3.14 rad), so it
-can't fire, and the drone is left to turn itself over
-([crates/sim/src/lib.rs at 95795fa](https://github.com/murmur-dance/murmur/blob/95795fa4061b627b563ee2470ee826bf79ecac0e/crates/sim/src/lib.rs#L432);
-[BUILDLOG.md](https://github.com/murmur-dance/murmur/blob/95795fa4061b627b563ee2470ee826bf79ecac0e/BUILDLOG.md?plain=1#L45-L46)).
+Normally, murmur's safety rules cut the motors if the drone is flipped over, because a drone upside down in normal
+flight has crashed, and make it land if it tips too far. A thrown drone is upside down on purpose. So from the moment
+it's let go until two seconds after the motors start, neither tilt rule applies, and the drone is left to turn itself
+over. The other safety checks still do: if commands stop arriving, the battery runs low or the drone leaves the space
+it's allowed in, it lands
+([crates/core/src/failsafe.rs at 13ff5da](https://github.com/murmur-dance/murmur/blob/13ff5daaaf87929f5e591a7cd8d5a1afc1019ad9/crates/core/src/failsafe.rs#L45-L59);
+[BUILDLOG.md at 95795fa](https://github.com/murmur-dance/murmur/blob/95795fa4061b627b563ee2470ee826bf79ecac0e/BUILDLOG.md?plain=1#L45-L46)).
 
 And the throw asks for everything at once. The very first simulated throws crashed the program, in the mixer that
 shares the push out among the four motors, "found only because the Monte Carlo drove the mixer to its limits; the
