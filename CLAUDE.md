@@ -17,7 +17,15 @@ the murmur repo; sim results stay labelled with their domain; reports are short.
   `data/before-you-read.toml`; change it in its own PR, never in a post PR.
 - Served at https://murmur.dance (Pages custom domain set via the Pages API/settings, not a CNAME file: Actions
   deploys ignore one). DNS is Scott's, at Porkbun.
-- Third-party code: Zola is pinned by version and sha256 in CI; no themes or JS dependencies.
+- Third-party code: Zola is pinned by version and sha256 in CI; no themes.
+- JavaScript and WebAssembly (`editorial/SIMS.md`): first-party only, and only on pages that carry a live sim. No
+  npm, no bundler, no third-party code, no CDN. Every other page stays JavaScript-free: the script tag comes only from
+  the `sim` component. Every sim sits next to its static equivalent (a figure, a table or text), which is what a reader
+  without WebGPU or JavaScript gets, plus one line saying why. A sim starts only when the reader presses Start, pauses
+  off screen and honours prefers-reduced-motion. It runs a murmur-sim module pinned to a murmur commit (murmur's CI
+  artifact, never a local build; `static/sim/manifest.json`) and is labelled from the module's `sim_info`: "a live run
+  of murmur-sim @ <sha7> in your browser, not a result of record". `scripts/check-sim.mjs` and
+  `scripts/test-sim.mjs` check this in CI.
 - Status lives on GitHub: issues with type:/priority:/area: labels on board murmur-dance/projects/1, milestones set by
   Scott. Work goes on a branch with a PR; Scott merges.
 - Scratch in `~/.xtmp`, never in the tree.

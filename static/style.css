@@ -89,3 +89,42 @@ details.math td { background: var(--bg); }
 figure.illus { margin: 1.5rem 0; }
 figure.illus img { display: block; max-width: 100%; height: auto; margin: 0 auto; border-radius: 6px; }
 figure.illus figcaption { color: var(--muted); font-size: 0.88rem; margin-top: 0.4rem; }
+/* Live sims (editorial/SIMS.md): the block the sim component renders. The live panel is hidden until the script has
+   WebGPU and the pinned module; the static equivalent beside it is always there. Colours only through variables. */
+.sim { margin: 1.2rem 0 1.6rem; }
+.sim-why { margin: 0.6rem 0; padding: 0.1rem 0 0.1rem 0.75rem; border-left: 3px solid var(--rule); color: var(--muted);
+  font-size: 0.9rem; }
+.sim-panel { margin: 0; padding: 0.75rem; border: 1px solid var(--rule); border-radius: 6px; }
+.sim-views { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+.sim-view { display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: 4px; background: var(--bg); }
+.sim-plot { display: block; width: 100%; height: 13rem; font-family: inherit; }
+@media (min-width: 46rem) {
+  .sim-views { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .sim-view { aspect-ratio: auto; height: 19rem; }
+  .sim-plot { height: 19rem; }
+}
+.sim-readout { margin: 0.5rem 0 0.7rem; color: var(--muted); font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+.sim-flag { margin-left: 0.4rem; padding: 0 0.4rem; border: 1px solid var(--rule); border-radius: 3px; color: var(--fg);
+  font-size: 0.8rem; }
+.sim-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; margin: 0 0 0.55rem; }
+.sim-presets > span { color: var(--muted); font-size: 0.9rem; }
+.sim button { padding: 0.3rem 0.75rem; border: 1px solid var(--rule); border-radius: 4px; background: var(--code);
+  color: var(--fg); font: inherit; font-size: 0.9rem; cursor: pointer; }
+.sim button:hover { border-color: var(--link); }
+.sim button:focus-visible, .sim input:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.sim button.sim-primary { min-width: 5.5rem; border-color: var(--link); background: var(--link); color: var(--bg);
+  font-weight: 600; }
+.sim-presets button[aria-pressed="true"] { border-color: var(--link); box-shadow: inset 0 0 0 1px var(--link);
+  font-weight: 600; }
+.sim-sliders { display: grid; gap: 0.35rem; margin-top: 0.2rem; }
+.sim-slider { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr) 3rem; align-items: center; gap: 0.6rem;
+  font-size: 0.92rem; }
+.sim-slider input { width: 100%; margin: 0; accent-color: var(--link); }
+.sim-slider output { text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 30rem) {
+  .sim-panel { padding: 0.5rem; }
+  .sim-slider { grid-template-columns: minmax(0, 1fr) 3rem; row-gap: 0.1rem; }
+  .sim-slider > span { grid-column: 1 / -1; }
+}
+.sim-panel figcaption { margin-top: 0.6rem; color: var(--muted); font-size: 0.85rem; }
+.sim-label { display: block; color: var(--fg); font-weight: 600; }

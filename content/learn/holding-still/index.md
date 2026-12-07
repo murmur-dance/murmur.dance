@@ -2,7 +2,7 @@
 title = "Holding still"
 description = "Feedback control: how the drone measures how far it is from where it should be and pushes back, what too little or too much correction does, and how murmur nests four of these loops inside each other."
 weight = 5
-updated = 2026-12-05
+updated = 2026-12-06
 +++
 
 Telling a drone to hover in one spot isn't enough. Nothing in it wants to stay there: the motors are never quite
@@ -48,6 +48,20 @@ drone is too low, it asks for 8.0 m/s² more upward acceleration, on top of what
 ([control.rs at 8654078](https://github.com/murmur-dance/murmur/blob/8654078078f6092700a247d06d616796899cf2b2/crates/core/src/control.rs#L38-L55)). These are murmur's default gains; the airframe they fly in the simulator is a
 PLACEHOLDER, and the experiment record says not to trust any gain until a real frame has been weighed and measured
 ([docs/EXPERIMENTS.md at 8654078](https://github.com/murmur-dance/murmur/blob/8654078078f6092700a247d06d616796899cf2b2/docs/EXPERIMENTS.md?plain=1#L48-L52)).
+
+### Try it
+
+Here is murmur's own simulator running in your browser
+([crates/wasm at 1cd3fcc](https://github.com/murmur-dance/murmur/blob/1cd3fccbf150ef1a674f14f5d64ede01c8bd2b74/crates/wasm/README.md)):
+its hover, with the height gains on sliders. Press Start and the drone takes off to its target; then press Move the
+target and watch the trace. Try the presets. Start from too strong, where a big P swings the line past the dashed
+target, and drag D ([the next section](@/learn/holding-still/index.md#damping-watch-how-fast-the-error-changes-d))
+up: with a big P, more D calms it. At murmur's own gains the move already swings a little past, and there more D
+doesn't help, because I is still adding up inside the last 0.3 m.
+I is the running total from [further down](@/learn/holding-still/index.md#a-steady-push-add-up-the-error-i); the too
+weak preset turns it off.
+
+{{ <sim id="hover-gains" scenario="hover" fallback="The diagram above shows the same three cases, drawn by hand." /> }}
 
 ## Damping: watch how fast the error changes (D)
 

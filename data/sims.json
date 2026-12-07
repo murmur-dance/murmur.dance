@@ -1,0 +1,23 @@
+{
+  "about": "Live sims (editorial/SIMS.md). Each key is a sim id: the sim component renders its controls from here, its page code is static/sim/<id>.js, and scripts/check-sim.mjs and scripts/test-sim.mjs check it. Slider keys are murmur-sim ABI key names; each range must sit inside what the ABI accepts. A preset is murmur's defaults (read from the module at run time) with the values it lists changed.",
+  "hover-gains": {
+    "scenario": "hover",
+    "title": "Live run: the height gains on murmur's hover",
+    "view_label": "The simulated drone, seen from the front right, with its target height drawn as a dashed ring and its recent path as a line. The drone is drawn four times its size.",
+    "plot_label": "The drone's height against time, with the target height dashed.",
+    "plot": { "axis": "height", "series": "drone's height", "target": "target", "unit": "m" },
+    "move": { "key": "setpoint_z", "low": 1.0, "high": 1.5,
+      "up": "Move the target up 0.5 m", "down": "Move the target down 0.5 m" },
+    "sliders": [
+      { "key": "kp_z", "label": "P, height", "min": 0, "max": 100, "step": 0.5 },
+      { "key": "kd_z", "label": "D, height", "min": 0, "max": 20, "step": 0.1 },
+      { "key": "ki_z", "label": "I, height", "min": 0, "max": 10, "step": 0.1 }
+    ],
+    "presets": [
+      { "name": "too weak", "set": { "kp_z": 1, "ki_z": 0 } },
+      { "name": "about right", "set": {} },
+      { "name": "too strong", "set": { "kp_z": 60 } }
+    ],
+    "caption": "E1-sim's hover (scenario 1): ideal-state sim, PLACEHOLDER airframe and gyro noise: the rate loop gets a simulated, noisy gyro, and everything else is handed the truth. About right is murmur's own gains; too weak is a small P with no I; too strong is a big P. Only the height gains change here, and the drone is drawn four times its size."
+  }
+}
