@@ -2,7 +2,7 @@
 title = "Glossary"
 description = "Short, plain definitions of the words the Learn pages and the blog use, each pointing to the page that explains it."
 weight = 99
-updated = 2026-12-05
+updated = 2026-12-06
 [extra]
 reference = true
 +++
@@ -86,6 +86,11 @@ bias is added up over time.
 **Error.** In a controller, the difference between where something should be and where it is: setpoint minus
 measured.
 [Holding still](@/learn/holding-still/index.md#measure-compare-correct)
+
+**Estimated-state sim.** A domain label: a simulation in which the drone works out its position, speed and attitude
+for itself, from simulated sensors. When the controller flies on those estimates, nothing true is handed to it; a
+result that measures only the estimate, while the controller flies on the true position, says so.
+[Practising in a simulator](@/learn/practising-in-a-simulator/index.md#taking-the-help-away)
 
 **Estimator.** The part of a program that keeps a running best guess of something it can't measure directly, such as
 the drone's attitude, from sensors that each get it partly wrong.
@@ -252,12 +257,16 @@ square root. Big errors count for more than in a plain average.
 give up.
 [How a quadcopter flies](@/learn/how-a-quadcopter-flies/index.md#the-mixer-four-motors-from-three-wishes)
 
+**Seed.** The starting number for a simulator's random numbers. The same seed gives the same "random" numbers, so a
+run can be repeated exactly.
+[Practising in a simulator](@/learn/practising-in-a-simulator/index.md#made-up-senses)
+
 **Setpoint.** The target a controller is told to reach, such as a height of 1 m.
 [Holding still](@/learn/holding-still/index.md#measure-compare-correct)
 
 **Simulator (sim).** A program that pretends to be the drone and the room, using the laws of motion, and runs the same
 control code that will fly the real drone.
-[Start here](@/learn/start-here/index.md#why-everything-so-far-is-in-a-simulator)
+[Practising in a simulator](@/learn/practising-in-a-simulator/index.md)
 
 **Swarm.** Many drones flying together and coordinating with each other.
 
@@ -274,6 +283,10 @@ the motors start: use it only when it passes the gate and also agrees with the e
 **Tilt.** How far the drone is tipped from level, in any direction.
 [How a quadcopter flies](@/learn/how-a-quadcopter-flies/index.md#leaning-to-move)
 
+**Time step.** How much time a simulator moves the world forward at once. murmur's is 1 ms, a thousand steps for
+each second of flight.
+[Practising in a simulator](@/learn/practising-in-a-simulator/index.md#one-small-step-at-a-time)
+
 **Time-of-flight ranging.** Measuring a distance by timing how long a pulse of light takes to bounce back. On a
 small drone, usually its height above the floor.
 
@@ -281,6 +294,10 @@ small drone, usually its height above the floor.
 [How a quadcopter flies](@/learn/how-a-quadcopter-flies/index.md#four-propellers-two-spinning-each-way)
 
 **UWB (ultra-wideband) ranging.** Measuring the distance between two radios by timing the signals between them.
+
+**WebAssembly (wasm).** A kind of program web browsers can run. murmur's simulator is built as one for the live
+sims on the Learn pages.
+[Practising in a simulator](@/learn/practising-in-a-simulator/index.md#the-same-code-in-three-places)
 
 **Weight.** Gravity's pull on the drone: its mass times g.
 [How a quadcopter flies](@/learn/how-a-quadcopter-flies/index.md#up-thrust-against-weight)

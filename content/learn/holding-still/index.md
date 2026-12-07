@@ -280,5 +280,5 @@ position and attitude, it held a hover to 0.2 mm RMS (E1-sim) and caught 97.7% o
 delay (E9-sim), both PASS in sim, ideal-state sim ([docs/EXPERIMENTS.md at 8654078](https://github.com/murmur-dance/murmur/blob/8654078078f6092700a247d06d616796899cf2b2/docs/EXPERIMENTS.md?plain=1#L9) and [L22](https://github.com/murmur-dance/murmur/blob/8654078078f6092700a247d06d616796899cf2b2/docs/EXPERIMENTS.md?plain=1#L22); the
 [first results post](/blog/first-hover-and-first-throws/)).
 
-The next page on this path, Practising in a simulator, is still to come: it is about the program all of these numbers
-come from. Until then, the [glossary](@/learn/glossary.md) has this page's words in one place.
+The next page on this path, [Practising in a simulator](@/learn/practising-in-a-simulator/index.md), is about the program all of these numbers come
+from. The [glossary](@/learn/glossary.md) has this page's words in one place.
