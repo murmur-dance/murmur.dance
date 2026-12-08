@@ -98,7 +98,8 @@ the drone's attitude, from sensors that each get it partly wrong.
 [Which way is up](@/learn/which-way-is-up/index.md#counting-steps-and-peeking)
 
 **Failsafe.** A rule that cuts or lands the motors when something is clearly wrong, for example when the drone is
-flipped over. In a throw, the flipped-over rule has to wait, or it would stop every upside-down launch.
+flipped over. In a throw, the tilt rules wait until 2 s after the motors start, or they would stop every upside-down launch.
+[The throw](@/learn/the-throw/index.md#turning-upright)
 
 **Feedback loop (feedback control).** Measure, compare with the setpoint, correct, and measure again: a loop that keeps
 correcting using the result of its last correction.

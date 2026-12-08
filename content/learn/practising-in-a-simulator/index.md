@@ -165,8 +165,8 @@ the shaking the motors pass to the sensors
 ([docs/EXPERIMENTS.md at 919fc8c](https://github.com/murmur-dance/murmur/blob/919fc8ce0550dac621e6bb5971e1aaab1f9d3243/docs/EXPERIMENTS.md?plain=1#L81-L82)),
 and Lighthouse light bouncing off walls or blocked by the drone's own frame
 ([L1429](https://github.com/murmur-dance/murmur/blob/919fc8ce0550dac621e6bb5971e1aaab1f9d3243/docs/EXPERIMENTS.md?plain=1#L1429)).
-Its battery never runs low
-([crates/sim/src/lib.rs at 919fc8c](https://github.com/murmur-dance/murmur/blob/919fc8ce0550dac621e6bb5971e1aaab1f9d3243/crates/sim/src/lib.rs#L435)).
+Its battery never runs low by itself: a low battery happens only when a test or an experiment switches one on, to
+check that the drone lands ([crates/sim/src/guard.rs at 13ff5da](https://github.com/murmur-dance/murmur/blob/13ff5daaaf87929f5e591a7cd8d5a1afc1019ad9/crates/sim/src/guard.rs#L1-L21)).
 And a gain that works on the drone on paper works on that drone: if the real one is heavier, it was tuned for a
 different drone.
 
