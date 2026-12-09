@@ -27,8 +27,9 @@ should hover.
   source="Diagram drawn for this page; not data." /> }}
 
 murmur's simulated throws release the drone 2.0 m up, turned at random, spinning at up to 8 rad/s and moving at up to
-3 m/s, and ask it to hover at 1.5 m. A throw succeeds if the drone never touches the floor and ends up within 10 cm of
-where it should be, on average, over its last 2 seconds
+3 m/s, and ask it to hover at 1.5 m. A throw succeeds if the drone never touches the floor and, over its last 2 seconds,
+stays close to where it should be: its root-mean-square distance, an average that counts big misses more
+([glossary](@/learn/glossary.md)), is under 10 cm
 ([docs/EXPERIMENTS.md at 95795fa](https://github.com/murmur-dance/murmur/blob/95795fa4061b627b563ee2470ee826bf79ecac0e/docs/EXPERIMENTS.md?plain=1#L24)
 and [L65-L69](https://github.com/murmur-dance/murmur/blob/95795fa4061b627b563ee2470ee826bf79ecac0e/docs/EXPERIMENTS.md?plain=1#L65-L69)).
 

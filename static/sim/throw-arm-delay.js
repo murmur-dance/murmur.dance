@@ -75,10 +75,10 @@ async function mount(el) {
   const VERDICT = {
     touched: 'touched the floor, so it is not recovered: E9-sim counts coming within 5 cm of the floor as a crash. ' +
       'The simulator lets it fly on.',
-    recovered: 'recovered. It never touched the floor, and over the last 2 s it stayed within 10 cm of the hover ' +
-      'point, on average.',
-    unsettled: 'not recovered. It never touched the floor, but over the last 2 s it was 10 cm or more from the hover ' +
-      'point, on average.',
+    recovered: 'recovered. It never touched the floor, and over the last 2 s its root-mean-square distance from the ' +
+      'hover point (an average that counts big misses more) was under 10 cm.',
+    unsettled: 'not recovered. It never touched the floor, but over the last 2 s its root-mean-square distance from ' +
+      'the hover point was 10 cm or more.',
   };
   function say(text, fresh = false) {
     status.textContent = text;

@@ -37,6 +37,6 @@
       { "name": "150 ms", "set": { "arm_delay": 0.15 } },
       { "name": "300 ms", "set": { "arm_delay": 0.3 } }
     ],
-    "caption": "E9-sim's throw (scenario 2): ideal-state sim, PLACEHOLDER airframe and gyro noise: the rate loop gets a simulated, noisy gyro, and everything else is handed the truth. Each run is one of E9-sim's 300 throws, flown for 8 s, with the motors off for the arm delay, which is a timer here, not a release detector. The presets are three of the delays E9-sim flew; 150 ms is murmur-sim's default. The outcome is E9-sim's rule: recovered if the drone never comes within 5 cm of the floor, and over the last 2 s stays within 10 cm of the hover point, on average. The drone is drawn four times its size."
+    "caption": "E9-sim's throw (scenario 2): ideal-state sim, PLACEHOLDER airframe and gyro noise: the rate loop gets a simulated, noisy gyro, and everything else is handed the truth. Each run is one of E9-sim's 300 throws, flown for 8 s, with the motors off for the arm delay, which is a timer here, not a release detector. The presets are three of the delays E9-sim flew; 150 ms is murmur-sim's default. The outcome is E9-sim's rule: recovered if the drone never comes within 5 cm of the floor, and over the last 2 s its root-mean-square distance from the hover point (an average that counts big misses more) is under 10 cm. Between the presets, the slider flies delays the record did not. The drone is drawn four times its size."
   }
 }
