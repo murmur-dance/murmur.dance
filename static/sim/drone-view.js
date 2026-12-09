@@ -1,6 +1,7 @@
 // The WebGPU view of a live run (editorial/SIMS.md): a floor grid, the drone (body, four arms, four rotor discs whose
 // blades spin and whose tint follows each motor's push), the setpoint as a dashed ring with a guide to the floor, a
-// short trail and a shadow, from a fixed three-quarter camera. It draws what the state row says and nothing else.
+// short trail and a shadow, from a fixed three-quarter camera. It draws what the state row says and nothing else. A
+// sim whose drone goes further than a hover's (the throw) may stand the camera further back and widen the floor.
 //
 // Every vertex is built on the CPU each frame in world coordinates (a few thousand floats), so the GPU side is one
 // tiny shader and four pipelines that differ only in topology, depth and blending. The matrix helpers are adapted
@@ -38,12 +39,16 @@ const PUSH_FULL = 0.3;
 const MOTORS = [[1, -1], [1, 1], [-1, 1], [-1, -1]];
 const SPIN = [1, -1, 1, -1];
 
-const CAMERA = { target: [0, 0, 1], azimuth: -0.72, elevation: 0.35, distance: 3.6, fov: 0.7 };
-const FLOOR = 1; // m, half-width of the floor
+/** The hover's camera: looking at `target` from `distance` m, `azimuth` and `elevation` rad; `fov` vertical, rad. */
+export const CAMERA = { target: [0, 0, 1], azimuth: -0.72, elevation: 0.35, distance: 3.6, fov: 0.7 };
+const FLOOR = 1; // m, half-width of the floor (default)
 const GRID = 0.5; // m between grid lines
 
 export class DroneView {
-  constructor(canvas, device, format) {
+  /** @param opts.camera any of CAMERA's fields to change; opts.floor the floor's half-width, m */
+  constructor(canvas, device, format, { camera = {}, floor = FLOOR } = {}) {
+    this.camera = { ...CAMERA, ...camera };
+    this.floor = floor;
     this.canvas = canvas;
     this.device = device;
     this.format = format;
@@ -136,14 +141,15 @@ export class DroneView {
     const sp = [row[22], row[23], row[24]];
 
     // Floor, grid, shadow.
-    back.quad([-FLOOR, -FLOOR, 0], [FLOOR, -FLOOR, 0], [FLOOR, FLOOR, 0], [-FLOOR, FLOOR, 0], c.floor);
+    const F = this.floor;
+    back.quad([-F, -F, 0], [F, -F, 0], [F, F, 0], [-F, F, 0], c.floor);
     const sh = c.shadowAlpha / (1 + 1.5 * Math.max(p[2], 0));
     back.disc([p[0], p[1], 0], [0, 0, 1], 0.045 * DRAW_SCALE * (1 + 0.3 * p[2]), 28, [...c.shadow, sh]);
     const nBack = back.n;
     const grid = new Mesh(this.data, nBack);
-    for (let g = -FLOOR; g <= FLOOR + 1e-6; g += GRID) {
-      grid.v([g, -FLOOR, 0], c.grid); grid.v([g, FLOOR, 0], c.grid);
-      grid.v([-FLOOR, g, 0], c.grid); grid.v([FLOOR, g, 0], c.grid);
+    for (let g = -F; g <= F + 1e-6; g += GRID) {
+      grid.v([g, -F, 0], c.grid); grid.v([g, F, 0], c.grid);
+      grid.v([-F, g, 0], c.grid); grid.v([F, g, 0], c.grid);
     }
     const nGrid = grid.n;
 
@@ -200,7 +206,7 @@ export class DroneView {
       glass.rim(center, up, ROTOR_R * S * 0.93, ROTOR_R * S, 32, [...c.disc, 0.9]);
     }
     // Nudged towards the camera, so it lies over the setpoint's guide where the two share the vertical.
-    const toEye = scale(norm(sub(eye, CAMERA.target)), 0.03);
+    const toEye = scale(norm(sub(eye, this.camera.target)), 0.03);
     for (let k = 1; k < trail.length; k++) {
       const f0 = (k - 1) / trail.length, f1 = k / trail.length;
       glass.ribbon(add(trail[k - 1], toEye), add(trail[k], toEye), 0.022, eye, [...c.trail, 0.9 * f0],
@@ -231,7 +237,7 @@ export class DroneView {
   }
 
   eye() {
-    const { target: t, azimuth: az, elevation: el, distance: d } = CAMERA;
+    const { target: t, azimuth: az, elevation: el, distance: d } = this.camera;
     return [t[0] + d * Math.cos(el) * Math.cos(az), t[1] + d * Math.cos(el) * Math.sin(az), t[2] + d * Math.sin(el)];
   }
 
@@ -239,8 +245,9 @@ export class DroneView {
     const [w, h] = this.size;
     // A narrow canvas (a phone) keeps the same width of scene by widening the vertical field of view.
     const aspect = w / h;
-    const fov = aspect < 1.1 ? 2 * Math.atan(Math.tan(CAMERA.fov / 2) * 1.1 / aspect) : CAMERA.fov;
-    return mul4(perspective(fov, aspect, 0.1, 30), lookAt(this.eye(), CAMERA.target, [0, 0, 1]));
+    const cam = this.camera;
+    const fov = aspect < 1.1 ? 2 * Math.atan(Math.tan(cam.fov / 2) * 1.1 / aspect) : cam.fov;
+    return mul4(perspective(fov, aspect, 0.1, 30), lookAt(this.eye(), cam.target, [0, 0, 1]));
   }
 
   destroy() {

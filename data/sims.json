@@ -1,5 +1,5 @@
 {
-  "about": "Live sims (editorial/SIMS.md). Each key is a sim id: the sim component renders its controls from here, its page code is static/sim/<id>.js, and scripts/check-sim.mjs and scripts/test-sim.mjs check it. Slider keys are murmur-sim ABI key names; each range must sit inside what the ABI accepts. A preset is murmur's defaults (read from the module at run time) with the values it lists changed.",
+  "about": "Live sims (editorial/SIMS.md). Each key is a sim id: the sim component renders its controls from here, its page code is static/sim/<id>.js, and scripts/check-sim.mjs and scripts/test-sim.mjs check it. Slider keys are murmur-sim ABI key names; each range must sit inside what the ABI accepts, and a key that is fixed once the run has stepped (1-9) needs \"restart\": true, because changing it starts a new run. A preset is murmur's defaults (read from the module at run time) with the values it lists changed.",
   "hover-gains": {
     "scenario": "hover",
     "title": "Live run: the height gains on murmur's hover",
@@ -19,5 +19,24 @@
       { "name": "too strong", "set": { "kp_z": 60 } }
     ],
     "caption": "E1-sim's hover (scenario 1): ideal-state sim, PLACEHOLDER airframe and gyro noise: the rate loop gets a simulated, noisy gyro, and everything else is handed the truth. About right is murmur's own gains; too weak is a small P with no I; too strong is a big P. Only the height gains change here, and the drone is drawn four times its size."
+  },
+  "throw-arm-delay": {
+    "scenario": "throw",
+    "title": "Live run: the arm delay on murmur's throw",
+    "view_label": "The simulated drone, seen from the front right, let go with its motors off, with its hover point drawn as a dashed ring and its recent path as a line. The drone is drawn four times its size.",
+    "plot_label": "The drone's height against time through the throw, with the hover height dashed, the floor at the bottom and a dashed upright line where the motors start.",
+    "plot": { "axis": "height", "series": "drone's height", "target": "hover height", "unit": "m",
+      "floor": "floor", "mark": "motors on" },
+    "next": { "key": "throw_index", "count": 300, "label": "Next throw" },
+    "sliders": [
+      { "key": "arm_delay", "label": "Arm delay, ms", "min": 0.05, "max": 0.3, "step": 0.01, "restart": true,
+        "show_scale": 1000 }
+    ],
+    "presets": [
+      { "name": "50 ms", "set": { "arm_delay": 0.05 } },
+      { "name": "150 ms", "set": { "arm_delay": 0.15 } },
+      { "name": "300 ms", "set": { "arm_delay": 0.3 } }
+    ],
+    "caption": "E9-sim's throw (scenario 2): ideal-state sim, PLACEHOLDER airframe and gyro noise: the rate loop gets a simulated, noisy gyro, and everything else is handed the truth. Each run is one of E9-sim's 300 throws, flown for 8 s, with the motors off for the arm delay, which is a timer here, not a release detector. The presets are three of the delays E9-sim flew; 150 ms is murmur-sim's default. The outcome is E9-sim's rule: recovered if the drone never comes within 5 cm of the floor, and over the last 2 s stays within 10 cm of the hover point, on average. The drone is drawn four times its size."
   }
 }

@@ -10,8 +10,9 @@
 //   size and sha256, instantiates with no imports, and reports the ABI version the JS speaks (static/sim/murmur-sim.js)
 //   and the manifest records;
 // - its sim_info names the manifest's commit, a clean tree and that ABI, and ends with the label the page shows.
-// The sims (data/sims.json): each has static/sim/<id>.js, a known scenario, sliders on known live keys with ranges
-// inside what the ABI accepts, and presets that set only slider keys, to values in range.
+// The sims (data/sims.json): each has static/sim/<id>.js, a known scenario, sliders on known keys with ranges inside
+// what the ABI accepts (a key fixed once the run has stepped only as a restart slider), presets that set only slider
+// keys, to values in range, and a next button on a restart key whose count the ABI accepts.
 // The page code (static/sim/*.js): imports only relative ./*.js files, so nothing third-party or remote is loaded.
 // The built site: a page has a <script> only if it carries a sim block, and every script is a module from /sim/ on
 // the site's own base_url.
@@ -77,7 +78,9 @@ for (const [id, s] of Object.entries(sims)) {
   for (const k of s.sliders ?? []) {
     const a = accepted(k.key);
     if (!a) { problems.push(`slider ${k.key}: not an ABI key`); continue; }
-    if (KEYS[k.key] < 10) problems.push(`slider ${k.key}: fixed after the first step, so it can't be live`);
+    if (KEYS[k.key] < 10 && k.restart !== true) problems.push(`slider ${k.key}: fixed after the first step, so it can't be live (a restart slider says "restart": true)`);
+    if (KEYS[k.key] >= 10 && k.restart !== undefined) problems.push(`slider ${k.key}: a live key, so not a restart slider`);
+    if (k.show_scale !== undefined && !(k.show_scale > 0)) problems.push(`slider ${k.key}: show_scale ${k.show_scale}`);
     if (!(k.min >= a.min && k.max <= a.max && k.min < k.max)) problems.push(`slider ${k.key}: ${k.min}-${k.max} outside the ABI's ${a.min}-${a.max}`);
     if (!(k.step > 0)) problems.push(`slider ${k.key}: step ${k.step}`);
     for (const f of ['label']) if (!k[f]) problems.push(`slider ${k.key}: no ${f}`);
@@ -91,6 +94,17 @@ for (const [id, s] of Object.entries(sims)) {
     }
   }
   if (s.move && !accepted(s.move.key)) problems.push(`move key ${s.move.key}: not an ABI key`);
+  if (s.next) {
+    const a = accepted(s.next.key);
+    if (!a) problems.push(`next key ${s.next.key}: not an ABI key`);
+    else {
+      if (KEYS[s.next.key] >= 10) problems.push(`next key ${s.next.key}: a live key; next starts a new run`);
+      if (!(Number.isInteger(s.next.count) && s.next.count >= 2 && a.min === 0 && s.next.count - 1 <= a.max && a.integer)) {
+        problems.push(`next: count ${s.next.count} is not 0 to count - 1 of the ABI's ${a.min}-${a.max} integers`);
+      }
+    }
+    if (!s.next.label) problems.push('next: no label');
+  }
   for (const f of ['title', 'view_label', 'plot_label', 'caption']) if (!s[f]) problems.push(`no ${f}`);
   if (problems.length) for (const p of problems) bad(`data/sims.json ${id}: ${p}`); else ok(`data/sims.json ${id}`);
 }

@@ -3,8 +3,8 @@
 A live sim is a run of murmur's own simulator in the reader's browser: murmur-sim, compiled to WebAssembly by
 murmur's CI (`crates/wasm` in murmur), stepped by a little first-party JavaScript and drawn with WebGPU. There is no
 JavaScript physics. A live run is not a result of record: the results of record are the registered runs in murmur's
-`docs/EXPERIMENTS.md`. The first sim is on Learn, "Holding still" (murmur.dance#37). `scripts/check-sim.mjs` and
-`scripts/test-sim.mjs` enforce the parts marked (checked).
+`docs/EXPERIMENTS.md`. The first sim is on Learn, "Holding still" (murmur.dance#37); the second, "throw-arm-delay", is
+on "The throw". `scripts/check-sim.mjs` and `scripts/test-sim.mjs` enforce the parts marked (checked).
 
 ## The rules (Scott, 2026-12-05)
 
@@ -30,10 +30,11 @@ JavaScript physics. A live run is not a result of record: the results of record 
 | `static/sim/murmur-sim.js` | loader and ABI: fetch, sha256 check, instantiate with no imports, `sim_abi_version`, `sim_info`, keys, state row |
 | `static/sim/stepper.js` | real time: 1,000 sim steps per simulated second, in chunks of 10 (one position update), capped per frame |
 | `static/sim/embed.js` | page plumbing: the fallback line, the WebGPU device, the label, the site's colours, reduced motion, off-screen pause |
-| `static/sim/drone-view.js` | the WebGPU view: floor grid, drone, rotor discs, setpoint ring, trail, fixed three-quarter camera |
-| `static/sim/trace-plot.js` | the live trace, canvas 2D, in the marks of `FIGURES.md` |
-| `static/sim/<id>.js` | one sim's page code (`hover-gains.js`) |
-| `data/sims.json` | each sim's controls: sliders (ABI key names and ranges), presets, the move button, labels and caption |
+| `static/sim/drone-view.js` | the WebGPU view: floor grid, drone, rotor discs, setpoint ring, trail, fixed three-quarter camera (a sim may stand it further back) |
+| `static/sim/trace-plot.js` | the live trace, canvas 2D, in the marks of `FIGURES.md`, with optional labelled moments (when the motors start) |
+| `static/sim/<id>.js` | one sim's page code (`hover-gains.js`, `throw-arm-delay.js`) |
+| `static/sim/throw-run.js` | a throw as the page flies it, and its outcome by E9-sim's rule, scored on the record's samples; no DOM, so the tests run it |
+| `data/sims.json` | each sim's controls: sliders (ABI key names and ranges), presets, the move or next button, labels and caption |
 | `templates/components.html` | the `sim` component |
 | `scripts/check-sim.mjs`, `scripts/test-sim.mjs` | the checks, run in CI by `.github/workflows/site.yml` |
 
@@ -58,18 +59,23 @@ The build fails on an unknown id, a mismatched scenario or an empty fallback. A 
 literal `{{` in a page still needs `{% raw %}`.
 
 An entry in `data/sims.json` has `scenario`; `title`, `view_label` and `plot_label` (the accessible names of the block
-and its two canvases); `plot` (axis name, series and target labels, unit); `move` (the key the button changes, its two
-values and both labels); `sliders` (ABI key, label, min, max, step); `presets`; and `caption`. Each slider is a live
-key (10 and up) and its range sits inside what the ABI accepts (checked). A preset is murmur's defaults, read from the
-module at run time, with the keys it lists changed, so "about right" is `{}` and never goes stale (checked: presets set
-only slider keys, in range). Every control a preset changes is a slider the reader can see.
+and its two canvases); `plot` (axis name, series and target labels, unit, and optionally `floor`, the zero line's name,
+and `mark`, the label of a moment drawn on the trace); `move` (the key the button changes, its two values and both
+labels) or `next` (a key the button steps through 0 to `count` - 1, and its label); `sliders` (ABI key, label, min,
+max, step, and optionally `show_scale`, shown times this); `presets`; and `caption`. Each slider is a live key (10 and
+up), or a key that is fixed once the run has stepped (1-9) with `"restart": true`, and its range sits inside what the
+ABI accepts (checked). Changing a restart key, or pressing next, starts the run again from its beginning, and the page
+says so on screen: the throw's status line. A preset is murmur's defaults, read from the module at run time, with the
+keys it lists changed, so "about right" is `{}` and never goes stale (checked: presets set only slider keys, in range).
+Every control a preset changes is a slider the reader can see. A `throw` block also gets a "motors off" flag and a
+status line for its restarts and its outcome by E9-sim's rule.
 
 ## Labelling and numbers
 
 - The component renders the label from the manifest; the script replaces it with the module's own `sim_info` label
   and links the commit. The full `sim_info` string (commit, tree, rustc, ABI) is the label's tooltip.
-- The caption names the scenario and its domain as murmur labels it (E1-sim: ideal-state sim), says the airframe is
-  PLACEHOLDER, and says anything the drawing changes (the drone is drawn four times its size).
+- The caption names the scenario and its domain as murmur labels it (E1-sim and E9-sim: ideal-state sim), says the
+  airframe is PLACEHOLDER, and says anything the drawing changes (the drone is drawn four times its size).
 - A live run is not a result of record, so no number on the page comes from one. The instructions describe what to
   look for ("until the line swings past the dashed target"), not what a live run measured. Numbers in the prose still
   come from the murmur repo, cited, as `LEARN.md` and `AUTHOR_BRIEF.md` say.
@@ -109,10 +115,13 @@ Before a sim PR is opened:
    for a few simulated seconds at 60 frames a second, a move, finite state that heads for the target, the per-frame
    cap, the loader refusing a wrong sha256 or commit, every slider extreme staying finite, and each preset doing what
    the page says (too strong overshoots more than murmur's gains and wobbles; too weak is slower and doesn't
-   overshoot). A new sim adds tests like these for its own presets.
+   overshoot). A new sim adds tests like these for its own presets. For the throw: each preset flying a whole throw
+   in real time with finite state and the motors off until its delay, a changed arm delay or throw starting the run
+   again from the release, and the outcome: E9-sim's rule on made-up rows, the record's counts and altitudes lost at
+   all five delays from the state rows, and at 150 ms the page's own flights recovering 293 of 300.
 2. `zola serve`, and look at the sim in a browser with WebGPU, in light and dark, at desktop width and at about
-   360 px: Start, Move, each preset, Reset, Pause, scrolling it off screen and back, with reduced motion on and off,
-   the console clean.
+   360 px: Start, Move (or Next throw), each preset, Reset, Pause, scrolling it off screen and back, with reduced
+   motion on and off, the console clean.
 3. The fallbacks: WebGPU off (the diagram plus "WebGPU is turned off ...") and JavaScript off (the diagram plus "The
    live run needs JavaScript ..."), and nothing of the live panel showing in either.
 

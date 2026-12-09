@@ -1,13 +1,17 @@
 // The live trace (editorial/SIMS.md): one quantity of the run against time, with its target dashed, in canvas 2D.
 // It follows editorial/FIGURES.md's marks: the series in --viz-s1, 2 px with round joins; the target as a dashed
 // reference line in --viz-ink-2; text in ink colours; recessive gridlines; ticks at round values, units in the axis
-// titles. The last `window` seconds scroll past.
+// titles. The last `window` seconds scroll past. A sim may also name the zero line (`floor`) and mark moments with
+// labelled vertical reference lines, dashed in --viz-ink-2 like the target (the throw marks when its motors start).
 
 export class TracePlot {
-  /** @param opts { series, target, unit, axis, window } labels and the time window in s */
+  /**
+   * @param opts { series, target, unit, axis, window, top, floor } labels, the time window in s, the lowest top of the
+   *   y axis (default 2, in the plot's unit) and, if given, the label of the zero line in place of "0.0"
+   */
   constructor(canvas, opts) {
     this.canvas = canvas;
-    this.o = { window: 10, ...opts };
+    this.o = { window: 10, top: 2, ...opts };
     this.ctx = canvas.getContext('2d');
     this.colors = null;
     this.font = getComputedStyle(canvas).fontFamily || 'system-ui, sans-serif';
@@ -31,8 +35,11 @@ export class TracePlot {
       axis: p['viz-axis'].css, s1: p['viz-s1'].css };
   }
 
-  /** `t`, `y` and `target` are equal-length arrays (oldest first); `now` is the run's time, s. */
-  draw(t, y, target, now) {
+  /**
+   * `t`, `y` and `target` are equal-length arrays (oldest first); `now` is the run's time, s; `marks` are moments to
+   * draw as labelled vertical lines, `[{ t, label }]`.
+   */
+  draw(t, y, target, now, marks = []) {
     const { ctx, w, h, dpr, colors: c, o } = this;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
@@ -42,8 +49,8 @@ export class TracePlot {
     const pw = Math.max(10, w - L - R), ph = Math.max(10, h - T - B);
     const t1 = Math.max(o.window, now), t0 = t1 - o.window;
 
-    // y range: 0 up to 2 m, or further if the run goes there, in half-metre steps.
-    let top = 2;
+    // y range: 0 up to `top` (2 m), or further if the run goes there, in half-metre steps.
+    let top = o.top;
     for (let i = 0; i < y.length; i++) if (t[i] >= t0) top = Math.max(top, y[i], target[i]);
     top = Math.ceil(top * 2 - 1e-6) / 2;
     const tick = top > 4 ? 1 : 0.5;
@@ -57,7 +64,7 @@ export class TracePlot {
       ctx.strokeStyle = m === 0 ? c.axis : c.grid;
       line(ctx, L, Y(m), L + pw, Y(m));
       ctx.fillStyle = c.ink2;
-      ctx.fillText(m.toFixed(1), L - 6, Y(m));
+      ctx.fillText(m === 0 && o.floor ? o.floor : m.toFixed(1), L - 6, Y(m));
     }
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
@@ -93,11 +100,17 @@ export class TracePlot {
       lx -= 14;
     }
 
-    // Clip to the plot area, then the target (dashed, stepped) and the trace.
+    // Clip to the plot area, then the marks, the target (dashed, stepped) and the trace.
     ctx.save();
     ctx.beginPath();
     ctx.rect(L, T - 4, pw, ph + 8);
     ctx.clip();
+    const shown = marks.filter((m) => m.t >= t0 && m.t <= t1);
+    ctx.strokeStyle = c.ink2;
+    ctx.lineWidth = 1;
+    ctx.setLineDash([3, 3]);
+    for (const m of shown) line(ctx, X(m.t), T, X(m.t), T + ph);
+    ctx.setLineDash([]);
     let i0 = 0;
     while (i0 < t.length - 1 && t[i0 + 1] < t0) i0++;
     if (t.length > 1) {
@@ -122,6 +135,22 @@ export class TracePlot {
       ctx.stroke();
     }
     ctx.restore();
+
+    // Each mark's label at the top of its line, over a halo of the background in case the trace passes under it.
+    if (shown.length) {
+      ctx.save();
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = c.bg;
+      ctx.fillStyle = c.ink2;
+      for (const m of shown) {
+        ctx.strokeText(m.label, X(m.t) + 4, T + 2);
+        ctx.fillText(m.label, X(m.t) + 4, T + 2);
+      }
+      ctx.restore();
+    }
   }
 
   destroy() {
