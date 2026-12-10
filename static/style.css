@@ -106,6 +106,10 @@ figure.illus figcaption { color: var(--muted); font-size: 0.88rem; margin-top: 0
 .sim-readout { margin: 0.5rem 0 0.7rem; color: var(--muted); font-size: 0.88rem; font-variant-numeric: tabular-nums; }
 .sim-flag { margin-left: 0.4rem; padding: 0 0.4rem; border: 1px solid var(--rule); border-radius: 3px; color: var(--fg);
   font-size: 0.8rem; }
+/* A throw's status line: its restarts (marked for a moment, so a restart is plain to see) and its outcome. */
+.sim-status { min-height: 1.4em; margin: -0.3rem 0 0.7rem; padding: 0.1rem 0 0.1rem 0.6rem;
+  border-left: 3px solid var(--rule); font-size: 0.9rem; }
+.sim-status[data-fresh] { border-left-color: var(--link); background: var(--code); }
 .sim-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; margin: 0 0 0.55rem; }
 .sim-presets > span { color: var(--muted); font-size: 0.9rem; }
 .sim button { padding: 0.3rem 0.75rem; border: 1px solid var(--rule); border-radius: 4px; background: var(--code);

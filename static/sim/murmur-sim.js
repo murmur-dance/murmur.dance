@@ -20,7 +20,7 @@ export const SCENARIOS = {
   throw: { id: 2, seed: 42 },
 };
 
-/** sim_set / sim_get keys by their ABI names. 1-9 are fixed once the run has stepped (crates/sim/src/lib.rs at 1cd3fcc); 10 and up are live. */
+/** sim_set / sim_get keys by their ABI names. 1-9 are fixed once the run has stepped (crates/wasm/src/lib.rs at 1cd3fcc, L22; its README lists the five that exist, 1-5); 10 and up are live. */
 export const KEYS = {
   throw_index: 1, noise_seed: 2, arm_delay: 3, attitude: 4, gyro_noise: 5,
   kp_xy: 10, kd_xy: 11, ki_xy: 12, kp_z: 13, kd_z: 14, ki_z: 15,
@@ -167,6 +167,6 @@ export function decodeState(r) {
     setpoint: [r[22], r[23], r[24]],
     armed: r[25] === 1,
     saturated: r[26] === 1,
-    killed: r[27] === 1, // this step's flag; the module does not latch it
+    killed: r[27] === 1, // 1 once the failsafe has killed the motors in any step so far (sticky); at this module's commit the kill itself does not latch: the run continues
   };
 }

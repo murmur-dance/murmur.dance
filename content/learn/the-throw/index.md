@@ -2,7 +2,7 @@
 title = "The throw"
 description = "How a drone thrown from the hand catches itself: why every millisecond before the motors start costs height, how it can tell it has been let go, and what the simulated throws can't say about real hands."
 weight = 7
-updated = 2026-12-07
+updated = 2026-12-08
 +++
 
 murmur's drones are meant to be launched from the hand: thrown into the air, tumbling, with their motors off, and left
@@ -27,8 +27,9 @@ should hover.
   source="Diagram drawn for this page; not data." /> }}
 
 murmur's simulated throws release the drone 2.0 m up, turned at random, spinning at up to 8 rad/s and moving at up to
-3 m/s, and ask it to hover at 1.5 m. A throw succeeds if the drone never touches the floor and ends up within 10 cm of
-where it should be, on average, over its last 2 seconds
+3 m/s, and ask it to hover at 1.5 m. A throw succeeds if the drone never touches the floor and, over its last 2 seconds,
+stays close to where it should be: its root-mean-square distance, an average that counts big misses more
+([glossary](@/learn/glossary.md)), is under 10 cm
 ([docs/EXPERIMENTS.md at 95795fa](https://github.com/murmur-dance/murmur/blob/95795fa4061b627b563ee2470ee826bf79ecac0e/docs/EXPERIMENTS.md?plain=1#L24)
 and [L65-L69](https://github.com/murmur-dance/murmur/blob/95795fa4061b627b563ee2470ee826bf79ecac0e/docs/EXPERIMENTS.md?plain=1#L65-L69)).
 
@@ -52,6 +53,17 @@ target is to notice, arm and spin up in under 150 ms
 ([L43-L45](https://github.com/murmur-dance/murmur/blob/95795fa4061b627b563ee2470ee826bf79ecac0e/BUILDLOG.md?plain=1#L43-L45)).
 The line these throws had to clear was 95% recovered at every delay up to 150 ms. They cleared it: PASS in sim
 ([docs/EXPERIMENTS.md at 95795fa](https://github.com/murmur-dance/murmur/blob/95795fa4061b627b563ee2470ee826bf79ecac0e/docs/EXPERIMENTS.md?plain=1#L24)).
+
+### Try it
+
+Here is murmur's own simulator running in your browser
+([crates/wasm at 1cd3fcc](https://github.com/murmur-dance/murmur/blob/1cd3fccbf150ef1a674f14f5d64ede01c8bd2b74/crates/wasm/README.md)):
+the same throws, one at a time, with the arm delay on a slider. Press Start and watch how far the line falls before
+the motors catch it. Then try a preset or drag the arm delay: the throw starts again from the moment it's let go, so
+you can fly the same throw at a short delay and a long one. Next throw picks another of the 300. The box under the
+readout says whether each throw recovered, by the rule above.
+
+{{ <sim id="throw-arm-delay" scenario="throw" fallback="The table above has the record's results for the same 300 throws at five arm delays." /> }}
 
 {% <math title="how far something falls in a moment"> %}
 **distance fallen = ½ × g × time²**
