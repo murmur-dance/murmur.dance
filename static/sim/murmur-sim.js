@@ -167,6 +167,6 @@ export function decodeState(r) {
     setpoint: [r[22], r[23], r[24]],
     armed: r[25] === 1,
     saturated: r[26] === 1,
-    killed: r[27] === 1, // 1 once the failsafe has killed the motors in any step so far (sticky); since murmur #75 the kill also latches, so the motors stay off for the rest of the run (crates/core/src/failsafe.rs Latch, crates/sim/src/guard.rs; at b374a5b)
+    killed: r[27] === 1, // 1 once the failsafe has killed the motors in any step so far (sticky); since murmur #75 the kill also latches, so the motors stay off for the rest of the run (crates/core/src/failsafe.rs Latch, crates/sim/src/guard.rs; at b374a5b). A latched Land also ends with the motors off, at touchdown, without setting this flag; rows 22-24 keep the page's setpoint, not Land's
   };
 }
