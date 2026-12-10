@@ -20,7 +20,7 @@ export const SCENARIOS = {
   throw: { id: 2, seed: 42 },
 };
 
-/** sim_set / sim_get keys by their ABI names. 1-9 are fixed once the run has stepped (crates/wasm/src/lib.rs at 1cd3fcc, L22; its README lists the five that exist, 1-5); 10 and up are live. */
+/** sim_set / sim_get keys by their ABI names. 1-9 are fixed once the run has stepped (crates/wasm/src/lib.rs at b374a5b, L22; its README lists the five that exist, 1-5); 10 and up are live. */
 export const KEYS = {
   throw_index: 1, noise_seed: 2, arm_delay: 3, attitude: 4, gyro_noise: 5,
   kp_xy: 10, kd_xy: 11, ki_xy: 12, kp_z: 13, kd_z: 14, ki_z: 15,
@@ -55,7 +55,7 @@ export function parseInfo(info) {
 
 /**
  * The label a page shows next to a live run, built from sim_info's own label ("a live run of murmur-sim, not a result
- * of record") with the commit and "in your browser" added: "A live run of murmur-sim @ 1cd3fcc in your browser, not a
+ * of record") with the commit and "in your browser" added: "A live run of murmur-sim @ b374a5b in your browser, not a
  * result of record". Returns null if the label is not the one this code knows how to extend.
  */
 export function liveLabel(info) {
@@ -167,6 +167,6 @@ export function decodeState(r) {
     setpoint: [r[22], r[23], r[24]],
     armed: r[25] === 1,
     saturated: r[26] === 1,
-    killed: r[27] === 1, // 1 once the failsafe has killed the motors in any step so far (sticky); at this module's commit the kill itself does not latch: the run continues
+    killed: r[27] === 1, // 1 once the failsafe has killed the motors in any step so far (sticky); since murmur #75 the kill also latches, so the motors stay off for the rest of the run (crates/core/src/failsafe.rs Latch, crates/sim/src/guard.rs; at b374a5b)
   };
 }
