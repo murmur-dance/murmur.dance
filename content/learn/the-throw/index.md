@@ -57,7 +57,7 @@ The line these throws had to clear was 95% recovered at every delay up to 150 ms
 ### Try it
 
 Here is murmur's own simulator running in your browser
-([crates/wasm at 1cd3fcc](https://github.com/murmur-dance/murmur/blob/1cd3fccbf150ef1a674f14f5d64ede01c8bd2b74/crates/wasm/README.md)):
+([crates/wasm at b374a5b](https://github.com/murmur-dance/murmur/blob/b374a5ba333400e06fb73aab71ac08c0033c55df/crates/wasm/README.md)):
 the same throws, one at a time, with the arm delay on a slider. Press Start and watch how far the line falls before
 the motors catch it. Then try a preset or drag the arm delay: the throw starts again from the moment it's let go, so
 you can fly the same throw at a short delay and a long one. Next throw picks another of the 300. The box under the

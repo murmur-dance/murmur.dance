@@ -6,7 +6,7 @@
 // never touches the floor (its lowest height is at least 5 cm) and its RMS distance from the hover point over the last
 // 2 s is under 10 cm. The record scores a trace with one sample every 10 steps: the state after step k = 0, 10, 20,
 // ... (so after 1, 11, 21, ... steps), labelled t = k ms, for k below 7,999 (8 s / 1 ms, in f32): 800 samples
-// (crates/sim/src/lib.rs, Report and simulate_split; live.rs, Live::step; at 1cd3fcc). The state row carries the same
+// (crates/sim/src/lib.rs, Report and simulate_split_faults, via simulate_split; live.rs, Live::step; at b374a5b). The state row carries the same
 // f32 position and setpoint, so a run here takes its first step alone and then the stepper's chunks of 10, and every
 // chunk ends on one of the record's samples. The arithmetic is the record's: f32 for each difference and squared
 // distance, f64 for the sum, the root back to f32.

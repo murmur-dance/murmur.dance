@@ -27,7 +27,7 @@ const SAMPLES = 4;
 /** The drone is drawn this many times its size, or a 45 g quad would be a few pixels across. Said in the caption. */
 export const DRAW_SCALE = 4;
 // Body-frame drawing sizes, m, before DRAW_SCALE. The arm offset is the PLACEHOLDER airframe's (QuadParams::micro45,
-// geom.d = 0.032 m, murmur 1cd3fcc); the rest are only drawing sizes.
+// geom.d = 0.032 m, murmur b374a5b); the rest are only drawing sizes.
 const ARM_D = 0.032;
 const BODY = [0.014, 0.014, 0.006];
 const ROTOR_R = 0.026;
