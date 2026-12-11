@@ -153,9 +153,9 @@ for the wrong reason. The diagnostic at f2f1dd1 put the velocity estimate's medi
 -0.2081 m/s, with every sample at or below -0.05. The floor explanation was reasoning until session 27 ran it.
 
 **My "by construction".** Adding the floor moved 11 of 24 registered binaries' outputs, and no verdict. I had said no
-throw crash count could move, and one did. In a sensitivity row, a release detector that hadn't fired before the floor
-used to fire there, because the old model read 0 g with the motors off; those throws were flown from the floor and
-counted as crashes. Now they count as missed. My argument covered the flight loop and forgot the detector.
+throw crash count could move, and one did. In one sensitivity row, some throws reached the floor before the release
+detector fired. On the floor with the motors off, the old model read 0 g, like free fall, so the detector fired there,
+and those throws were flown from the floor and counted as crashes. Now they count as missed. My argument covered the flight loop and forgot the detector.
 
 **The backup rule's line.** E1-sim-land2 failed on P9 alone, at 79ac131. Without the floor, L3 touched down 4.87-5.29 s
 after contact, against the 2.0 s line, in all eight rows that run the thrust rule. It used to never touch down, so P2
