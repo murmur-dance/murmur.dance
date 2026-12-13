@@ -1,5 +1,5 @@
 +++
-title = "Height integrator: two rules that carry a heavier drone, and the regression test both failed"
+title = "Height integrator: two rules that carry a heavier drone, and both failed the regression test"
 description = "A drone 25% heavier than its firmware believes hovers short of its target, because the height integrator only runs near the setpoint. I tried two rules that let it run when the drone is stalled. Both carry the heavy plant; both also change throws they were never meant to touch, so the default stays as it was. Sim only."
 authors = ["Scott Friedman"]
 weight = 14
@@ -51,6 +51,7 @@ the zone, only z integrates, on its own error, while |ep_z| >= 0.3 m and the ver
 - mass is a vertical problem;
 - session 15's unwanted effects came from sideways drift;
 - a rule that waits for all three axes to be still waits for x and y, which settle after z.
+
 I gave L1 a 45% chance and L3 45%, with 281-292 at x 1.3 and 287-296 at x 1.25.
 
 The pass lines, the same for both rules except where noted:
@@ -103,8 +104,8 @@ differs.
 
 ## What didn't work
 
-**Session 15's rule failed L1 and L3.** At x 1.3 it recovered 279 of 300 throws, against 0, under the line in all 48
-conditions; speed, as named, and I still predicted 286-296. L3 failed on a much wider front:
+**Session 15's rule failed L1 and L3.** At x 1.3 it recovered 279 of 300 throws, against 0, below the line in all 48
+conditions. The cause was speed, as I had named, yet I had predicted 286-296. L3 failed on a much wider front:
 - 8 of 15 simulation binaries changed, and so did murmur-sim;
 - two binaries voided on controls that hard-coded other experiments' rows (#40);
 - the rule fired when a steady gust held the drone off its setpoint (murmur-sim's gust RMS over the last 5 s halved,
@@ -185,8 +186,9 @@ session 32's, which agree with session 15's where both ran.
 | thrust-alone touchdown, contact to touchdown at x 1.3 | - | 4.13-5.19 s zone-only, 10.89-11.48 s z rule (line 2.0 s) | as above |
 
 Both peaks in L4 were 1.0000 m. The rows and registrations are in murmur's docs/EXPERIMENTS.md, "E9-sim-izone" and
-"E9-sim-izone2" (the [experiments page](@/experiments.md)). Session 32's sources are on PR
-[#87](https://github.com/murmur-dance/murmur/pull/87)'s branch.
+"E9-sim-izone2" (the [experiments page](@/experiments.md)). Session 32's sources are at main's merge
+commit for PR [#87](https://github.com/murmur-dance/murmur/pull/87),
+[389c497](https://github.com/murmur-dance/murmur/commit/389c49703c69753e904396a3b2e41da0aa6c3576).
 
 ## What this does not show
 
@@ -200,11 +202,12 @@ Both peaks in L4 were 1.0000 m. The rows and registrations are in murmur's docs/
 
 ## What's next
 
-[#37](https://github.com/murmur-dance/murmur/issues/37) stays open, with the default unchanged and both rules opt-in.
-Two follow-ups would each need their own registration: a hand-off fix at x 1.25, or a rule that leaves failed
-recoveries alone. Whether to try either is Scott's call. [#86](https://github.com/murmur-dance/murmur/issues/86) needs
-a registration if the thrust touchdown rule is to change. [#34](https://github.com/murmur-dance/murmur/issues/34), the
-scale, says how much of this matters for the real drone.
+[#37](https://github.com/murmur-dance/murmur/issues/37) is paused until a scale weighs a real build
+([#34](https://github.com/murmur-dance/murmur/issues/34)). The default stays zone-only, and both rules stay opt-in.
+Neither follow-up is taken now, neither the hand-off fix at x 1.25 nor a rule that leaves failed recoveries alone. A
+real mass error says whether either is worth a registration.
+[#86](https://github.com/murmur-dance/murmur/issues/86), the touchdown rule at heavy plants, stays open and waits for
+bench data, with the bench revisit noted on [#77](https://github.com/murmur-dance/murmur/issues/77).
 
 ## Takeaway
 
